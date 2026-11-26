@@ -126,5 +126,10 @@
   "historyChanged": "Changed",
   "historyFrom": "from",
   "historyTo": "to",
-  "user": "User"
+  "user": "User",
+  "somethingWentWrong": "Something went wrong",
+  "unexpectedErrorMessage": "An unexpected error occurred while loading this page.",
+  "reloadPage": "Reload Page",
+  "noAccessMessage": "You don't have permission to open this page.",
+  "home": "Home"
 }

@@ -1,0 +1,29 @@
+
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import ProtectedRoutes from './components/ProtectedRoutes';
+import MainLayout from './pages/MainLayout';
+import Login from './pages/Login';
+import Unauthorized from './pages/Unauthorized';
+import AdminHome from './pages/admin/AdminHome';
+import UserHome from './pages/user/UserHome';
+
+
+export const routes = createBrowserRouter([
+  { path: '/login', element: <Login /> },
+  { path: '/unauthorized', element: <Unauthorized /> },
+  {
+    path: '/',
+    element: <MainLayout />,
+    children: [
+      {
+        element: <ProtectedRoutes roles={["admin"]} />,
+        children: [{ path: 'admin', element: <AdminHome /> }],
+      },
+      {
+        element: <ProtectedRoutes roles={["user"]} />,
+        children: [{ path: 'user', element: <UserHome /> }],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+]);

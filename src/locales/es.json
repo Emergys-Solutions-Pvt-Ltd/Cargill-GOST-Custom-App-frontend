@@ -126,5 +126,10 @@
   "historyChanged": "Cambió",
   "historyFrom": "de",
   "historyTo": "a",
-  "user": "Usuario"
+  "user": "Usuario",
+  "somethingWentWrong": "Algo salió mal",
+  "unexpectedErrorMessage": "Ocurrió un error inesperado al cargar esta página.",
+  "reloadPage": "Recargar Página",
+  "noAccessMessage": "No tiene permiso para abrir esta página.",
+  "home": "Inicio"
 }
