@@ -131,5 +131,16 @@
   "unexpectedErrorMessage": "An unexpected error occurred while loading this page.",
   "reloadPage": "Reload Page",
   "noAccessMessage": "You don't have permission to open this page.",
-  "home": "Home"
+  "home": "Home",
+  "login": "Login",
+  "cargillLogo": "Cargill logo",
+  "gostToolName": "Grain Origination Settlement Tool",
+  "loginAdMessage": "This portal doesn't require username and password and uses Active Directory ID for Authentication. Kindly press the below button using your work system.",
+  "enterpriseServicePortal": "Enterprise Service Portal",
+  "enterpriseServicePortalDescription": "Access and track service requests, incidents, tasks, and knowledge resources from a single centralized workspace designed to simplify enterprise support.",
+  "statusAssignedForControl": "Assigned for Control",
+  "statusRtPendingCoe": "RT Pending COE",
+  "statusPendingExecution": "Pending execution",
+  "statusCompleted": "Completed",
+  "statusRtInError": "RT in Error"
 }

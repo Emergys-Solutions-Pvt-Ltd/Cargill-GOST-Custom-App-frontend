@@ -131,5 +131,16 @@
   "unexpectedErrorMessage": "Ocurrió un error inesperado al cargar esta página.",
   "reloadPage": "Recargar Página",
   "noAccessMessage": "No tiene permiso para abrir esta página.",
-  "home": "Inicio"
+  "home": "Inicio",
+  "login": "Iniciar sesión",
+  "cargillLogo": "Logotipo de Cargill",
+  "gostToolName": "Herramienta de Liquidación de Originación de Granos",
+  "loginAdMessage": "Este portal no requiere usuario ni contraseña y utiliza el ID de Active Directory para la autenticación. Presione el botón de abajo desde su equipo de trabajo.",
+  "enterpriseServicePortal": "Portal de Servicios Empresariales",
+  "enterpriseServicePortalDescription": "Acceda y haga seguimiento de solicitudes de servicio, incidentes, tareas y recursos de conocimiento desde un único espacio de trabajo centralizado, diseñado para simplificar el soporte empresarial.",
+  "statusAssignedForControl": "Asignado para Control",
+  "statusRtPendingCoe": "RT Pendiente COE",
+  "statusPendingExecution": "Pendiente de ejecución",
+  "statusCompleted": "Completado",
+  "statusRtInError": "RT en Error"
 }

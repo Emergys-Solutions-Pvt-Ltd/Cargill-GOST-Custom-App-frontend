@@ -5,10 +5,12 @@ import Login from "./pages/Login";
 import Unauthorized from "./pages/Unauthorized";
 import AdminHome from "./pages/admin/AdminHome";
 import UserHome from "./pages/user/UserHome";
+import StatusBadges from "./pages/user/StatusBadges";
 
 export const routes = createBrowserRouter([
   { path: "/login", element: <Login /> },
   { path: "/unauthorized", element: <Unauthorized /> },
+  { path: "/badges", element: <StatusBadges /> },
   {
     path: "/",
     element: <MainLayout />,

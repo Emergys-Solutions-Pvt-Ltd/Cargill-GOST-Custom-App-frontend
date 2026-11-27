@@ -23,6 +23,21 @@ const palette = {
   statusIncludedSurface: '#EDE9FE',
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
+  statusInfoText: '#3B82F6',
+  statusInfoBorder: '#D6E8FD',
+  statusAssignedText: '#7C3AED',
+  statusAssignedBorder: '#E1D1FE',
+  statusWarningSurface: '#FEF3C7',
+  statusWarningText: '#D97706',
+  statusWarningBorder: '#FEECA5',
+  statusSuccessSurface: '#D1FAE5',
+  statusSuccessText: '#09986B',
+  statusSuccessBorder: '#C4F3DA',
+  statusErrorSurface: '#FEE2E2',
+  statusErrorBorder: '#FFA7A7',
+  loginPanelTop: '#001D0E',
+  loginPanelBottom: '#144D2E',
+  textMessage: '#4F5761',
 };
 
 export const colors = {
@@ -65,6 +80,28 @@ export const colors = {
   'pending-foreground': palette.statusPendingText,
   included: palette.statusIncludedSurface,
   approved: palette.statusApprovedSurface,
+
+  // Badge tokens (one surface / text / border set per badge variant)
+  'badge-info': palette.statusApprovedSurface,
+  'badge-info-foreground': palette.statusInfoText,
+  'badge-info-border': palette.statusInfoBorder,
+  'badge-assigned': palette.statusIncludedSurface,
+  'badge-assigned-foreground': palette.statusAssignedText,
+  'badge-assigned-border': palette.statusAssignedBorder,
+  'badge-pending': palette.statusWarningSurface,
+  'badge-pending-foreground': palette.statusWarningText,
+  'badge-pending-border': palette.statusWarningBorder,
+  'badge-success': palette.statusSuccessSurface,
+  'badge-success-foreground': palette.statusSuccessText,
+  'badge-success-border': palette.statusSuccessBorder,
+  'badge-error': palette.statusErrorSurface,
+  'badge-error-foreground': palette.statusDestructive,
+  'badge-error-border': palette.statusErrorBorder,
+
+  // Login page
+  'login-panel-start': palette.loginPanelTop,
+  'login-panel-end': palette.loginPanelBottom,
+  'login-message': palette.textMessage,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

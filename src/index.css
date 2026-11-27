@@ -36,8 +36,6 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
@@ -1162,6 +1160,24 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-pending-foreground: var(--pending-foreground);
   --color-included: var(--included);
   --color-approved: var(--approved);
+  --color-badge-info: var(--badge-info);
+  --color-badge-info-foreground: var(--badge-info-foreground);
+  --color-badge-info-border: var(--badge-info-border);
+  --color-badge-assigned: var(--badge-assigned);
+  --color-badge-assigned-foreground: var(--badge-assigned-foreground);
+  --color-badge-assigned-border: var(--badge-assigned-border);
+  --color-badge-pending: var(--badge-pending);
+  --color-badge-pending-foreground: var(--badge-pending-foreground);
+  --color-badge-pending-border: var(--badge-pending-border);
+  --color-badge-success: var(--badge-success);
+  --color-badge-success-foreground: var(--badge-success-foreground);
+  --color-badge-success-border: var(--badge-success-border);
+  --color-badge-error: var(--badge-error);
+  --color-badge-error-foreground: var(--badge-error-foreground);
+  --color-badge-error-border: var(--badge-error-border);
+  --color-login-panel-start: var(--login-panel-start);
+  --color-login-panel-end: var(--login-panel-end);
+  --color-login-message: var(--login-message);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

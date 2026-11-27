@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 
 // Text styles from the Figma design system (Inter, 0 tracking). Add new styles here, not in pages.
 const variantStyles = {
+  displayHeading: 'text-4xl font-semibold leading-tight',                // Semi Bold 36 / 125%
   pageHeading: 'text-xl font-semibold leading-[normal] text-heading',   // Semi Bold 20 / auto
   recordHeading: 'text-xl font-bold leading-9 text-heading',            // Bold 20 / 36px
   sectionHeading: 'text-lg font-semibold leading-normal text-heading',  // Semi Bold 18 / 150%
@@ -18,6 +19,7 @@ const variantStyles = {
 };
 
 const defaultTags = {
+  displayHeading: 'h1',
   pageHeading: 'h1',
   recordHeading: 'h1',
   sectionHeading: 'h2',
