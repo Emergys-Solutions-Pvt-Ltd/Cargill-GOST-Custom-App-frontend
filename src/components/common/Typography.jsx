@@ -1,0 +1,36 @@
+import { cn } from '@/lib/utils';
+
+// Text styles from the Figma design system (Inter, 0 tracking). Add new styles here, not in pages.
+const variantStyles = {
+  pageHeading: 'text-xl font-semibold leading-[normal] text-heading',   // Semi Bold 20 / auto
+  recordHeading: 'text-xl font-bold leading-9 text-heading',            // Bold 20 / 36px
+  sectionHeading: 'text-lg font-semibold leading-normal text-heading',  // Semi Bold 18 / 150%
+  body: 'text-sm leading-normal',                                       // Regular 14 / 150%
+  bodyCompact: 'text-sm leading-5',                                     // Regular 14 / 20px
+  labelControl: 'text-sm font-medium leading-normal',                   // Medium 14 / 150%
+  labelNavigation: 'text-sm font-medium leading-[normal]',              // Medium 14 / auto
+  supporting: 'text-[13px] leading-[normal]',                           // Regular 13 / auto
+  tableHeading: 'text-xs font-semibold leading-normal',                 // Semi Bold 12 / 150%
+  labelField: 'text-xs font-medium leading-[18px]',                     // Medium 12 / 18px
+  bodySmall: 'text-xs leading-normal',                                  // Regular 12 / 150%
+  labelStatus: 'text-[11px] font-medium leading-normal',                // Medium 11 / 150%
+  caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
+};
+
+const defaultTags = {
+  pageHeading: 'h1',
+  recordHeading: 'h1',
+  sectionHeading: 'h2',
+  body: 'p',
+  bodyCompact: 'p',
+  supporting: 'p',
+  bodySmall: 'p',
+};
+
+/** Renders text in one of the design-system styles; `as` overrides the HTML tag. */
+const Typography = ({ variant = 'body', as, className, ...props }) => {
+  const Tag = as || defaultTags[variant] || 'span';
+  return <Tag className={cn(variantStyles[variant], className)} {...props} />;
+};
+
+export default Typography;
