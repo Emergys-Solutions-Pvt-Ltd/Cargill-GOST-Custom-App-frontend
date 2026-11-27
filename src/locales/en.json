@@ -142,5 +142,13 @@
   "statusRtPendingCoe": "RT Pending COE",
   "statusPendingExecution": "Pending execution",
   "statusCompleted": "Completed",
-  "statusRtInError": "RT in Error"
+  "statusRtInError": "RT in Error",
+  "search": "Search...",
+  "enter": "Enter",
+  "none": "None",
+  "reset": "Reset",
+  "applyFilter": "Apply Filter",
+  "addUser": "Add User",
+  "selectPlaceholder": "Select",
+  "teamControl": "Control"
 }

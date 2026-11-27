@@ -24,9 +24,7 @@ const Login = () => {
         <img src={cargillLogo} alt={t('cargillLogo')} className="w-24" />
         <Typography variant="sectionHeading">{t('gostToolName')}</Typography>
         <Typography className="text-login-message">{t('loginAdMessage')}</Typography>
-        <Button className="w-full" onClick={() => navigate('/badges')}>
-          {t('login')}
-        </Button>
+        <Button text={t('login')} className="w-full" onClick={() => navigate('/badges')} />
       </section>
     </main>
   );

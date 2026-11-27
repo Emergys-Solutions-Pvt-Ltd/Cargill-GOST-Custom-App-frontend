@@ -142,5 +142,13 @@
   "statusRtPendingCoe": "RT Pendiente COE",
   "statusPendingExecution": "Pendiente de ejecución",
   "statusCompleted": "Completado",
-  "statusRtInError": "RT en Error"
+  "statusRtInError": "RT en Error",
+  "search": "Buscar...",
+  "enter": "Ingresar",
+  "none": "Ninguno",
+  "reset": "Restablecer",
+  "applyFilter": "Aplicar filtro",
+  "addUser": "Agregar usuario",
+  "selectPlaceholder": "Seleccionar",
+  "teamControl": "Control"
 }
