@@ -40,6 +40,7 @@ const palette = {
   textMessage: '#4F5761',
   surfaceMint: '#ECFFF5',
   red50: '#FDF2F2', // Figma Red/50
+  navigationLightGrey: '#A6A6A6', // Figma Navigation Light Grey
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -110,6 +111,9 @@ export const colors = {
 
   // Accordion
   'accordion-icon': palette.surfaceMint,
+
+  // Language switch (inactive EN / ES label)
+  'language-inactive': palette.navigationLightGrey,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

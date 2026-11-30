@@ -1210,6 +1210,7 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-accordion-icon: var(--accordion-icon);
   --color-overlay: var(--overlay);
   --color-remove-user-background: var(--remove-user-background);
+  --color-language-inactive: var(--language-inactive);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

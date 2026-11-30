@@ -7,11 +7,16 @@ import { LogoutIcon } from '@/components/icons';
 import { getInitials } from '@/utils/userUtils';
 import cargillLogo from '@/assets/cargill_logo.svg';
 import Typography from './Typography';
+import Divider from './Divider';
+import LanguageSwitch from './LanguageSwitch';
 
 // TODO: hard-coded for now; replace with the signed-in user from AuthContext
 const PLACEHOLDER_USER = { name: 'Julio Rossie', role: 'User' };
 
-/** Top bar: Cargill logo on the left; profile (avatar, name, role) on the right opens a Logout menu. */
+/**
+ * Top bar: Cargill logo on the left; on the right the EN / ES language switch and
+ * the profile (avatar, name, role), which opens a Logout menu.
+ */
 const Navbar = () => {
   const { t } = useContext(LanguageContext);
   const { logout } = useContext(AuthContext);
@@ -27,39 +32,43 @@ const Navbar = () => {
     <header className="sticky top-0 z-20 flex h-[58px] w-full items-center justify-between border-b border-border bg-card px-4 py-5">
       <img src={cargillLogo} alt={t('cargillLogo')} className="h-8 w-auto" />
 
-      <Popover>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            className="flex h-8 w-[123px] items-center gap-2.5 rounded-[4px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
+      <div className="flex items-center gap-5">
+        <LanguageSwitch />
+        <Divider orientation="vertical" className="h-[33px] bg-input" />
+        <Popover>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              className="flex h-8 w-[123px] items-center gap-2.5 rounded-[4px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
+            >
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-[16px] bg-primary text-primary-foreground">
+                <Typography variant="avatarInitials">{getInitials(name)}</Typography>
+              </span>
+              <span className="flex min-w-0 flex-col gap-1">
+                <Typography variant="userName" className="truncate text-heading">
+                  {name}
+                </Typography>
+                <Typography variant="userRole" className="truncate text-muted-foreground">
+                  {role}
+                </Typography>
+              </span>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent
+            align="end"
+            className="w-[160px] overflow-hidden rounded-[8px] border-0 p-0 shadow-[0_0_12px_0] shadow-foreground/15"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-[16px] bg-primary text-primary-foreground">
-              <Typography variant="avatarInitials">{getInitials(name)}</Typography>
-            </span>
-            <span className="flex min-w-0 flex-col gap-1">
-              <Typography variant="userName" className="truncate text-heading">
-                {name}
-              </Typography>
-              <Typography variant="userRole" className="truncate text-muted-foreground">
-                {role}
-              </Typography>
-            </span>
-          </button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="end"
-          className="w-[160px] overflow-hidden rounded-[8px] border-0 p-0 shadow-[0_0_12px_0] shadow-foreground/15"
-        >
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex h-9 w-full items-center gap-2.5 px-4 text-foreground outline-none hover:bg-secondary focus-visible:bg-secondary [&_svg]:size-5"
-          >
-            <LogoutIcon />
-            <Typography variant="labelControl">{t('logout')}</Typography>
-          </button>
-        </PopoverContent>
-      </Popover>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex h-9 w-full items-center gap-2.5 px-4 text-foreground outline-none hover:bg-secondary focus-visible:bg-secondary [&_svg]:size-5"
+            >
+              <LogoutIcon />
+              <Typography variant="labelControl">{t('logout')}</Typography>
+            </button>
+          </PopoverContent>
+        </Popover>
+      </div>
     </header>
   );
 };
