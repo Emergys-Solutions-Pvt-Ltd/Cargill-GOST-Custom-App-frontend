@@ -9,12 +9,13 @@ const variantStyles = {
   pending: 'bg-badge-pending text-badge-pending-foreground border-badge-pending-border',
   success: 'bg-badge-success text-badge-success-foreground border-badge-success-border',
   error: 'bg-badge-error text-badge-error-foreground border-badge-error-border',
+  cancelled: 'bg-pending text-badge-cancelled-foreground',
 };
 
 /** Pill-shaped status label; `variant` picks the color, `children` is the (translated) text. */
-const Badge = ({ variant = 'info', className, children, ...props }) => (
+const Badge = ({ variant = 'info', textVariant = 'labelStatus', className, children, ...props }) => (
   <ShadcnBadge className={cn('h-auto px-[7.55px] py-0.5', variantStyles[variant], className)} {...props}>
-    <Typography variant="labelStatus">{children}</Typography>
+    <Typography variant={textVariant}>{children}</Typography>
   </ShadcnBadge>
 );
 

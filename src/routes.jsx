@@ -6,11 +6,13 @@ import Unauthorized from "./pages/Unauthorized";
 import AdminHome from "./pages/admin/AdminHome";
 import UserHome from "./pages/user/UserHome";
 import StatusBadges from "./pages/user/StatusBadges";
+import RequestDetails from "./pages/user/RequestDetails";
 
 export const routes = createBrowserRouter([
   { path: "/login", element: <Login /> },
   { path: "/unauthorized", element: <Unauthorized /> },
   { path: "/badges", element: <StatusBadges /> },
+  {path: "/request-details/:ticketId?", element: <RequestDetails />},
   {
     path: "/",
     element: <MainLayout />,

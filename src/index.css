@@ -1148,12 +1148,14 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-icon-surface: var(--icon-surface);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --color-success: var(--success);
   --color-link: var(--link);
   --color-brand-dark: var(--brand-dark);
   --color-heading: var(--heading);
+  --color-ticket-description: var(--ticket-description);
   --color-metadata: var(--metadata);
   --color-disabled: var(--disabled);
   --color-pending: var(--pending);
@@ -1175,6 +1177,7 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-badge-error: var(--badge-error);
   --color-badge-error-foreground: var(--badge-error-foreground);
   --color-badge-error-border: var(--badge-error-border);
+  --color-badge-cancelled-foreground: var(--badge-cancelled-foreground);
   --color-login-panel-start: var(--login-panel-start);
   --color-login-panel-end: var(--login-panel-end);
   --color-login-message: var(--login-message);
