@@ -15,6 +15,10 @@ const variantStyles = {
   tableHeading: 'text-xs font-semibold leading-normal',                 // Semi Bold 12 / 150%
   labelField: 'text-xs font-medium leading-[18px]',                     // Medium 12 / 18px
   bodySmall: 'text-xs leading-normal',                                  // Regular 12 / 150%
+  tooltip: 'text-xs leading-[13px]',                                    // Regular 12 / 13px
+  userName: 'text-sm font-semibold leading-[14px]',                     // Semi Bold 14 / 14px
+  userRole: 'text-[11px] leading-[12px]',                               // Regular 11 / 12px
+  avatarInitials: 'text-xs font-semibold leading-none',                 // Semi Bold 12 / 100%
   labelStatus: 'text-[11px] font-medium leading-normal',                // Medium 11 / 150%
   caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
 };

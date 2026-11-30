@@ -18,6 +18,7 @@ export const routes = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <Navigate to="/login" replace /> },
+      { path: "badges", element: <StatusBadges /> },
       {
         element: <ProtectedRoutes roles={["admin"]} />,
         children: [{ path: "admin", element: <AdminHome /> }],
