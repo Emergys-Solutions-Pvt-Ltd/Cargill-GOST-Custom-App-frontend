@@ -189,5 +189,14 @@
   "approvalSubmittedOn": "Approval Submitted On",
   "approverComments": "Approver Comments",
   "showHistory": "Show History",
-  "statusCancelled": "Cancelled"
+  "statusCancelled": "Cancelled",
+    "admin": "Admin",
+  "loading": "Loading...",
+  "noDataFound": "No data found",
+  "perPage": "{size}/page",
+  "pagination": "Pagination",
+  "currentPage": "Current page",
+  "ticketNumber": "Ticket Number",
+  "team": "Team",
+  "switchLanguage": "Switch language"
 }

@@ -188,5 +188,13 @@
   "confirmDeleteSelectedUser": "¿Está seguro de que desea eliminar el usuario seleccionado?"
 ,
   "adjustments": "Ajustes",
-  "admin": "Administración"
+  "admin": "Administración",
+  "loading": "Cargando...",
+  "noDataFound": "No se encontraron datos",
+  "perPage": "{size}/página",
+  "pagination": "Paginación",
+  "currentPage": "Página actual",
+  "ticketNumber": "Número de ticket",
+  "team": "Equipo",
+  "switchLanguage": "Cambiar idioma"
 }
