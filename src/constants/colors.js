@@ -38,6 +38,9 @@ const palette = {
   loginPanelTop: '#001D0E',
   loginPanelBottom: '#144D2E',
   textMessage: '#4F5761',
+  surfaceMint: '#ECFFF5',
+  red50: '#FDF2F2', // Figma Red/50
+  overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
 export const colors = {
@@ -80,6 +83,8 @@ export const colors = {
   'pending-foreground': palette.statusPendingText,
   included: palette.statusIncludedSurface,
   approved: palette.statusApprovedSurface,
+  'remove-user-background': palette.red50,
+  overlay: palette.overlayBackdrop,
 
   // Badge tokens (one surface / text / border set per badge variant)
   'badge-info': palette.statusApprovedSurface,
@@ -102,6 +107,9 @@ export const colors = {
   'login-panel-start': palette.loginPanelTop,
   'login-panel-end': palette.loginPanelBottom,
   'login-message': palette.textMessage,
+
+  // Accordion
+  'accordion-icon': palette.surfaceMint,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

@@ -1,7 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+/* Global font: Inter from src/assets/fonts/Inter (the weights the Typography variants use) */
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -31,7 +60,7 @@
   --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.04);
   --radius: 0.625rem;
   --radius-sm: 6px;
-  --header-height: 56px;
+  --header-height: 58px;
 }
 
 * {
@@ -1178,6 +1207,9 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-login-panel-start: var(--login-panel-start);
   --color-login-panel-end: var(--login-panel-end);
   --color-login-message: var(--login-message);
+  --color-accordion-icon: var(--accordion-icon);
+  --color-overlay: var(--overlay);
+  --color-remove-user-background: var(--remove-user-background);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

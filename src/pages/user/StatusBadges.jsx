@@ -5,7 +5,10 @@ import SearchInput from "../../components/common/SearchInput";
 import TextInput from "../../components/common/TextInput";
 import Select from "../../components/common/Select";
 import Button from "../../components/common/Button";
-import { Plus, Trash2 } from "lucide-react";
+import Tooltip from "../../components/common/Tooltip";
+import Accordion from "../../components/common/Accordion";
+import Typography from "../../components/common/Typography";
+import { Info, Plus, ReceiptText, Trash2 } from "lucide-react";
 
 const statusBadges = [
   { labelKey: "statusAssignedForControl", variant: "info" },
@@ -78,6 +81,12 @@ const StatusBadges = () => {
           />
         ))}
       </div>
+      <Tooltip content={t("dailyActionEntries")}>
+        <Button text={t("tooltip")} icon={<Info />} variant="outline" color="cancel" />
+      </Tooltip>
+      <Accordion label={t("servicesPendingBill")} icon={<ReceiptText />}>
+        <Typography variant="body">{t("accordionDemoContent")}</Typography>
+      </Accordion>
       {statusBadges.map(({ labelKey, variant }) => (
         <Badge key={labelKey} variant={variant}>
           {t(labelKey)}

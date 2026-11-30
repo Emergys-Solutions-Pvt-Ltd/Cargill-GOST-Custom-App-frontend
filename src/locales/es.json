@@ -149,6 +149,17 @@
   "reset": "Restablecer",
   "applyFilter": "Aplicar filtro",
   "addUser": "Agregar usuario",
+  "tooltip": "Información emergente",
+  "dailyActionEntries": "Entradas de acciones diarias",
+  "servicesPendingBill": "Servicios pendientes de facturar",
+  "accordionDemoContent": "El contenido del acordeón va aquí.",
   "selectPlaceholder": "Seleccionar",
-  "teamControl": "Control"
+  "teamControl": "Control",
+  "filter": "Filtrar",
+  "filters": "Filtros",
+  "frpMenuApps": "Aplicaciones GOST",
+  "add": "Agregar",
+  "confirmDeleteSelectedUser": "¿Está seguro de que desea eliminar el usuario seleccionado?",
+  "adjustments": "Ajustes",
+  "admin": "Administración"
 }

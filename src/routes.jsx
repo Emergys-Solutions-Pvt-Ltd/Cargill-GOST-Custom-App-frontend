@@ -10,12 +10,12 @@ import StatusBadges from "./pages/user/StatusBadges";
 export const routes = createBrowserRouter([
   { path: "/login", element: <Login /> },
   { path: "/unauthorized", element: <Unauthorized /> },
-  { path: "/badges", element: <StatusBadges /> },
   {
     path: "/",
     element: <MainLayout />,
     children: [
       { index: true, element: <Navigate to="/login" replace /> },
+      { path: "badges", element: <StatusBadges /> },
       {
         element: <ProtectedRoutes roles={["admin"]} />,
         children: [{ path: "admin", element: <AdminHome /> }],

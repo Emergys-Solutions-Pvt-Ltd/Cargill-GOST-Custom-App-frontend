@@ -149,6 +149,17 @@
   "reset": "Reset",
   "applyFilter": "Apply Filter",
   "addUser": "Add User",
+  "tooltip": "Tooltip",
+  "dailyActionEntries": "Daily Action Entries",
+  "servicesPendingBill": "Services Pending Bill",
+  "accordionDemoContent": "Accordion content goes here.",
   "selectPlaceholder": "Select",
-  "teamControl": "Control"
+  "teamControl": "Control",
+  "filter": "Filter",
+  "filters": "Filters",
+  "frpMenuApps": "GOST Menu Apps",
+  "add": "Add",
+  "confirmDeleteSelectedUser": "Are you sure you want to delete the selected user?",
+  "adjustments": "Adjustments",
+  "admin": "Admin"
 }
