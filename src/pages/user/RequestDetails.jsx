@@ -131,7 +131,7 @@ const RequestDetails = () => {
   ];
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto bg-background p-6">
+    <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
       <TicketInfoCard
         ticketId={ticketId}
         description={t("requestDescription")}

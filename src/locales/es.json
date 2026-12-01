@@ -221,6 +221,10 @@
   "corridor": "Corredor",
   "beneficiary": "Beneficiario",
   "ssptDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "datDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "ptpDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "inDevelopment": "En desarrollo",
+  "inDevelopmentMessage": "Esta página está en desarrollo. Vuelve a consultarla pronto.",
   "copyrightNotice": "© {year} Cargill, Incorporated. Todos los derechos reservados.",
   "privacyPolicy": "Política de privacidad"
 }

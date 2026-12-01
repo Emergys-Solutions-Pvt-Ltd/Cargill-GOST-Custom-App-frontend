@@ -446,7 +446,7 @@ select.input-field option {
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 1.5rem 1.75rem 2rem;
+  padding:  1.875rem;
   overflow-y: auto;
 }
 
@@ -1265,4 +1265,35 @@ table.gost-history-table tr.grouped td { border-top: none; }
   html {
     @apply font-sans;
   }
+}
+
+/* Global Scroller Style  */
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #4b4b4eb4 transparent;
+}
+
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar {
+  width:  10px;
+  height: 10px;
+  
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #4b4b4eb4;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #4b4b4eb4;
+  background-clip: content-box;
 }
