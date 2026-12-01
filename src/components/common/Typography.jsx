@@ -8,13 +8,18 @@ const variantStyles = {
   sectionHeading: 'text-lg font-semibold leading-normal text-heading',  // Semi Bold 18 / 150%
   body: 'text-sm leading-normal',                                       // Regular 14 / 150%
   bodyCompact: 'text-sm leading-5',                                     // Regular 14 / 20px
+  bodyCompactBold: 'text-sm font-semibold leading-5',                   // Semi Bold 14 / 20px
   ticketDescription: 'text-[15px] leading-[22px] text-ticket-description',
   labelControl: 'text-sm font-medium leading-normal',                   // Medium 14 / 150%
+  labelControlCount: 'text-sm font-extrabold leading-normal',           // Extra Bold 14 / 150%
+  footerText: 'text-xs font-medium leading-footer',                     // Medium 12 / 161%
+  footerLink: 'text-xs font-semibold leading-footer',                   // Semi Bold 12 / 161%
   labelNavigation: 'text-sm font-medium leading-[normal]',              // Medium 14 / auto
   supporting: 'text-[13px] leading-[normal]',                           // Regular 13 / auto
   tableHeading: 'text-xs font-semibold leading-normal',                 // Semi Bold 12 / 150%
   labelField: 'text-xs font-medium leading-[18px]',                     // Medium 12 / 18px
-  bodySmall: 'text-xs leading-normal',                                  // Regular 12 / 150%
+  fieldText: 'text-xs leading-4.5',                                     // Regular 12 / 18px
+  bodySmall: 'text-xs leading-normal',                                 // Regular 12 / 150%
   tooltip: 'text-xs leading-[13px]',                                    // Regular 12 / 13px
   userName: 'text-sm font-semibold leading-[14px]',                     // Semi Bold 14 / 14px
   userRole: 'text-[11px] leading-[12px]',                               // Regular 11 / 12px

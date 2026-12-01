@@ -209,7 +209,18 @@
   "perPage": "{size}/página",
   "pagination": "Paginación",
   "currentPage": "Página actual",
-  "ticketNumber": "Número de ticket",
-  "team": "Equipo",
-  "switchLanguage": "Cambiar idioma"
+  "switchLanguage": "Cambiar idioma",
+  "selectRange": "Seleccionar rango",
+  "dueDate": "Fecha de vencimiento",
+  "selectDateRangeError": "Seleccione un rango de fechas",
+  "enterName": "Ingrese el nombre",
+  "category": "Categoría",
+  "selectCategory": "Seleccionar categoría",
+  "categoryIt": "TI",
+  "categoryFinance": "Finanzas",
+  "corridor": "Corredor",
+  "beneficiary": "Beneficiario",
+  "ssptDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "copyrightNotice": "© {year} Cargill, Incorporated. Todos los derechos reservados.",
+  "privacyPolicy": "Política de privacidad"
 }

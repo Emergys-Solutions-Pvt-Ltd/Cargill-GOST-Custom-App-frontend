@@ -43,6 +43,7 @@ const palette = {
   surfaceMint: '#ECFFF5',
   red50: '#FDF2F2', // Figma Red/50
   navigationLightGrey: '#A6A6A6', // Figma Navigation Light Grey
+  gray600: '#4B5563', // Figma gray/600
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -119,6 +120,12 @@ export const colors = {
 
   // Language switch (inactive EN / ES label)
   'language-inactive': palette.navigationLightGrey,
+
+  // Form field label (Figma neutral/700)
+  'field-label': palette.ticketDescription,
+
+  // Copyright footer text (Figma gray/600)
+  'footer-text': palette.gray600,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

@@ -19,15 +19,19 @@ const buttonStyles = {
 /**
  * App button built on the shadcn Button. `variant`: filled | outline.
  * `color`: success | delete | cancel (outline only) | disabled (filled only). `icon` shows left of `text`.
+ * `activeCount` > 0 adds a bold "(n)" after `text`, e.g. "Filter (2)" for active filters.
  */
-const Button = ({ text, icon, variant = 'filled', color = 'success', onClick, className, ...props }) => (
+const Button = ({ text, icon, activeCount = 0, variant = 'filled', color = 'success', onClick, className, ...props }) => (
   <ShadcnButton
     onClick={onClick}
     className={cn('h-[37px] gap-2 rounded-[4px] px-3 py-0.5', buttonStyles[variant][color], className)}
     {...props}
   >
     {icon}
-    <Typography variant="labelControl">{text}</Typography>
+    <Typography variant="labelControl">
+      {text}
+      {activeCount > 0 && <Typography variant="labelControlCount"> ({activeCount})</Typography>}
+    </Typography>
   </ShadcnButton>
 );
 

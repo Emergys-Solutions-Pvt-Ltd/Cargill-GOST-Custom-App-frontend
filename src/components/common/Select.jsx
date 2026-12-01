@@ -16,6 +16,7 @@ const optionRowClassName =
  * Single select: `value` is one value. Multi select (`isMultiSelectAllowed`): `value` is an array.
  * `onChange` returns the new value. A "None" row clears the selection (null, or [] for multi select).
  * Shows 8 rows at a time and renders more options as the list scrolls.
+ * 32px tall; pass e.g. className="h-10" for another height.
  */
 const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = false, className }) => {
   const { t } = useContext(LanguageContext);
@@ -72,12 +73,12 @@ const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = 
   };
 
   return (
-    <div className={cn('w-[362px]', className)}>
+    <div className={cn('h-8 w-[362px]', className)}>
       <Popover open={isOpen} onOpenChange={handleOpenChange}>
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="flex h-8 w-full items-center justify-between gap-2 rounded-[6px] border border-input bg-muted px-2.5 py-0.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
+            className="flex h-full w-full items-center justify-between gap-2 rounded-sm border border-input bg-muted px-2.5 py-0.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
           >
             <Typography variant="body" as="span" className={cn('truncate', !selectedLabels && 'text-disabled')}>
               {selectedLabels || placeholder}

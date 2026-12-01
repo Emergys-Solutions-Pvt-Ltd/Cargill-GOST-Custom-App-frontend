@@ -37,6 +37,7 @@ export {
   ListFilter as FilterListIcon,
   Wallet as AccountBalanceWalletIcon,
   ArrowLeftRight as SyncAltIcon,
+  Calendar as CalendarTodayIcon,
   LogOut as LogoutIcon,
   // Used in the app but not on the Figma icon sheet
   Plus as AddIcon,

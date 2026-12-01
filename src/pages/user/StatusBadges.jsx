@@ -10,6 +10,8 @@ import Accordion from "../../components/common/Accordion";
 import Typography from "../../components/common/Typography";
 import FilterPanel from "../../components/common/FilterPanel";
 import DataTable from "../../components/common/DataTable";
+import DateRangePicker from "../../components/common/DateRangePicker";
+import FilterFields from "../../components/common/FilterFields";
 import { FilterAltIcon } from "../../components/icons";
 import { Info, Plus, ReceiptText, Trash2 } from "lucide-react";
 
@@ -24,11 +26,7 @@ const statusBadges = [
   { labelKey: "statusRtInError", variant: "error" },
 ];
 
-const teamOptionKeys = [
-  "teamSettlement",
-  "teamPayment",
-  "teamControl",
-];
+const teamOptionKeys = ["teamSettlement", "teamPayment", "teamControl"];
 
 const demoButtons = [
   { textKey: "applyFilter", variant: "filled", color: "success" },
@@ -38,6 +36,74 @@ const demoButtons = [
   { textKey: "addUser", variant: "outline", color: "success", icon: <Plus /> },
   { textKey: "delete", variant: "outline", color: "delete", icon: <Trash2 /> },
   { textKey: "cancel", variant: "outline", color: "cancel" },
+];
+
+// Sample filter config, shaped like the API response (labels, placeholders and option labels are locale keys).
+// Each field carries its selected `value`.
+const demoFilterFields = [
+  {
+    name: "user",
+    type: "text",
+    label: "user",
+    placeholder: "enterName",
+    value: "",
+  },
+  {
+    name: "category",
+    type: "select",
+    label: "category",
+    placeholder: "selectCategory",
+    options: [
+      { label: "categoryIt", value: "it" },
+      { label: "categoryFinance", value: "finance" },
+    ],
+    value: ["it"],
+  },
+  {
+    name: "team",
+    type: "select",
+    label: "team",
+    placeholder: "selectPlaceholder",
+    multiple: true,
+    options: teamOptionKeys.map((key) => ({ label: key, value: key })),
+    value: [],
+  },
+  { name: "dueDate", type: "dateRange", label: "dueDate", value: undefined },
+  {
+    name: "ticketNumber",
+    type: "text",
+    label: "ticketNumber",
+    placeholder: "enter",
+    value: "",
+  },
+  {
+    name: "status",
+    type: "select",
+    label: "status",
+    placeholder: "selectPlaceholder",
+    multiple: true,
+    options: statusBadges.map(({ labelKey }) => ({
+      label: labelKey,
+      value: labelKey,
+    })),
+    value: [],
+  },
+  { name: "date", type: "dateRange", label: "date", value: undefined },
+  {
+    name: "amount",
+    type: "text",
+    label: "amount",
+    placeholder: "enter",
+    value: "",
+  },
+  {
+    name: "admin",
+    type: "select",
+    label: "admin",
+    placeholder: "selectPlaceholder",
+    options: teamOptionKeys.map((key) => ({ label: key, value: key })),
+    value: [],
+  },
 ];
 
 // 25 sample tickets for the DataTable demo
@@ -56,6 +122,8 @@ const StatusBadges = () => {
   const [inputText, setInputText] = useState("");
   const [selectedTeam, setSelectedTeam] = useState(["teamControl"]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filterFields, setFilterFields] = useState(demoFilterFields);
+  const [dueDateRange, setDueDateRange] = useState();
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const teamOptions = teamOptionKeys.map((key) => ({
@@ -72,10 +140,17 @@ const StatusBadges = () => {
       key: "status",
       header: t("status"),
       sortable: false,
-      render: (ticket) => <Badge variant={ticket.status.variant}>{t(ticket.status.labelKey)}</Badge>,
+      render: (ticket) => (
+        <Badge variant={ticket.status.variant}>
+          {t(ticket.status.labelKey)}
+        </Badge>
+      ),
     },
   ];
-  const ticketsOnPage = demoTickets.slice((tablePage - 1) * tableLimit, tablePage * tableLimit);
+  const ticketsOnPage = demoTickets.slice(
+    (tablePage - 1) * tableLimit,
+    tablePage * tableLimit,
+  );
 
   const handleTableLimitChange = (size) => {
     setTableLimit(size);
@@ -83,7 +158,7 @@ const StatusBadges = () => {
   };
 
   return (
-    <main className="flex flex-col items-start gap-3 p-6">
+    <main className="flex flex-col items-start gap-3">
       <SearchInput
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
@@ -116,7 +191,12 @@ const StatusBadges = () => {
         ))}
       </div>
       <Tooltip content={t("dailyActionEntries")}>
-        <Button text={t("tooltip")} icon={<Info />} variant="outline" color="cancel" />
+        <Button
+          text={t("tooltip")}
+          icon={<Info />}
+          variant="outline"
+          color="cancel"
+        />
       </Tooltip>
       <Accordion label={t("servicesPendingBill")} icon={<ReceiptText />}>
         <Typography variant="body">{t("accordionDemoContent")}</Typography>
@@ -131,9 +211,26 @@ const StatusBadges = () => {
       <FilterPanel
         open={isFilterOpen}
         onOpenChange={setIsFilterOpen}
-        onReset={() => {}}
-        onApply={() => setIsFilterOpen(false)}
+        onReset={() =>
+          setFilterFields(
+            filterFields.map((field) => ({ ...field, value: undefined })),
+          )
+        }
+        onApply={() => {
+          console.log("Applied filters:", filterFields);
+          setIsFilterOpen(false);
+        }}
+      >
+        <FilterFields fields={filterFields} onChange={setFilterFields} />
+      </FilterPanel>
+
+      <DateRangePicker
+        label={t("dueDate")}
+        value={dueDateRange}
+        onChange={setDueDateRange}
+        errorMessage={dueDateRange?.to ? undefined : t("selectDateRangeError")}
       />
+      <DateRangePicker label={t("dueDate")} disabled />
       {statusBadges.map(({ labelKey, variant }) => (
         <Badge key={labelKey} variant={variant}>
           {t(labelKey)}

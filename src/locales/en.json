@@ -211,7 +211,18 @@
   "perPage": "{size}/page",
   "pagination": "Pagination",
   "currentPage": "Current page",
-  "ticketNumber": "Ticket Number",
-  "team": "Team",
-  "switchLanguage": "Switch language"
+  "switchLanguage": "Switch language",
+  "selectRange": "Select range",
+  "dueDate": "Due Date",
+  "selectDateRangeError": "Please select a date range",
+  "enterName": "Enter name",
+  "category": "Category",
+  "selectCategory": "Select category",
+  "categoryIt": "IT",
+  "categoryFinance": "Finance",
+  "corridor": "Corridor",
+  "beneficiary": "Beneficiary",
+  "ssptDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+  "copyrightNotice": "© {year} Cargill, Incorporated. All Rights Reserved.",
+  "privacyPolicy": "Privacy Policy"
 }
