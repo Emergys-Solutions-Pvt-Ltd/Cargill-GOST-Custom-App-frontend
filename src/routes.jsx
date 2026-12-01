@@ -1,33 +1,33 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
-import ProtectedRoutes from "./components/ProtectedRoutes";
-import MainLayout from "./pages/MainLayout";
-import Login from "./pages/Login";
-import Unauthorized from "./pages/Unauthorized";
-import AdminHome from "./pages/admin/AdminHome";
-import UserHome from "./pages/user/UserHome";
-import StatusBadges from "./pages/user/StatusBadges";
-import RequestDetails from "./pages/user/RequestDetails";
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import ProtectedRoutes from './components/ProtectedRoutes';
+import MainLayout from './pages/MainLayout';
+import Login from './pages/Login';
+import Unauthorized from './pages/Unauthorized';
+import AdminHome from './pages/admin/AdminHome';
+import UserHome from './pages/user/UserHome';
+import StatusBadges from './pages/user/StatusBadges';
+import RequestDetails from './pages/user/RequestDetails';
 
 export const routes = createBrowserRouter([
-  { path: "/login", element: <Login /> },
-  { path: "/unauthorized", element: <Unauthorized /> },
-  { path: "/badges", element: <StatusBadges /> },
-  {path: "/request-details/:ticketId?", element: <RequestDetails />},
+  { path: '/login', element: <Login /> },
+  { path: '/unauthorized', element: <Unauthorized /> },
+
   {
-    path: "/",
+    path: '/',
     element: <MainLayout />,
     children: [
       { index: true, element: <Navigate to="/login" replace /> },
-      { path: "badges", element: <StatusBadges /> },
+      { path: 'badges', element: <StatusBadges /> },
       {
-        element: <ProtectedRoutes roles={["admin"]} />,
-        children: [{ path: "admin", element: <AdminHome /> }],
+        element: <ProtectedRoutes roles={['admin']} />,
+        children: [{ path: 'admin', element: <AdminHome /> }]
       },
-      { 
-        element: <ProtectedRoutes roles={["user"]} />,
-        children: [{ path: "user", element: <UserHome /> }],
+      {
+        element: <ProtectedRoutes roles={['user']} />,
+        children: [{ path: 'user', element: <UserHome /> }]
       },
-    ],
+      { path: '/request-details/:ticketId?', element: <RequestDetails /> }
+    ]
   },
-  { path: "*", element: <Navigate to="/" replace /> },
+  { path: '*', element: <Navigate to="/" replace /> }
 ]);
