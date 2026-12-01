@@ -1,6 +1,7 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import TicketInfoCard from "@/components/common/TicketInfoCard";
+import { RequestTabsContext } from "@/context/RequestTabsContext";
 import AccordionSection from "@/components/common/AccordionSection";
 import { LanguageContext } from "@/context/LanguageContext";
 import ticketDetailsIcon from "@/assets/icons/ticket-details.svg";
@@ -43,6 +44,11 @@ const salesRows = [
 const RequestDetails = () => {
   const { ticketId = "DAT-0001798862" } = useParams();
   const { t } = useContext(LanguageContext);
+  const { openTicketTab } = useContext(RequestTabsContext);
+
+  useEffect(() => {
+    openTicketTab(ticketId);
+  }, [ticketId, openTicketTab]);
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
 

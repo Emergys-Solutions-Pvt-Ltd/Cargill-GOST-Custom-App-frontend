@@ -27,6 +27,8 @@ const variantStyles = {
   languageOption: 'text-xs font-semibold leading-3',                    // Semi Bold 12 / 12px
   languageOptionActive: 'text-xs font-bold leading-3',                  // Bold 12 / 12px
   labelStatus:'text-[11px] font-medium leading-normal',                // Medium 11 / 150%
+  tabLabel: 'text-xs leading-[normal]',                                 // Regular 12 / auto
+  tabLabelActive: 'text-xs font-medium leading-[normal]',               // Medium 12 / auto
   caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
 };
 
