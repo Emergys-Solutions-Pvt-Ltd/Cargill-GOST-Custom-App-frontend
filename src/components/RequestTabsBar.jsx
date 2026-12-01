@@ -6,20 +6,20 @@ import { NAV_ITEMS } from '@/constants/navigation';
 import RequestTabsNav from '@/components/common/RequestTabsNav';
 
 const LIST_TAB_ID = 'list';
-const ticketPath = (ticketId) => `/request-details/${ticketId}`;
 
 /** Layout tab bar: the current list module plus the open tickets. The active tab follows the route. */
 const RequestTabsBar = () => {
   const { t } = useContext(LanguageContext);
-  const { listModule, setListModule, openTicketIds, closeTicketTab } = useContext(RequestTabsContext);
+  const { listModule, changeListModule, openTicketIds, closeTicketTab } = useContext(RequestTabsContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const activeTicketId = useMatch('/request-details/:ticketId')?.params.ticketId;
+  const activeTicketId = useMatch('/:module/request-details/:ticketId')?.params.ticketId;
   const currentModule = NAV_ITEMS.find((item) => pathname.startsWith(item.path));
+  const ticketPath = (ticketId) => `${listModule.path}/request-details/${ticketId}`;
 
   useEffect(() => {
-    if (currentModule) setListModule(currentModule);
-  }, [currentModule, setListModule]);
+    if (currentModule) changeListModule(currentModule);
+  }, [currentModule, changeListModule]);
 
   const tabs = [
     { id: LIST_TAB_ID, label: t(listModule.labelKey) },
