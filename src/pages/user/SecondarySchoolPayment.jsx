@@ -102,7 +102,7 @@ const SecondarySchoolPayment = () => {
       key: 'id',
       header: t('ticketNumber'),
       render: (ticket) => (
-        <Link to={`/request-details/${ticket.id}`} className="text-link hover:underline">
+        <Link to={`request-details/${ticket.id}`} className="text-link hover:underline">
           {ticket.id}
         </Link>
       ),

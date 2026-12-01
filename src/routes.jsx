@@ -8,6 +8,9 @@ import UserHome from "./pages/user/UserHome";
 import StatusBadges from "./pages/user/StatusBadges";
 import RequestDetails from "./pages/user/RequestDetails";
 import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
+import DailyActionEntries from "./pages/user/DailyActionEntries";
+import PaymentTicketPending from "./pages/user/PaymentTicketPending";
+import InDevelopment from "./pages/InDevelopment";
 
 export const routes = createBrowserRouter([
   { path: "/login", element: <Login /> },
@@ -27,17 +30,31 @@ export const routes = createBrowserRouter([
         children: [{ path: "user", element: <UserHome /> }],
       },
       {
-        path: "/",
+        path: 'secondary-school-payment-ticket',
         children: [
-          { path: "/request-details/:ticketId?", element: <RequestDetails /> }
+          { index: true, element: <SecondarySchoolPayment /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
         ],
       },
       {
-        path: "/",
+        path: 'daily-action-entries',
         children: [
-          { path: "/secondary-school-payment-ticket", element: <SecondarySchoolPayment /> }
+          { index: true, element: <DailyActionEntries /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
         ],
       },
+      {
+        path: 'payment-ticket-pending',
+        children: [
+          { index: true, element: <PaymentTicketPending /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
+        ],
+      },
+      { path: 'billing', element: <InDevelopment /> },
+      { path: 'lsg', element: <InDevelopment /> },
+      { path: 'adjustments', element: <InDevelopment /> },
+      { path: 'af-payment', element: <InDevelopment /> },
+      { path: 'rt', element: <InDevelopment /> },
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> }

@@ -22,12 +22,7 @@ const TicketInfoCard = ({
           <Typography variant="ticketDescription">
             {t('description')} - {description}
           </Typography>
-          {ticketType && (
-            <Typography variant="bodyCompact" className="text-metadata">
-              <span className="text-ticket-description">{t('ticketType')}: </span>
-              {ticketType}
-            </Typography>
-          )}
+         
         </div>
       </div>
       <Badge
