@@ -3,6 +3,8 @@ import { cn } from '@/lib/utils';
 // Text styles from the Figma design system (Inter, 0 tracking). Add new styles here, not in pages.
 const variantStyles = {
   displayHeading: 'text-4xl font-semibold leading-tight',                // Semi Bold 36 / 125%
+  loginTitle: 'text-login-title font-bold leading-login text-heading',   // Bold 26 / 161%
+  loginMessage: 'text-base leading-login',                               // Regular 16 / 161%
   pageHeading: 'text-xl font-semibold leading-[normal] text-heading',   // Semi Bold 20 / auto
   recordHeading: 'text-xl font-bold leading-9 text-heading',            // Bold 20 / 36px
   sectionHeading: 'text-lg font-semibold leading-normal text-heading',  // Semi Bold 18 / 150%
@@ -12,8 +14,8 @@ const variantStyles = {
   ticketDescription: 'text-[15px] leading-[22px] text-ticket-description',
   labelControl: 'text-sm font-medium leading-normal',                   // Medium 14 / 150%
   labelControlCount: 'text-sm font-extrabold leading-normal',           // Extra Bold 14 / 150%
-  footerText: 'text-xs font-medium leading-footer',                     // Medium 12 / 161%
-  footerLink: 'text-xs font-semibold leading-footer',                   // Semi Bold 12 / 161%
+  footerText: 'text-footer font-medium leading-footer',                 // Medium 13 / 161%
+  footerLink: 'text-footer font-semibold leading-footer',               // Semi Bold 13 / 161%
   labelNavigation: 'text-sm font-medium leading-[normal]',              // Medium 14 / auto
   supporting: 'text-[13px] leading-[normal]',                           // Regular 13 / auto
   tableHeading: 'text-xs font-semibold leading-normal',                 // Semi Bold 12 / 150%
@@ -34,6 +36,8 @@ const variantStyles = {
 
 const defaultTags = {
   displayHeading: 'h1',
+  loginTitle: 'h2',
+  loginMessage: 'p',
   pageHeading: 'h1',
   recordHeading: 'h1',
   sectionHeading: 'h2',
