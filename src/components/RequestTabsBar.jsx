@@ -39,6 +39,7 @@ const RequestTabsBar = () => {
       activeTabId={activeTicketId ?? LIST_TAB_ID}
       onTabChange={handleTabChange}
       onTabClose={handleTabClose}
+      className="sticky top-(--header-height) z-10"
     />
   );
 };

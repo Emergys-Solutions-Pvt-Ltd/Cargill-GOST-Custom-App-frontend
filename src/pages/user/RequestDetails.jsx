@@ -9,6 +9,9 @@ import authorizationsIcon from "@/assets/icons/authorizations-sales-outstanding.
 import sampleInvoiceImage from "@/assets/sample-invoice.png";
 import { AttachFileIcon } from "@/components/icons";
 import Typography from "@/components/common/Typography";
+import Modal from "@/components/common/Modal";
+import Button from "@/components/common/Button";
+import HistoryTimeline from "@/components/common/HistoryTimeline";
 
 const salesRows = [
   {
@@ -54,6 +57,16 @@ const attachments = [
   { id: 7, name: "Detaille_saldo_2.xlsx", size: "312 KB", date: "2026-07-08" },
 ];
 
+// Sample ticket history until the API provides it (newest first; descriptions come from the backend as-is)
+const ticketHistory = [
+  { id: 1, description: "Changed Status from Assigned to Payment to Cancelled.", user: "Minakshi Talkokul", changedAt: "2025-11-05T12:24:00" },
+  { id: 2, description: "Changed Parent Status from All Status to Payment Status.", user: "Minakshi Talkokul", changedAt: "2025-11-05T12:24:00" },
+  { id: 3, description: "Changed Approval Type from Admin CS Supervisor Approval to Admin Regional Approval.", user: "Nikita Soni", changedAt: "2025-10-05T16:04:00" },
+  { id: 4, description: "Changed Parent Status from Payment Status to All Status.", user: "Nikita Soni", changedAt: "2025-10-03T18:06:00" },
+  { id: 5, description: "Changed Parent Status from All Status to Payment Status.", user: "Minakshi Talkokul", changedAt: "2025-11-05T12:24:00" },
+  { id: 6, description: "Changed Approval Type from Admin CS Supervisor Approval to Admin Regional Approval.", user: "Nikita Soni", changedAt: "2025-10-05T16:04:00" },
+];
+
 const RequestDetails = () => {
   const { ticketId = "DAT-0001798862" } = useParams();
   const { t } = useContext(LanguageContext);
@@ -64,6 +77,7 @@ const RequestDetails = () => {
   }, [ticketId, openTicketTab]);
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
   const salesColumns = [
     {
@@ -125,7 +139,7 @@ const RequestDetails = () => {
         { label: t("lastPaymentControlUser"), value: "-" },
         { label: t("approvalSubmittedOn"), value: "-" },
         { label: t("approverComments"), value: "-" },
-        { label: t("showHistory"), value: t("viewHistory"), isLink: true },
+        { label: t("showHistory"), value: t("viewHistory"), onClick: () => setIsHistoryOpen(true) },
       ],
     },
     {
@@ -175,6 +189,26 @@ const RequestDetails = () => {
           <AccordionSection key={section.id} {...section} />
         ))}
       </section>
+
+      <Modal
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+        title={t("historyTitle", { ticketId })}
+        size="xl"
+        subtitle={
+          <>
+            <Typography variant="bodySmall" className="text-muted-foreground">
+              {t("stlTicketHistory")}
+            </Typography>
+            <Typography variant="bodyCompact" className="text-link">
+              {t("stlTicketReference", { ticketId })}
+            </Typography>
+          </>
+        }
+        footer={<Button text={t("close")} className="min-w-24" onClick={() => setIsHistoryOpen(false)} />}
+      >
+        <HistoryTimeline entries={ticketHistory} />
+      </Modal>
     </main>
   );
 };

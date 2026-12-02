@@ -12,7 +12,7 @@ const COLLAPSED_DOCUMENT_COUNT = 3;
 
 /**
  * Accordion with one kind of content, picked by `type`:
- * grid (label/value `fields`), table (`columns`, `rows`, `pagination`) or documents (`documents` for DocumentList).
+ * grid (label/value `fields`; a field with `onClick` renders its value as a link button), table (`columns`, `rows`, `pagination`) or documents (`documents` for DocumentList).
  */
 const AccordionSection = ({
   title,
@@ -74,8 +74,8 @@ const AccordionSection = ({
   return (
     <Accordion label={title} icon={icon} action={showAllAction || undefined}>
       {type === 'grid' && (
-        <dl className={`grid gap-x-6 gap-y-4 ${gridClassName}`}>
-          {fields.map(({ label, value, isLink }) => (
+        <dl className={`grid gap-10 ${gridClassName}`}>
+          {fields.map(({ label, value, isLink, onClick }) => (
             <div key={label} className="flex min-w-0 flex-col gap-1.5">
               <Typography
                 variant="labelField"
@@ -84,13 +84,23 @@ const AccordionSection = ({
               >
                 {label}
               </Typography>
-              <Typography
-                variant="fieldValue"
-                as="dd"
-                className={isLink ? 'text-link underline' : 'break-words text-metadata'}
-              >
-                {value}
-              </Typography>
+              {onClick ? (
+                <dd>
+                  <Button
+                    text={value}
+                    className="h-auto bg-transparent p-0 text-link underline hover:bg-transparent cursor-pointer"
+                    onClick={onClick}
+                  />
+                </dd>
+              ) : (
+                <Typography
+                  variant="fieldValue"
+                  as="dd"
+                  className={isLink ? 'text-link underline' : 'break-words text-metadata'}
+                >
+                  {value}
+                </Typography>
+              )}
             </div>
           ))}
         </dl>

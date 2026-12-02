@@ -3,6 +3,9 @@ const DATE_FORMAT = { day: '2-digit', month: '2-digit', year: 'numeric' };
 /** Formats a date as a short numeric date in the given language, e.g. 11/30/2026 (en) or 30/11/2026 (es). */
 export const formatDate = (date, language) => date.toLocaleDateString(language, DATE_FORMAT);
 
+/** Formats the time of a date in the given language, e.g. 12:24 PM (en) or 12:24 (es). */
+export const formatTime = (date, language) => date.toLocaleTimeString(language, { hour: 'numeric', minute: '2-digit' });
+
 /** Local calendar date as YYYY-MM-DD, for comparing with ISO date strings from the API. */
 export const toIsoDate = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

@@ -14,7 +14,7 @@ const SIZE_CLASSES = {
 };
 
 /**
- * Centered modal: title + close in the header, `children` in a scrolling body, and a footer with
+ * Centered modal: title (+ optional `subtitle` content under it) and close in the header, `children` in a scrolling body, and a footer with
  * Cancel + confirm button (only when `onConfirm` is given). `footer` replaces those buttons with custom content.
  * Closes on X, Cancel or Escape, not on a background click.
  */
@@ -22,6 +22,7 @@ const Modal = ({
   open,
   onOpenChange,
   title,
+  subtitle,
   size = 'md',
   confirmLabel,
   onConfirm,
@@ -42,11 +43,14 @@ const Modal = ({
         className={`flex max-h-[calc(100svh-2rem)] flex-col gap-0 rounded-lg bg-card p-0 shadow-lg ring-0 sm:max-w-[calc(100%-2rem)] ${SIZE_CLASSES[size]}`}
       >
         <div className="flex items-center justify-between gap-6 border-b border-border px-6 py-4">
-          <DialogTitle className="text-heading">
-            <Typography as="span" variant="sectionHeading">
-              {title}
-            </Typography>
-          </DialogTitle>
+          <div className="flex min-w-0 flex-col gap-1">
+            <DialogTitle className="text-heading">
+              <Typography as="span" variant="sectionHeading">
+                {title}
+              </Typography>
+            </DialogTitle>
+            {subtitle}
+          </div>
           <DialogClose asChild>
             <Button
               icon={<CloseIcon />}
