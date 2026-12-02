@@ -23,7 +23,7 @@ const Login = () => {
         </Typography>
       </section>
 
-      <section className="flex basis-2/5 flex-col p-8">
+      <section className="flex basis-2/5 flex-col p-8 pb-0">
         <div className="flex flex-1 flex-col justify-center gap-6">
           <img src={cargillLogo} alt={t('cargillLogo')} className="w-24 mb-8" />
           <Typography variant="loginTitle">{t('gostToolName')}</Typography>

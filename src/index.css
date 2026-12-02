@@ -447,6 +447,7 @@ select.input-field option {
   flex: 1;
   min-width: 0;
   padding:  1.875rem;
+  padding-bottom:10px;
   overflow-y: auto;
 }
 
