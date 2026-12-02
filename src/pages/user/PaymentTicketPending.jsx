@@ -149,9 +149,10 @@ const PaymentTicketPending = () => {
           <Typography variant="ticketDescription">{t('ptpDescription')}</Typography>
         </div>
         <div className="flex items-center gap-3.5">
-          <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} />
+          <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} className="h-8.5" />
           <Button
             text={t('filter')}
+            className="h-8.5"
             activeCount={activeFilterCount}
             icon={<FilterAltIcon />}
             variant="outline"
