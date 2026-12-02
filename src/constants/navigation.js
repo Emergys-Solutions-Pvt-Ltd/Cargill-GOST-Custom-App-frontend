@@ -10,6 +10,9 @@ import {
   SyncAltIcon,
 } from '@/components/icons';
 
+// Route segment of the Billing Details sub-tab: /billing/request-details/:ticketId/billing-details
+export const BILLING_DETAILS_SEGMENT = 'billing-details';
+
 // Left navigation panel items, in menu order. `path` is the section root; the item is active on any page under it.
 export const NAV_ITEMS = [
   { id: 'dailyActionEntries', labelKey: 'dailyActionEntries', path: '/daily-action-entries', icon: AssignmentIcon },

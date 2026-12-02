@@ -10,7 +10,9 @@ import RequestDetails from "./pages/user/RequestDetails";
 import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
 import DailyActionEntries from "./pages/user/DailyActionEntries";
 import PaymentTicketPending from "./pages/user/PaymentTicketPending";
+import Billing from "./pages/user/Billing";
 import InDevelopment from "./pages/InDevelopment";
+import { BILLING_DETAILS_SEGMENT } from "./constants/navigation";
 
 export const routes = createBrowserRouter([
   { path: "/login", element: <Login /> },
@@ -50,7 +52,15 @@ export const routes = createBrowserRouter([
           { path: 'request-details/:ticketId', element: <RequestDetails /> },
         ],
       },
-      { path: 'billing', element: <InDevelopment /> },
+      {
+        path: 'billing',
+        children: [
+          { index: true, element: <Billing /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails hasBillingHistory /> },
+          // Billing Details sub-tab shows the same billing ticket details
+          { path: `request-details/:ticketId/${BILLING_DETAILS_SEGMENT}`, element: <RequestDetails hasBillingHistory /> },
+        ],
+      },
       { path: 'lsg', element: <InDevelopment /> },
       { path: 'adjustments', element: <InDevelopment /> },
       { path: 'af-payment', element: <InDevelopment /> },

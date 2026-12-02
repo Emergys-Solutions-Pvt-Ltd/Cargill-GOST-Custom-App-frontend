@@ -2,18 +2,33 @@ import { useContext, useEffect } from 'react';
 import { useLocation, useMatch, useNavigate } from 'react-router-dom';
 import { LanguageContext } from '@/context/LanguageContext';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
-import { NAV_ITEMS } from '@/constants/navigation';
+import { BILLING_DETAILS_SEGMENT, NAV_ITEMS } from '@/constants/navigation';
+import { SubdirectoryArrowRightIcon } from '@/components/icons';
 import RequestTabsNav from '@/components/common/RequestTabsNav';
 
 const LIST_TAB_ID = 'list';
+const TICKET_SUB_TAB_ID = 'ticket';
 
-/** Layout tab bar: the current list module plus the open tickets. The active tab follows the route. */
+/**
+ * Layout tab bar: the current list module plus the open tickets. The active tab follows the route.
+ * When the active ticket has its Billing Details open, a sub-tab row (ticket | Billing Details) shows below.
+ */
 const RequestTabsBar = () => {
   const { t } = useContext(LanguageContext);
-  const { listModule, changeListModule, openTicketIds, closeTicketTab } = useContext(RequestTabsContext);
+  const {
+    listModule,
+    changeListModule,
+    openTicketIds,
+    closeTicketTab,
+    billingDetailsTicketIds,
+    closeBillingDetailsTab,
+  } = useContext(RequestTabsContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const activeTicketId = useMatch('/:module/request-details/:ticketId')?.params.ticketId;
+  const ticketMatch = useMatch('/:module/request-details/:ticketId/*');
+  const activeTicketId = ticketMatch?.params.ticketId;
+  const isBillingDetailsActive = ticketMatch?.params['*'] === BILLING_DETAILS_SEGMENT;
+  const hasBillingDetailsTab = billingDetailsTicketIds.includes(activeTicketId);
   const currentModule = NAV_ITEMS.find((item) => pathname.startsWith(item.path));
   const ticketPath = (ticketId) => `${listModule.path}/request-details/${ticketId}`;
 
@@ -26,6 +41,15 @@ const RequestTabsBar = () => {
     ...openTicketIds.map((ticketId) => ({ id: ticketId, label: ticketId, closable: true })),
   ];
 
+  const subTabs = [
+    {
+      id: TICKET_SUB_TAB_ID,
+      label: t('ticketDetails'),
+      icon: <SubdirectoryArrowRightIcon className="size-5 text-muted-foreground" />,
+    },
+    { id: BILLING_DETAILS_SEGMENT, label: t('billingDetails'), closable: true },
+  ];
+
   const handleTabChange = (tabId) => navigate(tabId === LIST_TAB_ID ? listModule.path : ticketPath(tabId));
 
   const handleTabClose = (ticketId) => {
@@ -33,13 +57,32 @@ const RequestTabsBar = () => {
     if (ticketId === activeTicketId) navigate(listModule.path);
   };
 
+  const handleSubTabChange = (subTabId) =>
+    navigate(subTabId === TICKET_SUB_TAB_ID ? ticketPath(activeTicketId) : `${ticketPath(activeTicketId)}/${subTabId}`);
+
+  const handleSubTabClose = () => {
+    closeBillingDetailsTab(activeTicketId);
+    if (isBillingDetailsActive) navigate(ticketPath(activeTicketId));
+  };
+
   return (
-    <RequestTabsNav
-      tabs={tabs}
-      activeTabId={activeTicketId ?? LIST_TAB_ID}
-      onTabChange={handleTabChange}
-      onTabClose={handleTabClose}
-    />
+    <>
+      <RequestTabsNav
+        tabs={tabs}
+        activeTabId={activeTicketId ?? LIST_TAB_ID}
+        onTabChange={handleTabChange}
+        onTabClose={handleTabClose}
+      />
+      {hasBillingDetailsTab && (
+        <RequestTabsNav
+          variant="secondary"
+          tabs={subTabs}
+          activeTabId={isBillingDetailsActive ? BILLING_DETAILS_SEGMENT : TICKET_SUB_TAB_ID}
+          onTabChange={handleSubTabChange}
+          onTabClose={handleSubTabClose}
+        />
+      )}
+    </>
   );
 };
 

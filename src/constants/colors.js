@@ -44,6 +44,8 @@ const palette = {
   red50: '#FDF2F2', // Figma Red/50
   navigationLightGrey: '#A6A6A6', // Figma Navigation Light Grey
   gray600: '#4B5563', // Figma gray/600
+  greyIcon: '#EBEBEB', // Figma Grey Icon
+  grey: '#797979', // Figma Grey
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -126,6 +128,10 @@ export const colors = {
 
   // Copyright footer text (Figma gray/600)
   'footer-text': palette.gray600,
+
+  // History timeline connector / sub-tab group border, and timeline user + time text
+  'grey-icon': palette.greyIcon,
+  'grey-text': palette.grey,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

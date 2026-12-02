@@ -5,26 +5,31 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui
 import Button from './Button';
 import Typography from './Typography';
 
-// md = Figma size (fixed 620 x 520px); sm = confirmations; lg = wide read-only content (e.g. email preview)
+// md = Figma size (fixed 620 x 520px); sm = confirmations; lg = wide read-only content (e.g. email preview);
+// xl = history pop-up (fixed 866 x 555px)
 const SIZE_CLASSES = {
   sm: 'w-105',
   md: 'h-130 w-155',
   lg: 'w-190',
+  xl: 'h-139 w-216.5',
 };
 
 /**
- * Centered modal: title + close in the header, `children` in a scrolling body, and a footer with
- * Cancel + confirm button (only when `onConfirm` is given). Closes on X, Cancel or Escape, not on a background click.
+ * Centered modal: title (+ optional `description` below it) and close in the header, `children` in a
+ * scrolling body, and a footer with Cancel + confirm button (only when `onConfirm` is given) or a single
+ * Close button (when `hasCloseFooter`). Closes on X, Cancel/Close or Escape, not on a background click.
  */
 const Modal = ({
   open,
   onOpenChange,
   title,
+  description,
   size = 'md',
   confirmLabel,
   onConfirm,
   isConfirmDisabled = false,
   isDestructive = false,
+  hasCloseFooter = false,
   children,
 }) => {
   const { t } = useContext(LanguageContext);
@@ -39,11 +44,14 @@ const Modal = ({
         className={`flex max-h-[calc(100svh-2rem)] flex-col gap-0 rounded-lg bg-card p-0 shadow-lg ring-0 sm:max-w-[calc(100%-2rem)] ${SIZE_CLASSES[size]}`}
       >
         <div className="flex items-center justify-between gap-6 border-b border-border px-6 py-4">
-          <DialogTitle className="text-heading">
-            <Typography as="span" variant="sectionHeading">
-              {title}
-            </Typography>
-          </DialogTitle>
+          <div className="flex min-w-0 flex-col gap-2.5">
+            <DialogTitle className="text-heading">
+              <Typography as="span" variant="sectionHeading">
+                {title}
+              </Typography>
+            </DialogTitle>
+            {description}
+          </div>
           <DialogClose asChild>
             <Button
               icon={<CloseIcon />}
@@ -69,6 +77,14 @@ const Modal = ({
               onClick={onConfirm}
               disabled={isConfirmDisabled}
             />
+          </div>
+        )}
+
+        {hasCloseFooter && (
+          <div className="flex justify-end border-t border-border px-6 py-4">
+            <DialogClose asChild>
+              <Button text={t('close')} className="min-w-27" />
+            </DialogClose>
           </div>
         )}
       </DialogContent>

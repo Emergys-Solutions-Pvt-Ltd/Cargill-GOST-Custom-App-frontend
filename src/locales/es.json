@@ -223,8 +223,13 @@
   "ssptDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "datDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "ptpDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "billDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "inDevelopment": "En desarrollo",
   "inDevelopmentMessage": "Esta página está en desarrollo. Vuelve a consultarla pronto.",
   "copyrightNotice": "© {year} Cargill, Incorporated. Todos los derechos reservados.",
-  "privacyPolicy": "Política de privacidad"
+  "privacyPolicy": "Política de privacidad",
+  "historyTitle": "Historial - {ticketId}",
+  "stlBillingHistory": "Historial de facturación STL",
+  "stlBillingLink": "Facturación STL : {ticketId}",
+  "billingDetails": "Detalles de facturación"
 }

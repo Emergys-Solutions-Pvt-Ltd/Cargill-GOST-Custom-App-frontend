@@ -225,8 +225,13 @@
   "ssptDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "datDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "ptpDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+  "billDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "inDevelopment": "In Development",
   "inDevelopmentMessage": "This page is under development. Please check back soon.",
   "copyrightNotice": "© {year} Cargill, Incorporated. All Rights Reserved.",
-  "privacyPolicy": "Privacy Policy"
+  "privacyPolicy": "Privacy Policy",
+  "historyTitle": "History - {ticketId}",
+  "stlBillingHistory": "STL billing history",
+  "stlBillingLink": "STL Billing : {ticketId}",
+  "billingDetails": "Billing Details"
 }

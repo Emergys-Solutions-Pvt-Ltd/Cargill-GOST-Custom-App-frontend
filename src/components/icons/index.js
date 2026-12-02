@@ -39,6 +39,7 @@ export {
   ArrowLeftRight as SyncAltIcon,
   Calendar as CalendarTodayIcon,
   LogOut as LogoutIcon,
+  CornerDownRight as SubdirectoryArrowRightIcon, // Figma uses a rotated "reply" icon
   // Used in the app but not on the Figma icon sheet
   Plus as AddIcon,
   X as CloseIcon,
