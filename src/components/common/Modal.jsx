@@ -10,11 +10,13 @@ const SIZE_CLASSES = {
   sm: 'w-105',
   md: 'h-130 w-155',
   lg: 'w-190',
+  xl: 'w-216.25',
 };
 
 /**
  * Centered modal: title + close in the header, `children` in a scrolling body, and a footer with
- * Cancel + confirm button (only when `onConfirm` is given). Closes on X, Cancel or Escape, not on a background click.
+ * Cancel + confirm button (only when `onConfirm` is given). `footer` replaces those buttons with custom content.
+ * Closes on X, Cancel or Escape, not on a background click.
  */
 const Modal = ({
   open,
@@ -25,6 +27,7 @@ const Modal = ({
   onConfirm,
   isConfirmDisabled = false,
   isDestructive = false,
+  footer,
   children,
 }) => {
   const { t } = useContext(LanguageContext);
@@ -57,18 +60,22 @@ const Modal = ({
 
         <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
 
-        {onConfirm && (
+        {(footer || onConfirm) && (
           <div className="flex justify-end gap-3 border-t border-border px-6 py-4">
-            <DialogClose asChild>
-              <Button text={t('cancel')} color="disabled" className="min-w-24" />
-            </DialogClose>
-            <Button
-              text={confirmLabel ?? t('add')}
-              color={isDestructive ? 'delete' : 'success'}
-              className="min-w-24"
-              onClick={onConfirm}
-              disabled={isConfirmDisabled}
-            />
+            {footer ?? (
+              <>
+                <DialogClose asChild>
+                  <Button text={t('cancel')} color="disabled" className="min-w-24" />
+                </DialogClose>
+                <Button
+                  text={confirmLabel ?? t('add')}
+                  color={isDestructive ? 'delete' : 'success'}
+                  className="min-w-24"
+                  onClick={onConfirm}
+                  disabled={isConfirmDisabled}
+                />
+              </>
+            )}
           </div>
         )}
       </DialogContent>

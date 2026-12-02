@@ -12,6 +12,8 @@ import FilterPanel from "../../components/common/FilterPanel";
 import DataTable from "../../components/common/DataTable";
 import DateRangePicker from "../../components/common/DateRangePicker";
 import FilterFields from "../../components/common/FilterFields";
+import DocumentList from "../../components/common/DocumentList";
+import sampleInvoiceImage from "../../assets/sample-invoice.png";
 import { FilterAltIcon } from "../../components/icons";
 import { Info, Plus, ReceiptText, Trash2 } from "lucide-react";
 
@@ -116,6 +118,14 @@ const demoTickets = Array.from({ length: 25 }, (_, index) => ({
 }));
 
 /** Shows every status badge style (opened after Login). */
+// Demo documents for DocumentList (only the PNG has a file, so it shows a preview)
+const demoDocuments = [
+  { id: 1, name: "GP Tool Invoice.pdf", size: "312 KB", date: "2026-07-08" },
+  { id: 2, name: "Comprobanate_transfer.png", size: "312 KB", date: "2026-07-08", url: sampleInvoiceImage },
+  { id: 3, name: "Detaille_saldo.xlsx", size: "312 KB", date: "2026-07-08" },
+  { id: 4, name: "Factura_A-003-9937.pdf", size: "312 KB", date: "2026-07-08" },
+];
+
 const StatusBadges = () => {
   const { t } = useContext(LanguageContext);
   const [searchText, setSearchText] = useState("");
@@ -250,6 +260,8 @@ const StatusBadges = () => {
           }}
         />
       </div>
+
+      <DocumentList documents={demoDocuments} className="w-full" />
     </main>
   );
 };

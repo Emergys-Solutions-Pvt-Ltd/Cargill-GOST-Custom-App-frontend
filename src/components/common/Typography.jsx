@@ -3,6 +3,8 @@ import { cn } from '@/lib/utils';
 // Text styles from the Figma design system (Inter, 0 tracking). Add new styles here, not in pages.
 const variantStyles = {
   displayHeading: 'text-4xl font-semibold leading-tight',                // Semi Bold 36 / 125%
+  loginHeroTitle: 'text-login-hero font-normal leading-none',           // Regular 53 / 100%
+  loginHeroDescription: 'text-description font-normal leading-none',    // Regular 15 / 100%
   loginTitle: 'text-login-title font-bold leading-login text-heading',   // Bold 26 / 161%
   loginMessage: 'text-base leading-login',                               // Regular 16 / 161%
   pageHeading: 'text-xl font-semibold leading-[normal] text-heading',   // Semi Bold 20 / auto
@@ -32,11 +34,14 @@ const variantStyles = {
   labelStatus:'text-[11px] font-medium leading-normal',                // Medium 11 / 150%
   tabLabel: 'text-xs leading-[normal]',                                 // Regular 12 / auto
   tabLabelActive: 'text-xs font-medium leading-[normal]',               // Medium 12 / auto
+  fileType: 'text-3xs font-bold leading-none',                          // Bold 10 / 100%
   caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
 };
 
 const defaultTags = {
   displayHeading: 'h1',
+  loginHeroTitle: 'h1',
+  loginHeroDescription: 'p',
   loginTitle: 'h2',
   loginMessage: 'p',
   pageHeading: 'h1',

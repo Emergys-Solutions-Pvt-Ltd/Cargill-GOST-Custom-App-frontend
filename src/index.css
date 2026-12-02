@@ -1173,7 +1173,10 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-*: initial;
   --font-heading: var(--font-sans);
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --grid-template-rows-collapsed: 0fr; /* grid-rows-collapsed / grid-rows-expanded: animated show / hide */
+  --grid-template-rows-expanded: 1fr;
   --text-login-title: 1.625rem;
+  --text-login-hero: 3.3125rem; /* 53px */
   --text-footer: 0.8125rem;
   --leading-login: 1.61;
   --color-sidebar-ring: var(--sidebar-ring);

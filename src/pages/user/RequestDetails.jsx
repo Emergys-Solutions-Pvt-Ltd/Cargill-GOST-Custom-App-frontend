@@ -6,6 +6,8 @@ import AccordionSection from "@/components/common/AccordionSection";
 import { LanguageContext } from "@/context/LanguageContext";
 import ticketDetailsIcon from "@/assets/icons/ticket-details.svg";
 import authorizationsIcon from "@/assets/icons/authorizations-sales-outstanding.svg";
+import sampleInvoiceImage from "@/assets/sample-invoice.png";
+import { AttachFileIcon } from "@/components/icons";
 import Typography from "@/components/common/Typography";
 
 const salesRows = [
@@ -39,6 +41,17 @@ const salesRows = [
     paymentAction: "PAGAR",
     priorityPayment: "ADELANTO DE PAGO",
   },
+];
+
+// Sample attachments until the API provides them (only the PNG has a file, so only it shows a preview)
+const attachments = [
+  { id: 1, name: "GP Tool Invoice.pdf", size: "312 KB", date: "2026-07-08" },
+  { id: 2, name: "Comprobanate_transfer.png", size: "312 KB", date: "2026-07-08", url: sampleInvoiceImage },
+  { id: 3, name: "Detaille_saldo.xlsx", size: "312 KB", date: "2026-07-08" },
+  { id: 4, name: "Factura_A-003-9937.pdf", size: "312 KB", date: "2026-07-08" },
+  { id: 5, name: "Factura_A-003-9938.pdf", size: "312 KB", date: "2026-07-08" },
+  { id: 6, name: "Factura_A-003-9939.pdf", size: "312 KB", date: "2026-07-08" },
+  { id: 7, name: "Detaille_saldo_2.xlsx", size: "312 KB", date: "2026-07-08" },
 ];
 
 const RequestDetails = () => {
@@ -133,6 +146,13 @@ const RequestDetails = () => {
           setTablePage(1);
         },
       },
+    },
+    {
+      id: "attachments",
+      type: "documents",
+      title: t("attachment"),
+      icon: <AttachFileIcon />,
+      documents: attachments,
     },
   ];
 

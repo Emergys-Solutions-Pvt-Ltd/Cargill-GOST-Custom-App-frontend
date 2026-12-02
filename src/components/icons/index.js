@@ -17,6 +17,8 @@ export {
   UserMinus as PersonRemoveIcon,
   Funnel as FilterAltIcon,
   ScanEye as PreviewIcon,
+  Eye as VisibilityIcon,
+  Paperclip as AttachFileIcon,
   Maximize2 as OpenInFullIcon,
   Download as DownloadIcon,
   FileText as DescriptionIcon,
