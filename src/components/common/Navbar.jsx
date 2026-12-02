@@ -5,6 +5,7 @@ import { AuthContext } from '@/context/AuthContext';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { LogoutIcon } from '@/components/icons';
 import { getInitials } from '@/utils/userUtils';
+import { cn } from '@/lib/utils';
 import cargillLogo from '@/assets/cargill_logo.svg';
 import Typography from './Typography';
 import Divider from './Divider';
@@ -22,6 +23,7 @@ const Navbar = () => {
   const { logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const { name, role } = PLACEHOLDER_USER;
+  const isAdminUser = role.toLowerCase() === 'admin';
 
   const handleLogout = () => {
     logout();
@@ -41,7 +43,12 @@ const Navbar = () => {
               type="button"
               className="flex h-8 w-[123px] items-center gap-2.5 rounded-[4px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[16px] bg-primary text-primary-foreground">
+              <span
+                className={cn(
+                  'flex size-8 shrink-0 items-center justify-center rounded-[16px] text-primary-foreground',
+                  isAdminUser ? 'bg-avatar-admin' : 'bg-avatar-user',
+                )}
+              >
                 <Typography variant="avatarInitials">{getInitials(name)}</Typography>
               </span>
               <span className="flex min-w-0 flex-col gap-1">

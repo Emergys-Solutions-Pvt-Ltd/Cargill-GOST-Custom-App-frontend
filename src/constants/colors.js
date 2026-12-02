@@ -28,6 +28,7 @@ const palette = {
   statusInfoText: '#3B82F6',
   statusInfoBorder: '#D6E8FD',
   statusAssignedText: '#7C3AED',
+  avatarUserPurple: '#7D3CD3',
   statusAssignedBorder: '#E1D1FE',
   statusWarningSurface: '#FEF3C7',
   statusWarningText: '#D97706',
@@ -114,6 +115,10 @@ export const colors = {
   'login-panel-start': palette.loginPanelTop,
   'login-panel-end': palette.loginPanelBottom,
   'login-message': palette.textMessage,
+
+  // Navbar avatar (by role)
+  'avatar-user': palette.avatarUserPurple,
+  'avatar-admin': palette.statusInfoText,
 
   // Accordion
   'accordion-icon': palette.surfaceMint,

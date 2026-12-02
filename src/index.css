@@ -1216,6 +1216,8 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-approved: var(--approved);
   --color-badge-info: var(--badge-info);
   --color-badge-info-foreground: var(--badge-info-foreground);
+  --color-avatar-user: var(--avatar-user);
+  --color-avatar-admin: var(--avatar-admin);
   --color-badge-info-border: var(--badge-info-border);
   --color-badge-assigned: var(--badge-assigned);
   --color-badge-assigned-foreground: var(--badge-assigned-foreground);
