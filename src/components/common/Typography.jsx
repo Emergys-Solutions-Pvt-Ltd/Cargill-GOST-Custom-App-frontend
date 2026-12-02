@@ -20,6 +20,7 @@ const variantStyles = {
   supporting: 'text-[13px] leading-[normal]',                           // Regular 13 / auto
   tableHeading: 'text-xs font-semibold leading-normal',                 // Semi Bold 12 / 150%
   labelField: 'text-xs font-medium leading-[18px]',                     // Medium 12 / 18px
+  fieldValue: 'text-sm font-medium leading-none',                       // Medium 14 / 100%
   fieldText: 'text-xs leading-4.5',                                     // Regular 12 / 18px
   bodySmall: 'text-xs leading-normal',                                 // Regular 12 / 150%
   tooltip: 'text-xs leading-[13px]',                                    // Regular 12 / 13px

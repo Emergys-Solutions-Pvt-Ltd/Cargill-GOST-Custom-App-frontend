@@ -30,7 +30,7 @@ const AccordionSection = ({
                 {label}
               </Typography>
               <Typography
-                variant="bodyCompact"
+                variant="fieldValue"
                 as="dd"
                 className={isLink ? 'text-link underline' : 'break-words text-metadata'}
               >
