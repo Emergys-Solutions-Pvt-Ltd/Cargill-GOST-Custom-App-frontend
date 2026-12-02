@@ -27,7 +27,7 @@ const HistoryTimeline = ({ entries }) => {
         return (
           <li key={id} className="relative flex justify-between gap-4 pb-5 pl-6 last:pb-0">
             <span className="absolute top-1.5 left-0 size-2.5 rounded-full bg-primary" aria-hidden="true" />
-            {!isLast && <span className="absolute top-4 bottom-0 left-1 w-0.5 bg-primary" aria-hidden="true" />}
+            {!isLast && <span className="absolute top-5 bottom-0 left-1 w-0.5 bg-timeline-line" aria-hidden="true" />}
             <div className="flex min-w-0 flex-col gap-1">
               <Typography variant="bodyCompactBold" className="text-heading">
                 {description}
