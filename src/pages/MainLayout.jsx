@@ -17,7 +17,7 @@ const MainLayout = () => (
       <NavigationPanel topBar={<RequestTabsBar />}>
         <div className="flex flex-1 flex-col">
           <Outlet />
-          <CopyrightFooter className="mt-auto " />
+          <CopyrightFooter className="mt-auto pt-2" />
         </div>
       </NavigationPanel>
       

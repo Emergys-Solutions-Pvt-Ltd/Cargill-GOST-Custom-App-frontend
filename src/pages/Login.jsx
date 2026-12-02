@@ -6,6 +6,7 @@ import Button from '../components/common/Button';
 import CopyrightFooter from '../components/common/CopyrightFooter';
 import cargillLogo from '../assets/cargill_logo.svg';
 import loginBackgroundImage from '../assets/loginHonnyImage.svg';
+import loginBackGroungImagePng from "../assets/HonyImageLoginPng.png"
 
 const Login = () => {
   const { t } = useContext(LanguageContext);
@@ -14,7 +15,7 @@ const Login = () => {
   return (
     <main className="flex min-h-screen flex-col gap-4 bg-background p-4 md:flex-row justify-between">
       <section className="relative isolate flex basis-3/5 md:basis-210.75 flex-col justify-end gap-2 overflow-hidden rounded-xl p-10 text-primary-foreground">
-        <img src={loginBackgroundImage} alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src={loginBackGroungImagePng} alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover" />
         <Typography variant="displayHeading" className="max-w-xs">
           {t('enterpriseServicePortal')}
         </Typography>
