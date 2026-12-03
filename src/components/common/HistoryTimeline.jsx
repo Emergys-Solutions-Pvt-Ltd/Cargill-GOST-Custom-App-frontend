@@ -1,36 +1,54 @@
+import { useContext } from 'react';
+import { LanguageContext } from '@/context/LanguageContext';
+import { formatDate, formatTime } from '@/utils/dateUtils';
 import Typography from './Typography';
 
 /**
- * Vertical activity timeline: a green dot per entry joined by a connector line.
- * `entries`: [{ id, action, user, date, time }], newest first.
+ * Vertical timeline of changes, newest first as given: a green dot per entry joined by a line,
+ * the change and who made it on the left, date and time on the right.
+ * `entries` is [{ id, description, user, changedAt }] where `changedAt` is an ISO date-time string.
  */
-const HistoryTimeline = ({ entries }) => (
-  <ol className="flex flex-col pr-5">
-    {entries.map((entry, index) => (
-      <li key={entry.id} className="flex gap-4.5">
-        <div className="flex w-7.5 shrink-0 flex-col items-center pt-1">
-          <span className="size-3 shrink-0 rounded-full bg-primary" />
-          {index < entries.length - 1 && <span className="w-0.5 flex-1 bg-grey-icon" />}
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5 pb-7">
-          <Typography variant="bodyRelaxedBold" as="p" className="text-metadata">
-            {entry.action}
-          </Typography>
-          <Typography variant="bodyRelaxed" className="text-grey-text">
-            {entry.user}
-          </Typography>
-        </div>
-        <div className="flex w-28.5 shrink-0 flex-col items-end gap-0.5 pb-7">
-          <Typography variant="captionRelaxedMedium" className="text-metadata">
-            {entry.date}
-          </Typography>
-          <Typography variant="captionRelaxed" className="text-grey-text">
-            {entry.time}
-          </Typography>
-        </div>
-      </li>
-    ))}
-  </ol>
-);
+const HistoryTimeline = ({ entries }) => {
+  const { t, language } = useContext(LanguageContext);
+
+  if (entries.length === 0) {
+    return (
+      <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
+        {t('noHistory')}
+      </Typography>
+    );
+  }
+
+  return (
+    <ol>
+      {entries.map(({ id, description, user, changedAt }, index) => {
+        const changedDate = new Date(changedAt);
+        const isLast = index === entries.length - 1;
+        return (
+          <li key={id} className="relative flex justify-between gap-4 pb-5 pl-6 last:pb-0">
+            <span className="absolute top-1.5 left-0 size-2.5 rounded-full bg-primary" aria-hidden="true" />
+            {!isLast && <span className="absolute top-5 bottom-0 left-1 w-0.5 bg-timeline-line" aria-hidden="true" />}
+            <div className="flex min-w-0 flex-col gap-1">
+              <Typography variant="bodyCompactBold" className="text-heading">
+                {description}
+              </Typography>
+              <Typography variant="bodySmall" className="text-muted-foreground">
+                {user}
+              </Typography>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Typography variant="bodySmall" className="text-heading">
+                {formatDate(changedDate, language)}
+              </Typography>
+              <Typography variant="bodySmall" className="text-muted-foreground">
+                {formatTime(changedDate, language)}
+              </Typography>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
 
 export default HistoryTimeline;

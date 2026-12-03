@@ -8,6 +8,8 @@ import RequestTabsNav from '@/components/common/RequestTabsNav';
 
 const LIST_TAB_ID = 'list';
 const TICKET_SUB_TAB_ID = 'ticket';
+// Pages that are not request lists, so the tab bar is hidden on them
+const PATHS_WITHOUT_TABS = ['/admin', '/unauthorized'];
 
 /**
  * Layout tab bar: the current list module plus the open tickets. The active tab follows the route.
@@ -64,6 +66,8 @@ const RequestTabsBar = () => {
     closeBillingDetailsTab(activeTicketId);
     if (isBillingDetailsActive) navigate(ticketPath(activeTicketId));
   };
+
+  if (PATHS_WITHOUT_TABS.some((path) => pathname.startsWith(path))) return null;
 
   return (
     <>

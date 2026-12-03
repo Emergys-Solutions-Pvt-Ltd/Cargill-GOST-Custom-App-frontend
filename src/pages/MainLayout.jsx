@@ -15,11 +15,12 @@ const MainLayout = () => (
     <div className="flex min-h-svh flex-col">
       <Navbar />
       <NavigationPanel topBar={<RequestTabsBar />}>
-        <div className="flex-1">
+        <div className="flex flex-1 flex-col">
           <Outlet />
+          <CopyrightFooter className="mt-auto pt-2" />
         </div>
       </NavigationPanel>
-      <CopyrightFooter className="pb-2.5" />
+      
     </div>
   </RequestTabsProvider>
 );

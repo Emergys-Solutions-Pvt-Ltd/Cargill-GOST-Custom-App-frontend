@@ -5,6 +5,13 @@
 /* Global font: Inter from src/assets/fonts/Inter (the weights the Typography variants use) */
 @font-face {
   font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
   src: url('./assets/fonts/Inter/Inter-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
@@ -447,6 +454,7 @@ select.input-field option {
   flex: 1;
   min-width: 0;
   padding:  1.875rem;
+  padding-bottom:10px;
   overflow-y: auto;
 }
 
@@ -1172,6 +1180,12 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-*: initial;
   --font-heading: var(--font-sans);
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --grid-template-rows-collapsed: 0fr; /* grid-rows-collapsed / grid-rows-expanded: animated show / hide */
+  --grid-template-rows-expanded: 1fr;
+  --text-login-title: 1.625rem;
+  --text-login-hero: 3.3125rem; /* 53px */
+  --text-footer: 0.8125rem;
+  --leading-login: 1.61;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -1212,6 +1226,8 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-approved: var(--approved);
   --color-badge-info: var(--badge-info);
   --color-badge-info-foreground: var(--badge-info-foreground);
+  --color-avatar-user: var(--avatar-user);
+  --color-avatar-admin: var(--avatar-admin);
   --color-badge-info-border: var(--badge-info-border);
   --color-badge-assigned: var(--badge-assigned);
   --color-badge-assigned-foreground: var(--badge-assigned-foreground);
@@ -1237,6 +1253,10 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-footer-text: var(--footer-text);
   --color-grey-icon: var(--grey-icon);
   --color-grey-text: var(--grey-text);
+  --color-timeline-line: var(--timeline-line);
+  --color-error-title: var(--error-title);
+  --color-error-message: var(--error-message);
+  --tracking-error: 0.3rem; /* 4.8px: 404 page title */
   /* Figma text sizes and line heights the default Tailwind scale doesn't have */
   --text-3xs: 0.625rem; /* 10px */
   --text-2xs: 0.6875rem; /* 11px */
@@ -1269,33 +1289,29 @@ table.gost-history-table tr.grouped td { border-top: none; }
   }
 }
 
-/* Global Scroller Style  */
+/* Global scrollbar style: every scrolling element (page, main content, tables, modals) */
 
-/* Firefox */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #4b4b4eb4 transparent;
+/* Firefox (only where ::-webkit-scrollbar isn't supported; in Chrome these would override the rules below) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
 }
 
 /* Chrome, Edge, Safari */
-html::-webkit-scrollbar {
-  width:  10px;
+*::-webkit-scrollbar {
+  width: 10px;
   height: 10px;
-  
 }
 
-html::-webkit-scrollbar-track {
+*::-webkit-scrollbar-track {
   background: transparent;
 }
 
-html::-webkit-scrollbar-thumb {
-  background: #4b4b4eb4;
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
   border: 1px solid transparent;
-  background-clip: content-box;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-  background: #4b4b4eb4;
   background-clip: content-box;
 }

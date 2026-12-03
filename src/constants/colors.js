@@ -28,6 +28,7 @@ const palette = {
   statusInfoText: '#3B82F6',
   statusInfoBorder: '#D6E8FD',
   statusAssignedText: '#7C3AED',
+  avatarUserPurple: '#7D3CD3',
   statusAssignedBorder: '#E1D1FE',
   statusWarningSurface: '#FEF3C7',
   statusWarningText: '#D97706',
@@ -46,6 +47,10 @@ const palette = {
   gray600: '#4B5563', // Figma gray/600
   greyIcon: '#EBEBEB', // Figma Grey Icon
   grey: '#797979', // Figma Grey
+  scrollbarThumb: '#CCCCCC',
+  timelineLine: '#EBEBEB',
+  errorTitleGrey: '#565656', // not in Figma variables: 404 page title
+  navigationGrey: '#4E4E4E', // Figma Navigation Grey // not in Figma variables: history timeline connector // not in Figma: custom scrollbar thumb
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -117,6 +122,10 @@ export const colors = {
   'login-panel-end': palette.loginPanelBottom,
   'login-message': palette.textMessage,
 
+  // Navbar avatar (by role)
+  'avatar-user': palette.avatarUserPurple,
+  'avatar-admin': palette.statusInfoText,
+
   // Accordion
   'accordion-icon': palette.surfaceMint,
 
@@ -132,6 +141,16 @@ export const colors = {
   // History timeline connector / sub-tab group border, and timeline user + time text
   'grey-icon': palette.greyIcon,
   'grey-text': palette.grey,
+
+  // Custom scrollbar (index.css)
+  'scrollbar-thumb': palette.scrollbarThumb,
+
+  // History timeline connector line
+  'timeline-line': palette.timelineLine,
+
+  // 404 page (title and message)
+  'error-title': palette.errorTitleGrey,
+  'error-message': palette.navigationGrey,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

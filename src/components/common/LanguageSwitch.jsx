@@ -15,14 +15,14 @@ const LanguageSwitch = ({ className }) => {
       onClick={toggleLanguage}
       aria-label={t('switchLanguage')}
       className={cn(
-        'relative flex h-7.5 w-20.5 items-center rounded-full border border-input bg-card p-px outline-none focus-visible:ring-2 focus-visible:ring-ring/25',
+        'relative flex h-7.5 w-20.4 items-center justify-center rounded-full border border-input bg-card p-px outline-none focus-visible:ring-2 focus-visible:ring-ring/25',
         className,
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'absolute top-0.5 left-px h-6 w-9.5 rounded-full bg-primary transition-transform duration-300 ease-in-out',
+          'absolute top-0.7 left-px h-6 w-9.5 rounded-full bg-primary  transition-transform duration-300 ease-in-out',
           language === 'es' && 'translate-x-9.5',
         )}
       />

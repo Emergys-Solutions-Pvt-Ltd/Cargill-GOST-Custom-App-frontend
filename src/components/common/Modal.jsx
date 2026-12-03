@@ -1,7 +1,12 @@
 import { useContext } from 'react';
 import { CloseIcon } from '@/components/icons';
 import { LanguageContext } from '@/context/LanguageContext';
-import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle
+} from '@/components/ui/dialog';
 import Button from './Button';
 import Typography from './Typography';
 
@@ -11,7 +16,7 @@ const SIZE_CLASSES = {
   sm: 'w-105',
   md: 'h-130 w-155',
   lg: 'w-190',
-  xl: 'h-139 w-216.5',
+  xl: 'h-139 w-216.5'
 };
 
 /**
@@ -24,14 +29,17 @@ const Modal = ({
   onOpenChange,
   title,
   description,
+  subtitle,
   size = 'md',
   confirmLabel,
   onConfirm,
   isConfirmDisabled = false,
   isDestructive = false,
   hasCloseFooter = false,
-  children,
+  footer,
+  children
 }) => {
+  console.log(open, 'Modal open state  ');
   const { t } = useContext(LanguageContext);
 
   return (
@@ -39,10 +47,9 @@ const Modal = ({
       <DialogContent
         showCloseButton={false}
         aria-describedby={undefined}
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={(event) => event.preventDefault()}
-        className={`flex max-h-[calc(100svh-2rem)] flex-col gap-0 rounded-lg bg-card p-0 shadow-lg ring-0 sm:max-w-[calc(100%-2rem)] ${SIZE_CLASSES[size]}`}
-      >
+        onOpenAutoFocus={event => event.preventDefault()}
+        onInteractOutside={event => event.preventDefault()}
+        className={`flex max-h-[calc(100svh-2rem)] flex-col gap-0 rounded-lg bg-card p-0 shadow-lg ring-0 sm:max-w-[calc(100%-2rem)] ${SIZE_CLASSES[size]}`}>
         <div className="flex items-center justify-between gap-6 border-b border-border px-6 py-4">
           <div className="flex min-w-0 flex-col gap-2.5">
             <DialogTitle className="text-heading">
@@ -65,18 +72,26 @@ const Modal = ({
 
         <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
 
-        {onConfirm && (
+        {(footer || onConfirm) && (
           <div className="flex justify-end gap-3 border-t border-border px-6 py-4">
-            <DialogClose asChild>
-              <Button text={t('cancel')} color="disabled" className="min-w-24" />
-            </DialogClose>
-            <Button
-              text={confirmLabel ?? t('add')}
-              color={isDestructive ? 'delete' : 'success'}
-              className="min-w-24"
-              onClick={onConfirm}
-              disabled={isConfirmDisabled}
-            />
+            {footer ?? (
+              <>
+                <DialogClose asChild>
+                  <Button
+                    text={t('cancel')}
+                    color="disabled"
+                    className="min-w-24"
+                  />
+                </DialogClose>
+                <Button
+                  text={confirmLabel ?? t('add')}
+                  color={isDestructive ? 'delete' : 'success'}
+                  className="min-w-24"
+                  onClick={onConfirm}
+                  disabled={isConfirmDisabled}
+                />
+              </>
+            )}
           </div>
         )}
 
