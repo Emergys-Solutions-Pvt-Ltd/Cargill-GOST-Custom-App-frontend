@@ -29,6 +29,7 @@ export {
   MapPin as LocationOnIcon,
   Globe as LanguageIcon,
   Mail as MailIcon,
+  RotateCcw as RefreshIcon,
   Trash2 as DeleteIcon,
   ReceiptText as ReceiptLongIcon,
   History as HistoryIcon,
@@ -45,4 +46,6 @@ export {
   Plus as AddIcon,
   X as CloseIcon,
   Search as SearchIcon,
+  Pencil as EditIcon,
+  EllipsisVertical as MoreVertIcon,
 } from 'lucide-react';

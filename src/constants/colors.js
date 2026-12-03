@@ -46,7 +46,9 @@ const palette = {
   navigationLightGrey: '#A6A6A6', // Figma Navigation Light Grey
   gray600: '#4B5563', // Figma gray/600
   scrollbarThumb: '#CCCCCC',
-  timelineLine: '#EBEBEB', // not in Figma variables: history timeline connector // not in Figma: custom scrollbar thumb
+  timelineLine: '#EBEBEB',
+  errorTitleGrey: '#565656', // not in Figma variables: 404 page title
+  navigationGrey: '#4E4E4E', // Figma Navigation Grey // not in Figma variables: history timeline connector // not in Figma: custom scrollbar thumb
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -139,6 +141,10 @@ export const colors = {
 
   // History timeline connector line
   'timeline-line': palette.timelineLine,
+
+  // 404 page (title and message)
+  'error-title': palette.errorTitleGrey,
+  'error-message': palette.navigationGrey,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

@@ -5,6 +5,13 @@
 /* Global font: Inter from src/assets/fonts/Inter (the weights the Typography variants use) */
 @font-face {
   font-family: 'Inter';
+  src: url('./assets/fonts/Inter/Inter-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
   src: url('./assets/fonts/Inter/Inter-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
@@ -1245,6 +1252,9 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-field-label: var(--field-label);
   --color-footer-text: var(--footer-text);
   --color-timeline-line: var(--timeline-line);
+  --color-error-title: var(--error-title);
+  --color-error-message: var(--error-message);
+  --tracking-error: 0.3rem; /* 4.8px: 404 page title */
   /* Figma text sizes and line heights the default Tailwind scale doesn't have */
   --text-3xs: 0.625rem; /* 10px */
   --text-2xs: 0.6875rem; /* 11px */

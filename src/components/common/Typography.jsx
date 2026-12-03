@@ -36,6 +36,8 @@ const variantStyles = {
   tabLabelActive: 'text-xs font-medium leading-[normal]',               // Medium 12 / auto
   fileType: 'text-3xs font-bold leading-none',                          // Bold 10 / 100%
   caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
+  errorTitle: 'text-3xl font-medium leading-normal tracking-error uppercase', // Medium 30 / auto, 4.8px tracking
+  errorMessage: 'text-lg font-light leading-7',                         // Light 18 / 28px
 };
 
 const defaultTags = {

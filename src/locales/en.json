@@ -236,5 +236,20 @@
   "inDevelopment": "In Development",
   "inDevelopmentMessage": "This page is under development. Please check back soon.",
   "copyrightNotice": "© {year} Cargill, Incorporated. All Rights Reserved.",
-  "privacyPolicy": "Privacy Policy"
+  "privacyPolicy": "Privacy Policy",
+  "userManagementControl": "User Management Control",
+  "accessControl": "Access Control",
+  "userRole": "User Role",
+  "mobileNumber": "Mobile Number",
+  "moreActions": "More actions",
+  "email": "Email",
+  "userNamePlaceholder": "John Smith",
+  "emailPlaceholder": "john.smith@cargill.com",
+  "mobileNumberPlaceholder": "+91 7876564534",
+  "save": "Save",
+  "pageNotFound": "Page Not Found",
+  "pageNotFoundMessage": "We couldn't find the page you were looking for. They'll appear here once the connection is restored.",
+  "contactSupport": "Contact Support",
+  "tryAgain": "Try Again",
+  "tryingAgain": "Trying again..."
 }
