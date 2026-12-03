@@ -224,7 +224,7 @@ const RequestDetails = () => {
           label: t('showHistory'),
           value: t('viewHistory'),
           isLink: true,
-          onClick:  () => setIsHistoryOpen(true)
+          onClick: () => setIsHistoryOpen(true)
         }
       ]
     },
@@ -274,14 +274,13 @@ const RequestDetails = () => {
         ))}
       </section>
 
-
-        <BillingHistoryModal
-          open={isHistoryOpen}
-          onOpenChange={setIsHistoryOpen}
-          ticketId={ticketId}
-          entries={billingHistoryEntries}
-          onOpenBillingDetails={openBillingDetails}
-        />
+      <BillingHistoryModal
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+        ticketId={ticketId}
+        entries={billingHistoryEntries}
+        onOpenBillingDetails={openBillingDetails}
+      />
 
       <Modal
         open={isHistoryOpen}
@@ -293,7 +292,10 @@ const RequestDetails = () => {
             <Typography variant="bodySmall" className="text-muted-foreground">
               {t('stlTicketHistory')}
             </Typography>
-            <Typography variant="bodyCompact" className="text-link">
+            <Typography
+              variant="bodyCompact"
+              className="text-link"
+              onClick={openBillingDetails}>
               {t('stlTicketReference', { ticketId })}
             </Typography>
           </>

@@ -57,7 +57,7 @@ const Modal = ({
                 {title}
               </Typography>
             </DialogTitle>
-            {description}
+            {subtitle}
           </div>
           <DialogClose asChild>
             <Button
