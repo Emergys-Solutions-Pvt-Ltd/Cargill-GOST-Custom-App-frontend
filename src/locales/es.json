@@ -253,5 +253,16 @@
   "tryingAgain": "Intentando de nuevo...",
     "stlBillingHistory": "Historial de facturación STL",
   "stlBillingLink": "Facturación STL : {ticketId}",
-  "billingDetails": "Detalles de facturación"
+  "billingDetails": "Detalles de facturación",
+  "userAdded": "Usuario agregado correctamente.",
+  "userUpdated": "Usuario actualizado correctamente.",
+  "userDeleted": "Usuario eliminado correctamente.",
+  "emailAlreadyExists": "Ya existe un usuario con este correo electrónico.",
+  "userNameAlreadyExists": "Ya existe un usuario con este nombre.",
+  "userNotFound": "Este usuario ya no existe.",
+  "cannotDeleteOwnAccount": "No puede eliminar su propia cuenta.",
+  "lastAdminMustRemain": "Debe quedar al menos un administrador.",
+  "invalidUserDetails": "Revise los datos ingresados. El número de móvil debe tener entre 7 y 15 dígitos.",
+  "saving": "Guardando...",
+  "adding": "Agregando..."
 }

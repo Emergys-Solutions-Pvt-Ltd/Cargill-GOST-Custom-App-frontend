@@ -19,3 +19,45 @@ export const getFRList = async (body) => {
   }
 };
 
+// Admin > Access Control users. Each returns the backend's { success, message, data } reply.
+
+/** body: { search, page, pageSize, sortBy, sortOrder } → data: { users: [{ userGuid, roleCode, userName, email, phoneNo }], pagination } */
+export const getUsers = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_USERS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: { roleCode, userName, email, phoneNo } */
+export const addUser = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.ADD_USER, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: { userGuid, roleCode, userName, email, phoneNo } */
+export const editUser = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.EDIT_USER, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: { userGuids: [...] } */
+export const deleteUsers = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.DELETE_USERS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+

@@ -22,12 +22,16 @@ const getSortIcon = (isSorted, direction) => {
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
  *   rows        the current page of data; sorting reorders this page only
  *   rowKey      field that identifies a row (default "id")
+ *   sort        optional server-side sort { column, direction, toggle(columnKey) }; when given, rows are shown
+ *               in the order received and header clicks call toggle instead of sorting the page locally
  *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
  *               leave it out to hide the footer
  */
-const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessage, emptyMessage, pagination }) => {
+const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessage, emptyMessage, sort: serverSort, pagination }) => {
   const { t } = useContext(LanguageContext);
-  const { sorted: sortedRows, sort } = useSortedRows(rows);
+  const { sorted, sort: localSort } = useSortedRows(rows);
+  const sort = serverSort ?? localSort;
+  const sortedRows = serverSort ? rows : sorted;
 
   let statusMessage = null;
   if (loading) statusMessage = loadingMessage || t('loading');

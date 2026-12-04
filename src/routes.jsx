@@ -65,6 +65,10 @@ export const routes = createBrowserRouter([
       { path: 'adjustments', element: <InDevelopment /> },
       { path: 'af-payment', element: <InDevelopment /> },
       { path: 'rt', element: <InDevelopment /> },
+      {
+        path: "admin",
+        element: <AdminHome />,
+      }
     ],
   },
   { path: "*", element: <Navigate to="/" replace /> },

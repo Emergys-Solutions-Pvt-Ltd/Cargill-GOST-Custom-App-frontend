@@ -1,4 +1,5 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import { AddIcon, AdminPanelSettingsIcon, DeleteIcon, EditIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
@@ -12,10 +13,14 @@ import ConfirmDialog from '@/components/common/ConfirmDialog';
 import FormField from '@/components/common/FormField';
 import TextInput from '@/components/common/TextInput';
 import Select from '@/components/common/Select';
-import { getInitials } from '@/utils/userUtils';
+import { getInitials, getUserErrorKey } from '@/utils/userUtils';
+import { addUser, deleteUsers, editUser, getUsers } from '@/config/listAPI';
 import { cn } from '@/lib/utils';
 
-const emptyUser = { role: 'user', name: '', email: '', mobile: '' };
+const ADMIN_ROLE = 'sysadmin';
+const emptyUser = { roleCode: 'user', userName: '', email: '', phoneNo: '' };
+const emptyUserPage = { users: [], totalItems: 0, totalPages: 0 };
+const SEARCH_DELAY_MS = 300;
 
 /** Round initials badge next to a user's name: tinted blue for admins, purple for users. */
 const UserAvatar = ({ name, isAdmin }) => (
@@ -29,46 +34,62 @@ const UserAvatar = ({ name, isAdmin }) => (
   </span>
 );
 
-// Sample users until the API provides them (`role` is a locale key: admin | user)
-const sampleUsers = [
-  { id: 1, role: 'user', name: 'Guido Paladino', email: 'Guido_Paladino@cargill.com', mobile: '+91 8986578909' },
-  { id: 2, role: 'user', name: 'Veronica Cavalleri', email: 'Veronica_Cavalleri@cargill.com', mobile: '+91 8986578909' },
-  { id: 3, role: 'admin', name: 'Roberto Joanne Yoshihiro', email: 'Roberto_Yoshihiro@cargill.com', mobile: '+91 8986578909' },
-  { id: 4, role: 'user', name: 'Mariela Azara', email: 'Mariela_Azara@cargill.com', mobile: '+91 8986578909' },
-  { id: 5, role: 'admin', name: 'Maximiliano Pace', email: 'Maximiliano_Pace@cargill.com', mobile: '+91 8986578909' },
-  { id: 6, role: 'user', name: 'Lucia Fernandez', email: 'Lucia_Fernandez@cargill.com', mobile: '+91 8986578910' },
-  { id: 7, role: 'user', name: 'Martin Gomez', email: 'Martin_Gomez@cargill.com', mobile: '+91 8986578911' },
-  { id: 8, role: 'admin', name: 'Sofia Romero', email: 'Sofia_Romero@cargill.com', mobile: '+91 8986578912' },
-  { id: 9, role: 'user', name: 'Diego Alvarez', email: 'Diego_Alvarez@cargill.com', mobile: '+91 8986578913' },
-  { id: 10, role: 'user', name: 'Valentina Ruiz', email: 'Valentina_Ruiz@cargill.com', mobile: '+91 8986578914' },
-  { id: 11, role: 'admin', name: 'Julio Rossie', email: 'Julio_Rossie@cargill.com', mobile: '+91 8986578915' },
-  { id: 12, role: 'user', name: 'Camila Torres', email: 'Camila_Torres@cargill.com', mobile: '+91 8986578916' },
-];
-
-/** Admin > Access Control: searchable, paged list of users with Add User, and a row menu to edit (same popup) or delete (with confirmation). */
+/** Admin > Access Control: searchable, sortable, paged list of users from the RBAC API, with Add User and a row menu to edit (same popup) or delete (with confirmation). */
 const AdminHome = () => {
   const { t } = useContext(LanguageContext);
-  const [users, setUsers] = useState(sampleUsers);
+  const [userPage, setUserPage] = useState(emptyUserPage);
+  const [isLoadingUsers, setIsLoadingUsers] = useState(true);
+  const [reloadCount, setReloadCount] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(8);
+  const [sort, setSort] = useState({ column: '', direction: 'asc' });
   const [isUserModalOpen, setIsUserModalOpen] = useState(false);
   const [userForm, setUserForm] = useState(emptyUser);
-  const [editingUserId, setEditingUserId] = useState(null);
+  const [editingUserGuid, setEditingUserGuid] = useState(null);
+  const [isSavingUser, setIsSavingUser] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
-  const isEditingUser = editingUserId !== null;
+  const isEditingUser = editingUserGuid !== null;
+
+  // Reload the list whenever search, page, page size or sort change (search waits until typing pauses)
+  useEffect(() => {
+    let isCancelled = false;
+    const timer = setTimeout(async () => {
+      setIsLoadingUsers(true);
+      try {
+        const { data: { users, pagination } } = await getUsers({
+          search: searchText.trim(),
+          page,
+          pageSize: limit,
+          sortBy: sort.column || undefined,
+          sortOrder: sort.column ? sort.direction : undefined,
+        });
+        if (!isCancelled) setUserPage({ users, totalItems: pagination.totalItems, totalPages: pagination.totalPages });
+      } catch (error) {
+        if (!isCancelled) toast.error(t(getUserErrorKey(error)));
+      } finally {
+        if (!isCancelled) setIsLoadingUsers(false);
+      }
+    }, SEARCH_DELAY_MS);
+    return () => {
+      isCancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchText, page, limit, sort, reloadCount, t]);
+
+  const reloadUsers = () => setReloadCount((count) => count + 1);
 
   const roleOptions = [
     { label: t('user'), value: 'user' },
-    { label: t('admin'), value: 'admin' },
+    { label: t('admin'), value: ADMIN_ROLE },
   ];
-  const isUserFormComplete = userForm.name.trim() !== '' && userForm.email.trim() !== '';
+  // Mobile number is required when adding; when editing it may be left empty
+  const isUserFormComplete =
+    userForm.userName.trim() !== '' && userForm.email.trim() !== '' && (isEditingUser || userForm.phoneNo.trim() !== '');
 
-  const normalizedSearch = searchText.trim().toLowerCase();
-  const visibleUsers = users.filter((user) =>
-    [user.name, user.email, user.mobile].some((text) => text.toLowerCase().includes(normalizedSearch)),
-  );
-  const usersOnPage = visibleUsers.slice((page - 1) * limit, page * limit);
+  const userModalConfirmLabel = isEditingUser
+    ? t(isSavingUser ? 'saving' : 'save')
+    : t(isSavingUser ? 'adding' : 'add');
 
   const handleSearchChange = (event) => {
     setSearchText(event.target.value);
@@ -80,34 +101,64 @@ const AdminHome = () => {
     setPage(1);
   };
 
+  // Click a column to sort by it, again to reverse
+  const toggleSort = (column) => {
+    setSort((current) => ({
+      column,
+      direction: current.column === column && current.direction === 'asc' ? 'desc' : 'asc',
+    }));
+    setPage(1);
+  };
+
   const updateUserFormField = (field, value) => setUserForm((user) => ({ ...user, [field]: value }));
 
   const handleUserModalOpenChange = (isOpen) => {
     if (!isOpen) {
       setUserForm(emptyUser);
-      setEditingUserId(null);
+      setEditingUserGuid(null);
     }
     setIsUserModalOpen(isOpen);
   };
 
   // Opens the same popup as Add User, filled with this user's details
-  const openEditUser = ({ id, role, name, email, mobile }) => {
-    setUserForm({ role, name, email, mobile });
-    setEditingUserId(id);
+  const openEditUser = ({ userGuid, roleCode, userName, email, phoneNo }) => {
+    setUserForm({ roleCode, userName, email, phoneNo: phoneNo ?? '' });
+    setEditingUserGuid(userGuid);
     setIsUserModalOpen(true);
   };
 
-  // Add / edit / delete change the sample list for now; they will call the users API later
-  const saveUser = () => {
-    setUsers((currentUsers) =>
-      isEditingUser
-        ? currentUsers.map((user) => (user.id === editingUserId ? { ...user, ...userForm } : user))
-        : [{ ...userForm, id: Date.now() }, ...currentUsers],
-    );
-    handleUserModalOpenChange(false);
+  const saveUser = async () => {
+    setIsSavingUser(true);
+    try {
+      if (isEditingUser) {
+        await editUser({ userGuid: editingUserGuid, ...userForm });
+        toast.success(t('userUpdated'));
+      } else {
+        await addUser(userForm);
+        toast.success(t('userAdded'));
+        setPage(1);
+      }
+      handleUserModalOpenChange(false);
+      reloadUsers();
+    } catch (error) {
+      toast.error(t(getUserErrorKey(error)));
+    } finally {
+      setIsSavingUser(false);
+    }
   };
 
-  const deleteUser = () => setUsers((currentUsers) => currentUsers.filter((user) => user.id !== userToDelete.id));
+  // Errors are shown as a toast, so the confirmation closes either way
+  const deleteUser = async () => {
+    try {
+      await deleteUsers({ userGuids: [userToDelete.userGuid] });
+      toast.success(t('userDeleted'));
+      // Deleting the only row on a later page moves back one page (which reloads); otherwise reload this page
+      if (userPage.users.length === 1 && page > 1) setPage(page - 1);
+      else reloadUsers();
+    } catch (error) {
+      toast.error(t(getUserErrorKey(error)));
+    }
+  };
 
   const getUserActions = (user) => [
     { id: 'edit', label: t('edit'), icon: <EditIcon />, onClick: () => openEditUser(user) },
@@ -115,19 +166,19 @@ const AdminHome = () => {
   ];
 
   const columns = [
-    { key: 'role', header: t('userRole'), render: (user) => t(user.role) },
+    { key: 'roleCode', header: t('userRole'), render: (user) => t(user.roleCode === ADMIN_ROLE ? 'admin' : 'user') },
     {
-      key: 'name',
+      key: 'userName',
       header: t('userName'),
       render: (user) => (
         <span className="flex items-center gap-2.5">
-          <UserAvatar name={user.name} isAdmin={user.role === 'admin'} />
-          {user.name}
+          <UserAvatar name={user.userName} isAdmin={user.roleCode === ADMIN_ROLE} />
+          {user.userName}
         </span>
       ),
     },
     { key: 'email', header: t('userEmail') },
-    { key: 'mobile', header: t('mobileNumber'), sortable: false },
+    { key: 'phoneNo', header: t('mobileNumber'), sortable: false },
     { key: 'actions', header: t('actions'), sortable: false, render: (user) => <ActionMenu items={getUserActions(user)} /> },
   ];
 
@@ -162,12 +213,16 @@ const AdminHome = () => {
 
         <DataTable
           columns={columns}
-          rows={usersOnPage}
+          rows={userPage.users}
+          rowKey="userGuid"
+          loading={isLoadingUsers}
+          sort={{ ...sort, toggle: toggleSort }}
           pagination={{
             page,
             limit,
-            totalItems: visibleUsers.length,
-            totalPages: Math.ceil(visibleUsers.length / limit),
+            totalItems: userPage.totalItems,
+            totalPages: userPage.totalPages,
+            sizes: [8, 20, 50],
             onPageChange: setPage,
             onLimitChange: handleLimitChange,
           }}
@@ -178,25 +233,27 @@ const AdminHome = () => {
         open={isUserModalOpen}
         onOpenChange={handleUserModalOpenChange}
         title={isEditingUser ? t('editUser') : t('addNewUser')}
-        confirmLabel={isEditingUser ? t('save') : t('add')}
+        confirmLabel={userModalConfirmLabel}
         onConfirm={saveUser}
-        isConfirmDisabled={!isUserFormComplete}
+        isConfirmDisabled={!isUserFormComplete || isSavingUser}
       >
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField label={t('userRole')}>
             <Select
-              value={userForm.role}
+              value={userForm.roleCode}
               options={roleOptions}
-              onChange={(role) => updateUserFormField('role', role ?? emptyUser.role)}
+              onChange={(role) => updateUserFormField('roleCode', role ?? emptyUser.roleCode)}
+              isDisabled={isSavingUser}
               className="h-8.5 w-full"
             />
           </FormField>
           <FormField label={t('userName')} isRequired>
             <TextInput
-              value={userForm.name}
-              onChange={(event) => updateUserFormField('name', event.target.value)}
+              value={userForm.userName}
+              onChange={(event) => updateUserFormField('userName', event.target.value)}
               placeholder={t('userNamePlaceholder')}
               className="h-8.5 w-full"
+              disabled={isSavingUser}
             />
           </FormField>
           <FormField label={t('email')} isRequired>
@@ -206,15 +263,17 @@ const AdminHome = () => {
               onChange={(event) => updateUserFormField('email', event.target.value)}
               placeholder={t('emailPlaceholder')}
               className="h-8.5 w-full"
+              disabled={isSavingUser}
             />
           </FormField>
-          <FormField label={t('mobileNumber')}>
+          <FormField label={t('mobileNumber')} isRequired={!isEditingUser}>
             <TextInput
               type="tel"
-              value={userForm.mobile}
-              onChange={(event) => updateUserFormField('mobile', event.target.value)}
+              value={userForm.phoneNo}
+              onChange={(event) => updateUserFormField('phoneNo', event.target.value)}
               placeholder={t('mobileNumberPlaceholder')}
               className="h-8.5 w-full"
+              disabled={isSavingUser}
             />
           </FormField>
         </div>

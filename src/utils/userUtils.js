@@ -6,3 +6,20 @@ export const getInitials = (name = '') => {
   const lastInitial = words.length > 1 ? words[words.length - 1][0] : '';
   return `${firstInitial}${lastInitial}`.toUpperCase();
 };
+
+// The backend sends only English text for user API errors, so map its known messages to locale keys
+const USER_ERROR_MESSAGE_KEYS = {
+  'user already exists.': 'emailAlreadyExists',
+  'User name already exists.': 'userNameAlreadyExists',
+  'User not found or inactive.': 'userNotFound',
+  'None of the selected users exist.': 'userNotFound',
+  'You cannot delete your own account.': 'cannotDeleteOwnAccount',
+  'At least one sysadmin must remain. Nothing was deleted.': 'lastAdminMustRemain',
+  'At least one sysadmin must remain. The role was not changed.': 'lastAdminMustRemain',
+};
+
+/** Locale key for a failed users API call; invalid details (422) and unknown errors get general messages. */
+export const getUserErrorKey = (error) => {
+  if (error.response?.status === 422) return 'invalidUserDetails';
+  return USER_ERROR_MESSAGE_KEYS[error.response?.data?.message] ?? 'somethingWentWrong';
+};

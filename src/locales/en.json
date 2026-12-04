@@ -255,5 +255,16 @@
   "tryingAgain": "Trying again...",
   "stlBillingHistory": "STL billing history",
   "stlBillingLink": "STL Billing : {ticketId}",
-  "billingDetails": "Billing Details"
+  "billingDetails": "Billing Details",
+  "userAdded": "User added successfully.",
+  "userUpdated": "User updated successfully.",
+  "userDeleted": "User deleted successfully.",
+  "emailAlreadyExists": "A user with this email already exists.",
+  "userNameAlreadyExists": "A user with this name already exists.",
+  "userNotFound": "This user no longer exists.",
+  "cannotDeleteOwnAccount": "You cannot delete your own account.",
+  "lastAdminMustRemain": "At least one admin must remain.",
+  "invalidUserDetails": "Please check the details entered. The mobile number must have 7 to 15 digits.",
+  "saving": "Saving...",
+  "adding": "Adding..."
 }
