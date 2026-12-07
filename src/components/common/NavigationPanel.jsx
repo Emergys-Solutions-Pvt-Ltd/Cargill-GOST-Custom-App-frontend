@@ -99,13 +99,14 @@ const NavigationSidebar = () => {
 /**
  * Left navigation panel (expanded 250px / collapsed 63px) wrapped around the page content.
  * Items come from NAV_ITEMS; it always starts expanded (the collapsed state is not saved).
- * `topBar` sits flush above the padded, scrollable content.
+ * `topBar` sits flush above the padded, scrollable content and stays below the navbar while the page scrolls.
  */
 const NavigationPanel = ({ topBar, children }) => (
   <SidebarProvider className="min-h-0 flex-1">
     <NavigationSidebar />
     <SidebarInset className="min-w-0">
-      {topBar}
+      {/* Stays just below the sticky navbar while the page scrolls */}
+      <div className="sticky top-(--header-height) z-10 bg-background">{topBar}</div>
       <div className="main-content flex flex-col">{children}</div>
     </SidebarInset>
   </SidebarProvider>

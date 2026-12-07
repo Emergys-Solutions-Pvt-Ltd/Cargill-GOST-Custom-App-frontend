@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import showToast from '@/components/common/showToast';
 import { LanguageContext } from '@/context/LanguageContext';
 import { AddIcon, AdminPanelSettingsIcon, DeleteIcon, EditIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
@@ -20,7 +20,6 @@ import { cn } from '@/lib/utils';
 const ADMIN_ROLE = 'sysadmin';
 const emptyUser = { roleCode: 'user', userName: '', email: '', phoneNo: '' };
 const emptyUserPage = { users: [], totalItems: 0, totalPages: 0 };
-const SEARCH_DELAY_MS = 300;
 
 /** Round initials badge next to a user's name: tinted blue for admins, purple for users. */
 const UserAvatar = ({ name, isAdmin }) => (
@@ -41,6 +40,7 @@ const AdminHome = () => {
   const [isLoadingUsers, setIsLoadingUsers] = useState(true);
   const [reloadCount, setReloadCount] = useState(0);
   const [searchText, setSearchText] = useState('');
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(8);
   const [sort, setSort] = useState({ column: '', direction: 'asc' });
@@ -51,14 +51,14 @@ const AdminHome = () => {
   const [userToDelete, setUserToDelete] = useState(null);
   const isEditingUser = editingUserGuid !== null;
 
-  // Reload the list whenever search, page, page size or sort change (search waits until typing pauses)
+  // Reload the list whenever the submitted search, page, page size or sort change
   useEffect(() => {
     let isCancelled = false;
-    const timer = setTimeout(async () => {
+    const fetchUsers = async () => {
       setIsLoadingUsers(true);
       try {
         const { data: { users, pagination } } = await getUsers({
-          search: searchText.trim(),
+          search: submittedSearch,
           page,
           pageSize: limit,
           sortBy: sort.column || undefined,
@@ -66,16 +66,17 @@ const AdminHome = () => {
         });
         if (!isCancelled) setUserPage({ users, totalItems: pagination.totalItems, totalPages: pagination.totalPages });
       } catch (error) {
-        if (!isCancelled) toast.error(t(getUserErrorKey(error)));
+        if (!isCancelled) showToast(t(getUserErrorKey(error)));
       } finally {
         if (!isCancelled) setIsLoadingUsers(false);
       }
-    }, SEARCH_DELAY_MS);
+    };
+    fetchUsers();
+    
     return () => {
       isCancelled = true;
-      clearTimeout(timer);
     };
-  }, [searchText, page, limit, sort, reloadCount, t]);
+  }, [submittedSearch, page, limit, sort, reloadCount, t]);
 
   const reloadUsers = () => setReloadCount((count) => count + 1);
 
@@ -91,8 +92,12 @@ const AdminHome = () => {
     ? t(isSavingUser ? 'saving' : 'save')
     : t(isSavingUser ? 'adding' : 'add');
 
-  const handleSearchChange = (event) => {
-    setSearchText(event.target.value);
+  const handleSearchChange = (event) => setSearchText(event.target.value);
+
+  // Search only runs when the admin presses Enter
+  const handleSearchKeyDown = (event) => {
+    if (event.key !== 'Enter') return;
+    setSubmittedSearch(searchText.trim());
     setPage(1);
   };
 
@@ -132,16 +137,16 @@ const AdminHome = () => {
     try {
       if (isEditingUser) {
         await editUser({ userGuid: editingUserGuid, ...userForm });
-        toast.success(t('userUpdated'));
+        showToast(t('userUpdated'));
       } else {
         await addUser(userForm);
-        toast.success(t('userAdded'));
+        showToast(t('userAdded'));
         setPage(1);
       }
       handleUserModalOpenChange(false);
       reloadUsers();
     } catch (error) {
-      toast.error(t(getUserErrorKey(error)));
+      showToast(t(getUserErrorKey(error)));
     } finally {
       setIsSavingUser(false);
     }
@@ -151,12 +156,12 @@ const AdminHome = () => {
   const deleteUser = async () => {
     try {
       await deleteUsers({ userGuids: [userToDelete.userGuid] });
-      toast.success(t('userDeleted'));
+      showToast(t('userDeleted'));
       // Deleting the only row on a later page moves back one page (which reloads); otherwise reload this page
       if (userPage.users.length === 1 && page > 1) setPage(page - 1);
       else reloadUsers();
     } catch (error) {
-      toast.error(t(getUserErrorKey(error)));
+      showToast(t(getUserErrorKey(error)));
     }
   };
 
@@ -200,7 +205,7 @@ const AdminHome = () => {
             </Typography>
           </div>
           <div className="flex items-center gap-3.5">
-            <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} className="h-8.5" />
+            <SearchInput value={searchText} onChange={handleSearchChange} onKeyDown={handleSearchKeyDown} placeholder={t('search')} className="h-8.5" />
             <Button
               text={t('addUser')}
               icon={<AddIcon />}

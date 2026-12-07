@@ -52,6 +52,8 @@ const palette = {
   errorTitleGrey: '#565656', // not in Figma variables: 404 page title
   navigationGrey: '#4E4E4E', // Figma Navigation Grey // not in Figma variables: history timeline connector // not in Figma: custom scrollbar thumb
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
+  toastSurface: '#2D3438', // Figma toast background
+  toastShadow: '#0305121A', // Figma toast shadow (10% opacity)
 };
 
 export const colors = {
@@ -151,6 +153,11 @@ export const colors = {
   // 404 page (title and message)
   'error-title': palette.errorTitleGrey,
   'error-message': palette.navigationGrey,
+
+  // Toast message pill
+  toast: palette.toastSurface,
+  'toast-foreground': palette.surfaceDefault,
+  'toast-shadow': palette.toastShadow,
 
   // Legacy CSS uses rgba(var(--primary-rgb), alpha)
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

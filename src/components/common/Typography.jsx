@@ -38,6 +38,7 @@ const variantStyles = {
   caption: 'text-[10px] leading-tight',                                 // Regular 10 / 125%
   bodyRelaxed: 'text-sm leading-[22px]',                                // Regular 14 / 22px
   bodyRelaxedBold: 'text-sm font-semibold leading-[22px]',              // Semi Bold 14 / 22px
+  toastMessage: 'text-sm font-semibold leading-5.5',                    // Semi Bold 14 / 22px
   captionRelaxed: 'text-xs leading-[22px]',                             // Regular 12 / 22px
   captionRelaxedMedium: 'text-xs font-medium leading-[22px]',           // Medium 12 / 22px
   linkLarge: 'text-[15px] leading-[22px]',                              // Regular 15 / 22px

@@ -39,7 +39,6 @@ const Modal = ({
   footer,
   children
 }) => {
-  console.log(open, 'Modal open state  ');
   const { t } = useContext(LanguageContext);
 
   return (

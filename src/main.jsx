@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ToastContainer } from "react-toastify";
 import "./index.css";
 import App from "./App.jsx";
 import ErrorBoundary from "./components/Error/ErrorBoundary.jsx";
 import { LanguageProvider } from "./context/LanguageContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import Toaster from "./components/common/Toaster.jsx";
 import { colors } from "./constants/colors";
 
 // Expose the color constants as CSS variables for the Tailwind / shadcn theme
@@ -20,7 +20,7 @@ createRoot(document.getElementById("root")).render(
       <ErrorBoundary>
           <AuthProvider>
             <App />
-            <ToastContainer />
+            <Toaster />
           </AuthProvider>
       </ErrorBoundary>
     </LanguageProvider>

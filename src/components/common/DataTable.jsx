@@ -2,12 +2,15 @@ import { useContext } from 'react';
 import { cn } from '@/lib/utils';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Skeleton } from '@/components/ui/skeleton';
 import { KeyboardArrowDownIcon, KeyboardArrowUpIcon, UnfoldMoreIcon } from '@/components/icons';
 // TODO: swap for the shared Button component once it is available
 import { Button } from '@/components/ui/button';
 import { useSortedRows } from '@/hooks/useSortedRows';
 import Typography from './Typography';
 import Pagination from './Pagination';
+
+const SKELETON_ROW_COUNT = 6;
 
 const isEmptyValue = (value) => value === null || value === undefined || value === '';
 
@@ -17,31 +20,31 @@ const getSortIcon = (isSorted, direction) => {
 };
 
 /**
- * Card-style table with sortable headers and the Pagination footer.
+ * Card-style table with a max height (taller content scrolls inside, header stays visible), sortable headers and the Pagination footer.
  *   columns     [{ key, header, sortable = true, render: (row) => node, className }]
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
  *   rows        the current page of data; sorting reorders this page only
  *   rowKey      field that identifies a row (default "id")
+ *   loading     shows 6 skeleton placeholder rows instead of the data
  *   sort        optional server-side sort { column, direction, toggle(columnKey) }; when given, rows are shown
  *               in the order received and header clicks call toggle instead of sorting the page locally
  *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
  *               leave it out to hide the footer
  */
-const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessage, emptyMessage, sort: serverSort, pagination }) => {
+const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage, sort: serverSort, pagination }) => {
   const { t } = useContext(LanguageContext);
   const { sorted, sort: localSort } = useSortedRows(rows);
   const sort = serverSort ?? localSort;
   const sortedRows = serverSort ? rows : sorted;
 
-  let statusMessage = null;
-  if (loading) statusMessage = loadingMessage || t('loading');
-  else if (sortedRows.length === 0) statusMessage = emptyMessage || t('noDataFound');
+  const isEmpty = !loading && sortedRows.length === 0;
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-hidden rounded-lg border border-border bg-card">
+      {/* Grows with its rows up to a max height, then the rows scroll inside while the header row stays visible */}
+      <div className="overflow-hidden rounded-lg border border-border bg-card *:max-h-110 *:overflow-auto">
         <Table>
-          <TableHeader>
+          <TableHeader className="sticky top-0 z-10 bg-card">
             <TableRow className="hover:bg-transparent">
               {columns.map((column) => {
                 const isSortable = column.sortable !== false;
@@ -75,16 +78,28 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessa
             </TableRow>
           </TableHeader>
 
-          <TableBody>
-            {statusMessage ? (
+          <TableBody aria-busy={loading}>
+            {/* While loading, placeholder rows with one pulsing bar per column */}
+            {loading &&
+              Array.from({ length: SKELETON_ROW_COUNT }, (_, rowIndex) => (
+                <TableRow key={rowIndex} className="hover:bg-transparent">
+                  {columns.map((column) => (
+                    <TableCell key={column.key} className="h-11 px-3">
+                      <Skeleton className="h-4 w-full bg-border" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            {isEmpty && (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={columns.length} className="py-10 text-center text-muted-foreground">
                   <Typography as="span" variant="body">
-                    {statusMessage}
+                    {emptyMessage || t('noDataFound')}
                   </Typography>
                 </TableCell>
               </TableRow>
-            ) : (
+            )}
+            {!loading &&
               sortedRows.map((row) => (
                 <TableRow key={row[rowKey]}>
                   {columns.map((column) => (
@@ -93,8 +108,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessa
                     </TableCell>
                   ))}
                 </TableRow>
-              ))
-            )}
+              ))}
           </TableBody>
         </Table>
       </div>

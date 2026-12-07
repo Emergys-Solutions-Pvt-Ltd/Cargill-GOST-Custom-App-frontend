@@ -1247,6 +1247,8 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --color-login-message: var(--login-message);
   --color-accordion-icon: var(--accordion-icon);
   --color-overlay: var(--overlay);
+  --color-toast: var(--toast);
+  --color-toast-foreground: var(--toast-foreground);
   --color-remove-user-background: var(--remove-user-background);
   --color-language-inactive: var(--language-inactive);
   --color-field-label: var(--field-label);
@@ -1270,6 +1272,8 @@ table.gost-history-table tr.grouped td { border-top: none; }
   --radius-md: calc(var(--radius) * 0.8);
   /* Dropdown menu shadow; color it with a shadow-* color class (e.g. shadow-foreground/15) */
   --shadow-menu: 0 0 12px 0 var(--foreground);
+  /* Toast message pill shadow (Figma) */
+  --shadow-toast: 0 16px 20px -8px var(--toast-shadow);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
@@ -1285,7 +1289,8 @@ table.gost-history-table tr.grouped td { border-top: none; }
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    /* No elastic bounce when scrolling past the page edges (it shifted the navbar away from the fixed sidebar) */
+    @apply font-sans overscroll-none;
   }
 }
 
@@ -1314,4 +1319,9 @@ table.gost-history-table tr.grouped td { border-top: none; }
   border-radius: 999px;
   border: 1px solid transparent;
   background-clip: content-box;
+}
+
+/* Toasts sit 22px below the header; react-toastify reads this variable for the container position */
+.Toastify__toast-container {
+  --toastify-toast-top: calc(var(--header-height) + 1.375rem);
 }
