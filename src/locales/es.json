@@ -264,5 +264,11 @@
   "lastAdminMustRemain": "Debe quedar al menos un administrador.",
   "invalidUserDetails": "Revise los datos ingresados. El número de móvil debe tener entre 7 y 15 dígitos.",
   "saving": "Guardando...",
-  "adding": "Agregando..."
+  "adding": "Agregando...",
+  "client": "Cliente",
+  "buName": "Nombre de BU",
+  "creationDate": "Fecha de Creación",
+  "billingAction": "Acción de Facturación",
+  "collection": "Acopio",
+  "serviceContract": "Contrato de Servicio"
 }
