@@ -87,7 +87,7 @@ body {
   line-height: 1.5;
   background-color: var(--bg-color);
   color: var(--text-primary);
-  min-height: 100vh;
+  height: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -451,11 +451,12 @@ select.input-field option {
 }
 
 .main-content {
-  flex: 1;
+  /* flex: 1; */
   min-width: 0;
   padding:  1.875rem;
-  padding-bottom:10px;
-  overflow-y: auto;
+  padding-bottom:4px;
+  /* overflow-y: auto; */
+  height: calc(100% - 34px)  !important;
 }
 
 /* Sidebar */
@@ -912,6 +913,8 @@ th.sortable-header:hover {
   --gost-row-yellow: #fff59a;
   --gost-row-green: #dcf3d6;
   --gost-row-cream: #fbfbea;
+   height: 100%;
+    width: 100%;
 }
 
 .tab-count {
@@ -1324,4 +1327,11 @@ table.gost-history-table tr.grouped td { border-top: none; }
 /* Toasts sit 22px below the header; react-toastify reads this variable for the container position */
 .Toastify__toast-container {
   --toastify-toast-top: calc(var(--header-height) + 1.375rem);
+}
+.custom-height {
+  height: calc(100% - 60px) !important;
+}
+.custom-height-main
+{
+  height: calc(100% - 30px) !important;
 }

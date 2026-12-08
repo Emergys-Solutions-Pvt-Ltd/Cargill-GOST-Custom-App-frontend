@@ -130,3 +130,22 @@ export const getPaymentTicketHistory = async body => {
   const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_HISTORY, body);
   return response.data;
 };
+
+export const getPaymentTickets = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKETS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: the same filters as getPaymentTickets (no page or sort) → data: { team: [...], status: [...], client: [...] } */
+export const getPaymentTicketFilterOptions = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_FILTER_OPTIONS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

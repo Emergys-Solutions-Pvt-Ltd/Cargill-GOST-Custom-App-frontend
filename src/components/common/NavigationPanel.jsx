@@ -37,7 +37,7 @@ const NavigationSidebar = () => {
   const CollapseIcon = isCollapsed ? LeftPanelOpenIcon : LeftPanelCloseIcon;
 
   return (
-    <Sidebar collapsible="icon" className="top-(--header-height) h-[calc(100svh-var(--header-height))]">
+    <Sidebar collapsible="icon"  className="h-full top-(--header-height) ">
       <SidebarHeader className="p-4 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0">
         <CollapsedTooltip label={collapseLabel} isCollapsed={isCollapsed}>
           <SidebarMenuButton
@@ -102,12 +102,12 @@ const NavigationSidebar = () => {
  * `topBar` sits flush above the padded, scrollable content and stays below the navbar while the page scrolls.
  */
 const NavigationPanel = ({ topBar, children }) => (
-  <SidebarProvider className="min-h-0 flex-1">
+  <SidebarProvider className="custom-height ">
     <NavigationSidebar />
-    <SidebarInset className="min-w-0">
+    <SidebarInset className="min-w-0 h-full">
       {/* Stays just below the sticky navbar while the page scrolls */}
       <div className="sticky top-(--header-height) z-10 bg-background">{topBar}</div>
-      <div className="main-content flex flex-col">{children}</div>
+      <div className="main-content flex flex-col ">{children}</div>
     </SidebarInset>
   </SidebarProvider>
 );

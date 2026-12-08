@@ -12,10 +12,10 @@ import { RequestTabsProvider } from "@/context/RequestTabsContext";
  */
 const MainLayout = () => (
   <RequestTabsProvider>
-    <div className="flex min-h-svh flex-col">
+    <div className="flex h-full flex-col">
       <Navbar />
       <NavigationPanel topBar={<RequestTabsBar />}>
-        <div className="flex flex-1 flex-col">
+        <div className="flex  flex-col h-full">
           <Outlet />
           <CopyrightFooter className="mt-auto pt-2" />
         </div>

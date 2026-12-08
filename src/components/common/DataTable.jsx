@@ -20,7 +20,7 @@ const getSortIcon = (isSorted, direction) => {
 };
 
 /**
- * Card-style table with a max height (taller content scrolls inside, header stays visible), sortable headers and the Pagination footer.
+ * Card-style table that fills the height left in its parent (taller content scrolls inside, header stays visible), sortable headers and the Pagination footer.
  *   columns     [{ key, header, sortable = true, render: (row) => node, className }]
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
  *   rows        the current page of data; sorting reorders this page only
@@ -40,9 +40,9 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage
   const isEmpty = !loading && sortedRows.length === 0;
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Grows with its rows up to a max height, then the rows scroll inside while the header row stays visible */}
-      <div className="overflow-hidden rounded-lg border border-border bg-card *:max-h-110 *:overflow-auto">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      {/* Fills the height left in the parent, up to a max height; taller content scrolls inside while the header row stays visible */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card *:max-h-full *:min-h-0 *:flex-1 *:overflow-auto">
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-card">
             <TableRow className="hover:bg-transparent">

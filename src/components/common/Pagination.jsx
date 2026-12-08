@@ -64,7 +64,7 @@ const Pagination = ({
           <SelectTrigger className="h-9 bg-card" aria-label={t('rowsPerPage')}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent position="popper">
+          <SelectContent position="popper" className="p-1">
             {sizes.map((size) => (
               <SelectItem key={size} value={String(size)}>
                 {t('perPage', { size })}

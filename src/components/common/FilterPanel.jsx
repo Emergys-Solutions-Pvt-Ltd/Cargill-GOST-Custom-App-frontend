@@ -39,7 +39,7 @@ const FilterPanel = ({ open, onOpenChange, activeCount = 0, onReset, onApply, is
         showCloseButton={false}
         aria-describedby={undefined}
         onOpenAutoFocus={(event) => event.preventDefault()}
-        className="gap-0 bg-card data-[side=right]:w-auto data-[side=right]:min-w-110 data-[side=right]:max-w-full data-[side=right]:sm:max-w-none"
+        className="gap-0 bg-card data-[side=right]:w-110 data-[side=right]:max-w-full data-[side=right]:sm:max-w-none"
       >
         <SheetHeader className="flex-row items-center justify-between gap-6 border-b border-border px-4 py-3">
           <SheetTitle className="flex items-center gap-2 text-heading">

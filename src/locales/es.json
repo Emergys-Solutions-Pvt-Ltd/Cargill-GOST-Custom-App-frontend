@@ -157,8 +157,6 @@
   "ticketType": "Tipo de ticket",
   "requestDescription": "Descripción de la solicitud de servicio",
   "service": "Servicio",
-  "subsidiary": "Filial",
-  "farmerName": "Productor",
   "abClient": "Cliente AB",
   "team": "Equipo",
   "assignedUser": "Usuario Asignado",
