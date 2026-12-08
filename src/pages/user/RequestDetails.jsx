@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
 import AccordionSection from '@/components/common/AccordionSection';
@@ -12,7 +13,6 @@ import sampleInvoiceImage from '@/assets/sample-invoice.png';
 import { AttachFileIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
 import Modal from '@/components/common/Modal';
-import Button from '@/components/common/Button';
 import HistoryTimeline from '@/components/common/HistoryTimeline';
 
 const salesRows = [
@@ -152,6 +152,30 @@ const RequestDetails = () => {
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [fetchedTicket, setFetchedTicket] = useState(null);
+  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+
+  useEffect(() => {
+    if (!fetchTicketDetails) return;
+    let isCancelled = false;
+    const loadTicket = async () => {
+      setIsLoadingTicket(true);
+      try {
+        const result = await fetchTicketDetails("DEMOPTK00000000001");
+        if (!isCancelled) setFetchedTicket(result);
+      } catch {
+        if (!isCancelled) toast.error(t('somethingWentWrong'));
+      } finally {
+        if (!isCancelled) setIsLoadingTicket(false);
+      }
+    };
+    loadTicket();
+    return () => {
+      isCancelled = true;
+    };
+  }, [ticketId, fetchTicketDetails, t]);
+
+  const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 
   const openBillingDetails = () => {
     setIsHistoryOpen(false);
@@ -189,7 +213,13 @@ const RequestDetails = () => {
     tablePage * tableLimit
   );
 
-  const sections = [
+  const viewHistoryField = {
+    label: t('showHistory'),
+    value: t('viewHistory'),
+    onClick: () => setIsHistoryOpen(true)
+  };
+
+  const sampleSections = [
     {
       id: 'ticket-details',
       type: 'grid',
@@ -220,12 +250,7 @@ const RequestDetails = () => {
         { label: t('lastPaymentControlUser'), value: '-' },
         { label: t('approvalSubmittedOn'), value: '-' },
         { label: t('approverComments'), value: '-' },
-        {
-          label: t('showHistory'),
-          value: t('viewHistory'),
-          isLink: true,
-          onClick: () => setIsHistoryOpen(true)
-        }
+        viewHistoryField
       ]
     },
     {
@@ -256,59 +281,60 @@ const RequestDetails = () => {
     }
   ];
 
+  // Ticket Details from the wrapper's mapped API fields, followed by the View History link
+  const ticketDetailsSection = {
+    id: 'ticket-details',
+    type: 'grid',
+    title: t('ticketDetails'),
+    icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
+    fields: [...(apiTicket?.fields ?? []), viewHistoryField]
+  };
+
+  // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
+  const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
+  const historyEntries = fetchTicketDetails ? (apiTicket?.history ?? []) : ticketHistory;
+  const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
+
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
       <TicketInfoCard
         ticketId={ticketId}
         description={t('requestDescription')}
         ticketType={t('service')}
-        status={t('statusCompleted')}
+        status={status}
         statusVariant="success"
       />
 
       <section
         aria-labelledby="request-details-heading"
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
-        {sections.map(section => (
-          <AccordionSection key={section.id} {...section} />
-        ))}
+        {isLoadingTicket ? (
+          <Typography variant="body" className="py-10 text-center text-muted-foreground">
+            {t('loadingTicket')}
+          </Typography>
+        ) : (
+          sections.map(section => <AccordionSection key={section.id} {...section} />)
+        )}
       </section>
 
-      <BillingHistoryModal
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-        ticketId={ticketId}
-        entries={billingHistoryEntries}
-        onOpenBillingDetails={openBillingDetails}
-      />
-
-      <Modal
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-        title={t('historyTitle', { ticketId })}
-        size="xl"
-        subtitle={
-          <>
-            <Typography variant="bodySmall" className="text-muted-foreground">
-              {t('stlTicketHistory')}
-            </Typography>
-            <Typography
-              variant="bodyCompact"
-              className="text-link"
-              onClick={openBillingDetails}>
-              {t('stlTicketReference', { ticketId })}
-            </Typography>
-          </>
-        }
-        footer={
-          <Button
-            text={t('close')}
-            className="min-w-24"
-            onClick={() => setIsHistoryOpen(false)}
-          />
-        }>
-        <HistoryTimeline entries={ticketHistory} />
-      </Modal>
+      {hasBillingHistory ? (
+        <BillingHistoryModal
+          open={isHistoryOpen}
+          onOpenChange={setIsHistoryOpen}
+          ticketId={ticketId}
+          entries={historyEntries}
+          onOpenBillingDetails={openBillingDetails}
+        />
+      ) : (
+        <Modal
+          open={isHistoryOpen}
+          onOpenChange={setIsHistoryOpen}
+          title={t('historyTitle', { ticketId })}
+          size="xl"
+          hasCloseFooter>
+          <HistoryTimeline entries={historyEntries} />
+        </Modal>
+      )}
     </main>
   );
 };

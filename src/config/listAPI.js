@@ -61,3 +61,72 @@ export const deleteUsers = async (body) => {
   }
 };
 
+export const getBillingDetails = async body => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_BILLING_DETAILS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getBillingHistory = async body => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_BILLING_HISTORY, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+// LSG ticket page. Each returns the backend's { success, message, data } reply.
+
+/** body: { ticketId } → data: [{ lsgDetails, attachments: [{ s3RelativePath }] }] */
+export const getLsgDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_DETAILS, body);
+  return response.data;
+};
+
+/** body: { lsgId } → data: [{ historyId, action, createdByName, createdDate }], newest first */
+export const getLsgHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_HISTORY, body);
+  return response.data;
+};
+
+/** body: { lsgId, page, pageSize } → data: { stockpilling: [...], pagination } */
+export const getLsgStockpilling = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_STOCKPILLING, body);
+  return response.data;
+};
+
+/** body: { FarmerId } → data: { "Bank Account 1", "Quantity 1", "Payment Detail 1" }; 404 when the farmer has no LSG */
+export const getLsgFarmerBankAccounts = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_FARMER_BANK_ACCOUNTS, body);
+  return response.data;
+};
+
+// Payment Ticket Pending page. Each returns the backend's { success, message, data } reply.
+
+/** body: { ticketId } → data: { ticketDetails, attachments: [{ attachmentId, relativePath, ... }] }; 404 when not found */
+export const getPaymentTicketDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { countryDetails: [{ id, ... }], pagination } */
+export const getPaymentTicketCountryDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_COUNTRY_DETAILS, body);
+  return response.data;
+};
+
+/** body: { pendingPaymentId } (a country details row id) → data: { id, "Days Delay", ... }; 404 when not found */
+export const getPendingPaymentDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_PENDING_PAYMENT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId } → data: [{ "Created Date", "Created By", "Action" }], newest first */
+export const getPaymentTicketHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_HISTORY, body);
+  return response.data;
+};
