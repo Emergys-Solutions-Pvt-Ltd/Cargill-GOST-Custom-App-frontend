@@ -43,6 +43,7 @@ export {
   Calendar as CalendarTodayIcon,
   LogOut as LogoutIcon,
   CornerDownRight as SubdirectoryArrowRightIcon, // Figma uses a rotated "reply" icon
+  Boxes as StockpilingIcon, // Figma uses a cluster-of-dots icon; Lucide has no exact match
   // Used in the app but not on the Figma icon sheet
   Plus as AddIcon,
   X as CloseIcon,

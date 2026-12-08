@@ -139,8 +139,14 @@ const billingHistoryEntries = [
     time: '6:06 PM'
   }
 ];
-const RequestDetails = () => {
-  const { ticketId = 'DAT-0001798862' } = useParams();
+/**
+ * Ticket page. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
+ * and `mapTicketDetails(result)` → { status, fields, history, sections? }; it then shows the Ticket Details from that API
+ * followed by any extra AccordionSection configs in `sections`.
+ * Without them the page shows sample data.
+ */
+const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
+  const { ticketId = 'DEMOFAC00000000001' } = useParams();
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
     useContext(RequestTabsContext);
@@ -152,6 +158,30 @@ const RequestDetails = () => {
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [fetchedTicket, setFetchedTicket] = useState(null);
+  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+
+  useEffect(() => {
+    if (!fetchTicketDetails) return;
+    let isCancelled = false;
+    const loadTicket = async () => {
+      setIsLoadingTicket(true);
+      try {
+        const result = await fetchTicketDetails("DEMOLSG00000000001");
+        if (!isCancelled) setFetchedTicket(result);
+      } catch {
+        if (!isCancelled) toast.error(t('somethingWentWrong'));
+      } finally {
+        if (!isCancelled) setIsLoadingTicket(false);
+      }
+    };
+    loadTicket();
+    return () => {
+      isCancelled = true;
+    };
+  }, [ticketId, fetchTicketDetails, t]);
+
+  const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 
   const openBillingDetails = () => {
     setIsHistoryOpen(false);
@@ -255,6 +285,8 @@ const RequestDetails = () => {
       documents: attachments
     }
   ];
+  // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
+  const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">

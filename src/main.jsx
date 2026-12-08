@@ -15,7 +15,7 @@ Object.entries(colors).forEach(([name, value]) =>
 
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
+  // <StrictMode>
     <LanguageProvider>
       <ErrorBoundary>
           <AuthProvider>
@@ -24,5 +24,5 @@ createRoot(document.getElementById("root")).render(
           </AuthProvider>
       </ErrorBoundary>
     </LanguageProvider>
-  </StrictMode>,
+  // </StrictMode>,
 );
