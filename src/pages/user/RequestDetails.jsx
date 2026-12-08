@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
 import AccordionSection from '@/components/common/AccordionSection';
@@ -152,6 +153,30 @@ const RequestDetails = () => {
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [fetchedTicket, setFetchedTicket] = useState(null);
+  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+
+  useEffect(() => {
+    if (!fetchTicketDetails) return;
+    let isCancelled = false;
+    const loadTicket = async () => {
+      setIsLoadingTicket(true);
+      try {
+        const result = await fetchTicketDetails("DEMOPSE00000000001");
+        if (!isCancelled) setFetchedTicket(result);
+      } catch {
+        if (!isCancelled) toast.error(t('somethingWentWrong'));
+      } finally {
+        if (!isCancelled) setIsLoadingTicket(false);
+      }
+    };
+    loadTicket();
+    return () => {
+      isCancelled = true;
+    };
+  }, [ticketId, fetchTicketDetails, t]);
+
+  const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 
   const openBillingDetails = () => {
     setIsHistoryOpen(false);
@@ -189,7 +214,7 @@ const RequestDetails = () => {
     tablePage * tableLimit
   );
 
-  const sections = [
+  const sampleSections = [
     {
       id: 'ticket-details',
       type: 'grid',
@@ -255,6 +280,21 @@ const RequestDetails = () => {
       documents: attachments
     }
   ];
+
+  // Ticket Details from the wrapper's mapped API fields, followed by the View History link
+  const ticketDetailsSection = {
+    id: 'ticket-details',
+    type: 'grid',
+    title: t('ticketDetails'),
+    icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
+    fields: [
+      ...(apiTicket?.fields ?? []),
+      { label: t('showHistory'), value: t('viewHistory'), onClick: () => setIsHistoryOpen(true) }
+    ]
+  };
+
+  // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
+  const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">

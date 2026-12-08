@@ -8,6 +8,7 @@ import UserHome from "./pages/user/UserHome";
 import StatusBadges from "./pages/user/StatusBadges";
 import RequestDetails from "./pages/user/RequestDetails";
 import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
+import SecondarySchoolRequestDetails from "./pages/user/SecondarySchoolRequestDetails";
 import DailyActionEntries from "./pages/user/DailyActionEntries";
 import PaymentTicketPending from "./pages/user/PaymentTicketPending";
 import Billing from "./pages/user/Billing";
@@ -35,7 +36,7 @@ export const routes = createBrowserRouter([
         path: "secondary-school-payment-ticket",
         children: [
           { index: true, element: <SecondarySchoolPayment /> },
-          { path: "request-details/:ticketId", element: <RequestDetails /> },
+          { path: "request-details/:ticketId", element: <SecondarySchoolRequestDetails /> },
         ],
       },
       {
