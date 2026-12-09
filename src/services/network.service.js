@@ -3,7 +3,7 @@ import { storageService } from './storage.service';
 import {getEnvVar} from "@/utils/checkEnv.utils"
 
 export const apiClient = axios.create({
-  baseURL: getEnvVar('VITE_API_PROXY_TARGET'),
+  baseURL: getEnvVar('VITE_API_PROXY_TARGET')+ "/api",
   timeout: 5000,
 });
 
