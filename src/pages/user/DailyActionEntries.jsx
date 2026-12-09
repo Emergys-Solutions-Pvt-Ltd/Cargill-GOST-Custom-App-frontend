@@ -1,7 +1,6 @@
 import { useContext, useState } from 'react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { createSampleTickets } from '@/utils/sampleTicketUtils';
-import TicketListPage from '@/components/common/TicketListPage';
 import { formatIsoDate, toIsoDate } from '@/utils/dateUtils';
 import { FilterAltIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
@@ -13,21 +12,6 @@ import FilterPanel from '@/components/common/FilterPanel';
 import FilterFields from '@/components/common/FilterFields';
 import { Link } from 'react-router-dom';
 
-const SAMPLE_COMPANIES = [
-  'J. V. AGRA S.R.L.',
-  'SESICO S A',
-  'GRAIN BUSINESS S.A.',
-  'INTAGRO PUBLICIDAD S.A.',
-  'COMMERCIAL AGRO S.R.L.',
-  'ENRIQUE R ZENI Y CIA S.A.'
-];
-const SAMPLE_STATUSES = [
-  { labelKey: 'statusAssignedPayment', variant: 'assigned' },
-  { labelKey: 'statusAssignedForControl', variant: 'info' },
-  { labelKey: 'statusPendingExecution', variant: 'pending' },
-  { labelKey: 'statusCompleted', variant: 'success' }
-];
-const SAMPLE_TEAMS = ['teamPayment', 'teamControl', 'teamSettlement'];
 
 /** 50 sample Daily Action Entries tickets. `date` is ISO (YYYY-MM-DD) so it sorts correctly. */
 const STATUS_KEYS = [

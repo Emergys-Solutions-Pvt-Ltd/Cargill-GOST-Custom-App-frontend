@@ -59,9 +59,9 @@ export const routes = createBrowserRouter([
         path: 'billing',
         children: [
           { index: true, element: <Billing /> },
-          { path: 'request-details/:ticketId', element: <RequestDetails hasBillingHistory /> },
+          { path: 'request-details/:ticketId', element: <BillingRequestDetails /> },
           // Billing Details sub-tab shows the same billing ticket details
-          { path: `request-details/:ticketId/${BILLING_DETAILS_SEGMENT}`, element: <RequestDetails hasBillingHistory /> },
+          { path: `request-details/:ticketId/${BILLING_DETAILS_SEGMENT}`, element: <BillingRequestDetails /> },
         ],
       },
       {

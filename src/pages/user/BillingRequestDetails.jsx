@@ -32,7 +32,7 @@ const BillingRequestDetails = () => {
     })),
   });
 
-  return <RequestDetails fetchTicketDetails={fetchBillingTicket} mapTicketDetails={mapBillingTicket} />;
+  return <RequestDetails fetchTicketDetails={fetchBillingTicket} mapTicketDetails={mapBillingTicket} hasBillingHistory />;
 };
 
 export default BillingRequestDetails;

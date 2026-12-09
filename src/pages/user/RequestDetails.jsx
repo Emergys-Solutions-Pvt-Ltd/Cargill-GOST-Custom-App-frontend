@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
 import AccordionSection from '@/components/common/AccordionSection';
@@ -12,7 +13,6 @@ import sampleInvoiceImage from '@/assets/sample-invoice.png';
 import { AttachFileIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
 import Modal from '@/components/common/Modal';
-import Button from '@/components/common/Button';
 import HistoryTimeline from '@/components/common/HistoryTimeline';
 
 const salesRows = [
@@ -107,45 +107,13 @@ const ticketHistory = [
   }
 ];
 
-// Mock STL billing history until the API is available
-const billingHistoryEntries = [
-  {
-    id: 1,
-    action: 'Changed Status from Assigned to Payment to Cancelled.',
-    user: 'Minakshi Talkokul',
-    date: '11/5/2025',
-    time: '12:24 PM'
-  },
-  {
-    id: 2,
-    action: 'Changed Parent Status from All Status to Payment Status.',
-    user: 'Minakshi Talkokul',
-    date: '11/5/2025',
-    time: '12:24 PM'
-  },
-  {
-    id: 3,
-    action:
-      'Changed Approval Type from Admin CS Supervisor Approval to Admin Regional Approval.',
-    user: 'Nikita Soni',
-    date: '10/5/2025',
-    time: '4:04 PM'
-  },
-  {
-    id: 4,
-    action: 'Changed Parent Status from Payment Status to All Status.',
-    user: 'Nikita Soni',
-    date: '10/3/2025',
-    time: '6:06 PM'
-  }
-];
 /**
- * Ticket page. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
+ * Ticket page shared by all modules. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
  * and `mapTicketDetails(result)` → { status, fields, history, sections? }; it then shows the Ticket Details from that API
- * followed by any extra AccordionSection configs in `sections`.
- * Without them the page shows sample data.
+ * followed by any extra AccordionSection configs in `sections`. Without them the page shows sample data.
+ * "View History" opens the STL billing history pop-up when `hasBillingHistory` is set, otherwise the plain history pop-up.
  */
-const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
+const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistory = false }) => {
   const { ticketId = 'DEMOFAC00000000001' } = useParams();
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
@@ -167,9 +135,10 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
     const loadTicket = async () => {
       setIsLoadingTicket(true);
       try {
-        const result = await fetchTicketDetails("DEMOLSG00000000001");
+        const result = await fetchTicketDetails(ticketId);
         if (!isCancelled) setFetchedTicket(result);
-      } catch {
+      } catch (error) {
+        console.error('Loading ticket details failed', error);
         if (!isCancelled) toast.error(t('somethingWentWrong'));
       } finally {
         if (!isCancelled) setIsLoadingTicket(false);
@@ -219,45 +188,51 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
     tablePage * tableLimit
   );
 
-  const sections = [
-    {
-      id: 'ticket-details',
-      type: 'grid',
-      title: t('ticketDetails'),
-      icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
-      fields: [
-        { label: t('ticketNumber'), value: ticketId },
-        { label: t('subsidiary'), value: 'CARGILL SACI (GRAL. VILLEGAS)' },
-        { label: t('farmerName'), value: 'PASTUCHO' },
-        { label: t('status'), value: t('statusCompleted') },
-        { label: t('abClient'), value: '42145042' },
-        { label: t('date'), value: '01/08/2025' },
-        { label: t('team'), value: t('teamPaymentControl') },
-        { label: t('assignedUser'), value: '-' },
-        { label: t('existingTicket'), value: '-' },
-        { label: t('certificationObservations'), value: '-' },
-        { label: t('settlementObservations'), value: '-' },
-        { label: t('controlObservations'), value: '-' },
-        { label: t('paymentObservations'), value: '1669228' },
-        { label: t('buObservations'), value: '-' },
-        { label: t('paymentControlObservation'), value: '-' },
-        { label: t('lastAssignedUser'), value: '-' },
-        { label: t('lastBuUser'), value: 'Karen Perez' },
-        { label: t('lastCertificationUser'), value: '-' },
-        { label: t('lastSettlementUser'), value: 'Pedro Ivan Morenza' },
-        { label: t('lastControlUser'), value: '-' },
-        { label: t('lastPaymentUser'), value: 'Yamila Alarcon' },
-        { label: t('lastPaymentControlUser'), value: '-' },
-        { label: t('approvalSubmittedOn'), value: '-' },
-        { label: t('approverComments'), value: '-' },
-        {
-          label: t('showHistory'),
-          value: t('viewHistory'),
-          isLink: true,
-          onClick: () => setIsHistoryOpen(true)
-        }
-      ]
-    },
+  const historyField = {
+    label: t('showHistory'),
+    value: t('viewHistory'),
+    isLink: true,
+    onClick: () => setIsHistoryOpen(true)
+  };
+
+  const sampleTicketFields = [
+    { label: t('ticketNumber'), value: ticketId },
+    { label: t('subsidiary'), value: 'CARGILL SACI (GRAL. VILLEGAS)' },
+    { label: t('farmerName'), value: 'PASTUCHO' },
+    { label: t('status'), value: t('statusCompleted') },
+    { label: t('abClient'), value: '42145042' },
+    { label: t('date'), value: '01/08/2025' },
+    { label: t('team'), value: t('teamPaymentControl') },
+    { label: t('assignedUser'), value: '-' },
+    { label: t('existingTicket'), value: '-' },
+    { label: t('certificationObservations'), value: '-' },
+    { label: t('settlementObservations'), value: '-' },
+    { label: t('controlObservations'), value: '-' },
+    { label: t('paymentObservations'), value: '1669228' },
+    { label: t('buObservations'), value: '-' },
+    { label: t('paymentControlObservation'), value: '-' },
+    { label: t('lastAssignedUser'), value: '-' },
+    { label: t('lastBuUser'), value: 'Karen Perez' },
+    { label: t('lastCertificationUser'), value: '-' },
+    { label: t('lastSettlementUser'), value: 'Pedro Ivan Morenza' },
+    { label: t('lastControlUser'), value: '-' },
+    { label: t('lastPaymentUser'), value: 'Yamila Alarcon' },
+    { label: t('lastPaymentControlUser'), value: '-' },
+    { label: t('approvalSubmittedOn'), value: '-' },
+    { label: t('approverComments'), value: '-' }
+  ];
+
+  const ticketDetailsSection = {
+    id: 'ticket-details',
+    type: 'grid',
+    title: t('ticketDetails'),
+    icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
+    // An API-fed page never falls back to sample values, even when the API fails
+    fields: [...(fetchTicketDetails ? (apiTicket?.fields ?? []) : sampleTicketFields), historyField]
+  };
+
+  const sampleSections = [
+    ticketDetailsSection,
     {
       id: 'authorizations-sales-outstanding',
       type: 'table',
@@ -287,6 +262,8 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
   ];
   // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
   const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
+  const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
+  const historyEntries = fetchTicketDetails ? (apiTicket?.history ?? []) : ticketHistory;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
@@ -294,53 +271,40 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
         ticketId={ticketId}
         description={t('requestDescription')}
         ticketType={t('service')}
-        status={t('statusCompleted')}
+        status={status}
         statusVariant="success"
       />
 
       <section
         aria-labelledby="request-details-heading"
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
-        {sections.map(section => (
-          <AccordionSection key={section.id} {...section} />
-        ))}
+        {isLoadingTicket ? (
+          <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
+            {t('loadingTicket')}
+          </Typography>
+        ) : (
+          sections.map(section => <AccordionSection key={section.id} {...section} />)
+        )}
       </section>
 
-      <BillingHistoryModal
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-        ticketId={ticketId}
-        entries={billingHistoryEntries}
-        onOpenBillingDetails={openBillingDetails}
-      />
-
-      <Modal
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-        title={t('historyTitle', { ticketId })}
-        size="xl"
-        subtitle={
-          <>
-            <Typography variant="bodySmall" className="text-muted-foreground">
-              {t('stlTicketHistory')}
-            </Typography>
-            <Typography
-              variant="bodyCompact"
-              className="text-link"
-              onClick={openBillingDetails}>
-              {t('stlTicketReference', { ticketId })}
-            </Typography>
-          </>
-        }
-        footer={
-          <Button
-            text={t('close')}
-            className="min-w-24"
-            onClick={() => setIsHistoryOpen(false)}
-          />
-        }>
-        <HistoryTimeline entries={ticketHistory} />
-      </Modal>
+      {hasBillingHistory ? (
+        <BillingHistoryModal
+          open={isHistoryOpen}
+          onOpenChange={setIsHistoryOpen}
+          ticketId={ticketId}
+          entries={historyEntries}
+          onOpenBillingDetails={openBillingDetails}
+        />
+      ) : (
+        <Modal
+          open={isHistoryOpen}
+          onOpenChange={setIsHistoryOpen}
+          title={t('historyTitle', { ticketId })}
+          size="xl"
+          hasCloseFooter>
+          <HistoryTimeline entries={historyEntries} />
+        </Modal>
+      )}
     </main>
   );
 };
