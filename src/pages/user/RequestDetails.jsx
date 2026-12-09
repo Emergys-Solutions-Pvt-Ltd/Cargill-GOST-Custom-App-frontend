@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
 import AccordionSection from '@/components/common/AccordionSection';
@@ -139,8 +140,13 @@ const billingHistoryEntries = [
     time: '6:06 PM'
   }
 ];
-const RequestDetails = () => {
-  const { ticketId = 'DAT-0001798862' } = useParams();
+/**
+ * Ticket page. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
+ * and `mapTicketDetails(result)` → { status, fields, history }; it then shows only the Ticket Details from that API.
+ * Without them the page shows sample data.
+ */
+const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
+  const { ticketId = 'DEMOFAC00000000001' } = useParams();
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
     useContext(RequestTabsContext);
@@ -152,6 +158,30 @@ const RequestDetails = () => {
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [fetchedTicket, setFetchedTicket] = useState(null);
+  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+
+  useEffect(() => {
+    if (!fetchTicketDetails) return;
+    let isCancelled = false;
+    const loadTicket = async () => {
+      setIsLoadingTicket(true);
+      try {
+        const result = await fetchTicketDetails("a065e0000000001AAA");
+        if (!isCancelled) setFetchedTicket(result);
+      } catch {
+        if (!isCancelled) toast.error(t('somethingWentWrong'));
+      } finally {
+        if (!isCancelled) setIsLoadingTicket(false);
+      }
+    };
+    loadTicket();
+    return () => {
+      isCancelled = true;
+    };
+  }, [ticketId, fetchTicketDetails, t]);
+
+  const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 
   const openBillingDetails = () => {
     setIsHistoryOpen(false);
@@ -189,45 +219,50 @@ const RequestDetails = () => {
     tablePage * tableLimit
   );
 
-  const sections = [
-    {
-      id: 'ticket-details',
-      type: 'grid',
-      title: t('ticketDetails'),
-      icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
-      fields: [
-        { label: t('ticketNumber'), value: ticketId },
-        { label: t('subsidiary'), value: 'CARGILL SACI (GRAL. VILLEGAS)' },
-        { label: t('farmerName'), value: 'PASTUCHO' },
-        { label: t('status'), value: t('statusCompleted') },
-        { label: t('abClient'), value: '42145042' },
-        { label: t('date'), value: '01/08/2025' },
-        { label: t('team'), value: t('teamPaymentControl') },
-        { label: t('assignedUser'), value: '-' },
-        { label: t('existingTicket'), value: '-' },
-        { label: t('certificationObservations'), value: '-' },
-        { label: t('settlementObservations'), value: '-' },
-        { label: t('controlObservations'), value: '-' },
-        { label: t('paymentObservations'), value: '1669228' },
-        { label: t('buObservations'), value: '-' },
-        { label: t('paymentControlObservation'), value: '-' },
-        { label: t('lastAssignedUser'), value: '-' },
-        { label: t('lastBuUser'), value: 'Karen Perez' },
-        { label: t('lastCertificationUser'), value: '-' },
-        { label: t('lastSettlementUser'), value: 'Pedro Ivan Morenza' },
-        { label: t('lastControlUser'), value: '-' },
-        { label: t('lastPaymentUser'), value: 'Yamila Alarcon' },
-        { label: t('lastPaymentControlUser'), value: '-' },
-        { label: t('approvalSubmittedOn'), value: '-' },
-        { label: t('approverComments'), value: '-' },
-        {
-          label: t('showHistory'),
-          value: t('viewHistory'),
-          isLink: true,
-          onClick: () => setIsHistoryOpen(true)
-        }
-      ]
-    },
+  const historyField = {
+    label: t('showHistory'),
+    value: t('viewHistory'),
+    isLink: true,
+    onClick: () => setIsHistoryOpen(true)
+  };
+
+  const sampleTicketFields = [
+    { label: t('ticketNumber'), value: ticketId },
+    { label: t('subsidiary'), value: 'CARGILL SACI (GRAL. VILLEGAS)' },
+    { label: t('farmerName'), value: 'PASTUCHO' },
+    { label: t('status'), value: t('statusCompleted') },
+    { label: t('abClient'), value: '42145042' },
+    { label: t('date'), value: '01/08/2025' },
+    { label: t('team'), value: t('teamPaymentControl') },
+    { label: t('assignedUser'), value: '-' },
+    { label: t('existingTicket'), value: '-' },
+    { label: t('certificationObservations'), value: '-' },
+    { label: t('settlementObservations'), value: '-' },
+    { label: t('controlObservations'), value: '-' },
+    { label: t('paymentObservations'), value: '1669228' },
+    { label: t('buObservations'), value: '-' },
+    { label: t('paymentControlObservation'), value: '-' },
+    { label: t('lastAssignedUser'), value: '-' },
+    { label: t('lastBuUser'), value: 'Karen Perez' },
+    { label: t('lastCertificationUser'), value: '-' },
+    { label: t('lastSettlementUser'), value: 'Pedro Ivan Morenza' },
+    { label: t('lastControlUser'), value: '-' },
+    { label: t('lastPaymentUser'), value: 'Yamila Alarcon' },
+    { label: t('lastPaymentControlUser'), value: '-' },
+    { label: t('approvalSubmittedOn'), value: '-' },
+    { label: t('approverComments'), value: '-' }
+  ];
+
+  const ticketDetailsSection = {
+    id: 'ticket-details',
+    type: 'grid',
+    title: t('ticketDetails'),
+    icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
+    fields: [...(apiTicket ? apiTicket.fields : sampleTicketFields), historyField]
+  };
+
+  const sampleSections = [
+    ticketDetailsSection,
     {
       id: 'authorizations-sales-outstanding',
       type: 'table',
@@ -255,6 +290,8 @@ const RequestDetails = () => {
       documents: attachments
     }
   ];
+  // A page fed by an API shows only its Ticket Details
+  const sections = fetchTicketDetails ? [ticketDetailsSection] : sampleSections;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
@@ -262,23 +299,27 @@ const RequestDetails = () => {
         ticketId={ticketId}
         description={t('requestDescription')}
         ticketType={t('service')}
-        status={t('statusCompleted')}
+        status={apiTicket ? apiTicket.status : t('statusCompleted')}
         statusVariant="success"
       />
 
       <section
         aria-labelledby="request-details-heading"
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
-        {sections.map(section => (
-          <AccordionSection key={section.id} {...section} />
-        ))}
+        {isLoadingTicket ? (
+          <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
+            {t('loadingTicket')}
+          </Typography>
+        ) : (
+          sections.map(section => <AccordionSection key={section.id} {...section} />)
+        )}
       </section>
 
       <BillingHistoryModal
         open={isHistoryOpen}
         onOpenChange={setIsHistoryOpen}
         ticketId={ticketId}
-        entries={billingHistoryEntries}
+        entries={apiTicket ? apiTicket.history : billingHistoryEntries}
         onOpenBillingDetails={openBillingDetails}
       />
 
@@ -307,7 +348,7 @@ const RequestDetails = () => {
             onClick={() => setIsHistoryOpen(false)}
           />
         }>
-        <HistoryTimeline entries={ticketHistory} />
+        <HistoryTimeline entries={apiTicket ? apiTicket.history : ticketHistory} />
       </Modal>
     </main>
   );

@@ -266,5 +266,11 @@
   "lastAdminMustRemain": "At least one admin must remain.",
   "invalidUserDetails": "Please check the details entered. The mobile number must have 7 to 15 digits.",
   "saving": "Saving...",
-  "adding": "Adding..."
+  "adding": "Adding...",
+  "client": "Client",
+  "buName": "BU Name",
+  "creationDate": "Creation Date",
+  "billingAction": "Billing Action",
+  "collection": "Collection",
+  "serviceContract": "Service Contract"
 }
