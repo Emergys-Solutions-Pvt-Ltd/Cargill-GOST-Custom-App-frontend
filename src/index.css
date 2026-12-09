@@ -1181,6 +1181,7 @@ table.gost-history-table tr.grouped td { border-top: none; }
 
 @theme inline {
   --color-*: initial;
+  --animate-shimmer: shimmer 1.5s linear infinite; /* table skeleton, see bg-shimmer */
   --font-heading: var(--font-sans);
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --grid-template-rows-collapsed: 0fr; /* grid-rows-collapsed / grid-rows-expanded: animated show / hide */
@@ -1334,4 +1335,19 @@ table.gost-history-table tr.grouped td { border-top: none; }
 .custom-height-main
 {
   height: calc(100% - 30px) !important;
+}
+/* Table skeleton shimmer: bg-shimmer paints the bar (border) with a lighter band (muted); animate-shimmer (in @theme) sweeps it left to right */
+@utility bg-shimmer {
+  /* 300% wide with the band in the middle third, so it starts and ends fully off the bar and the loop restart is invisible */
+  background-image: linear-gradient(90deg, var(--border) 35%, var(--muted) 50%, var(--border) 65%);
+  background-size: 300% 100%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }

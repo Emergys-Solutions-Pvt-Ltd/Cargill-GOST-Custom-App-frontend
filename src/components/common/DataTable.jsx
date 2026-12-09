@@ -85,7 +85,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage
                 <TableRow key={rowIndex} className="hover:bg-transparent">
                   {columns.map((column) => (
                     <TableCell key={column.key} className="h-11 px-3">
-                      <Skeleton className="h-4 w-full bg-border" />
+                      <Skeleton className="h-4 w-full rounded-xs animate-shimmer bg-shimmer" />
                     </TableCell>
                   ))}
                 </TableRow>
