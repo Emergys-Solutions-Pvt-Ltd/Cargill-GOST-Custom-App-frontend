@@ -458,6 +458,13 @@ select.input-field option {
   /* overflow-y: auto; */
   height: calc(100% - 34px)  !important;
 }
+.main-content-admin{
+   min-width: 0;
+  padding:  1.875rem;
+  padding-bottom:4px;
+  /* overflow-y: auto; */
+  height: 100%   !important;
+}
 
 /* Sidebar */
 .sidebar {

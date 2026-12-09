@@ -101,15 +101,19 @@ const NavigationSidebar = () => {
  * Items come from NAV_ITEMS; it always starts expanded (the collapsed state is not saved).
  * `topBar` sits flush above the padded, scrollable content and stays below the navbar while the page scrolls.
  */
-const NavigationPanel = ({ topBar, children }) => (
-  <SidebarProvider className="custom-height ">
-    <NavigationSidebar />
-    <SidebarInset className="min-w-0 h-full">
-      {/* Stays just below the sticky navbar while the page scrolls */}
-      <div className="sticky top-(--header-height) z-10 bg-background">{topBar}</div>
-      <div className="main-content flex flex-col ">{children}</div>
-    </SidebarInset>
-  </SidebarProvider>
-);
+const NavigationPanel = ({ topBar, children }) => {
+
+   const { pathname } = useLocation();
+  return (
+    <SidebarProvider className="custom-height ">
+      <NavigationSidebar />
+      <SidebarInset className="min-w-0 h-full">
+        {/* Stays just below the sticky navbar while the page scrolls */}
+        <div className="sticky top-(--header-height) z-10 bg-background">{topBar}</div>
+        <div className={`${pathname === "/admin" ? "main-content-admin" : "main-content"} flex flex-col `}>{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+};
 
 export default NavigationPanel;

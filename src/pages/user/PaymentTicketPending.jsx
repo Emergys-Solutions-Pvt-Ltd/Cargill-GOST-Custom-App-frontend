@@ -108,6 +108,9 @@ const PaymentTicketPending = () => {
       : field,
   );
   const activeFilterCount = appliedFilterFields.filter((field) => hasFilterValue(field.value)).length;
+  // Apply stays disabled until the panel's selection differs from the filters already applied
+  const hasFilterChanges =
+    JSON.stringify(buildFilterBody(filterFields)) !== JSON.stringify(buildFilterBody(appliedFilterFields));
 
   const openFilterPanel = () => {
     setFilterFields(appliedFilterFields);
@@ -220,6 +223,7 @@ const PaymentTicketPending = () => {
         activeCount={filterFields.filter((field) => hasFilterValue(field.value)).length}
         onReset={() => setFilterFields(initialFilterFields)}
         onApply={applyFilters}
+        isApplyDisabled={!hasFilterChanges}
       >
         <FilterFields fields={filterFieldsWithOptions} onChange={setFilterFields} />
       </FilterPanel>
