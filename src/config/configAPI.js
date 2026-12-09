@@ -17,6 +17,7 @@ export const ApiConfig = {
   GET_PAYMENT_TICKET_HISTORY: 'api/payment-ticket/get-history-details',
   GET_PAYMENT_TICKETS: "api/payment-ticket/get-data",
   GET_PAYMENT_TICKET_FILTER_OPTIONS: "api/payment-ticket/get-filter-options",
+  
 };
 
 export default ApiConfig;
