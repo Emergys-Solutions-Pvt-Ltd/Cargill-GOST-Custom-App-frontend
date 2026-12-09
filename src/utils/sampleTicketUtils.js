@@ -19,7 +19,7 @@ export const createSampleTickets = (idPrefix) =>
   Array.from({ length: 50 }, (_, index) => {
     const company = SAMPLE_COMPANIES[index % SAMPLE_COMPANIES.length];
     return {
-      id: `${idPrefix}-${String(3826 - index).padStart(6, '0')}`,
+      id: `DEMOFAC00000000001`,
       corridor: company,
       beneficiary: company,
       date: `2026-01-${String((index % 28) + 1).padStart(2, '0')}`,
