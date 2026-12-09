@@ -17,13 +17,14 @@ import {
   PAYMENT_TICKET_DETAILS_KEYS,
   PAYMENT_TICKET_FIELDS,
   PAYMENT_TICKET_HISTORY_KEYS,
-  PENDING_PAYMENT_COLUMNS,
-  PENDING_PAYMENT_KEYS
+  PENDING_PAYMENT_BANK_FIELDS,
+  PENDING_PAYMENT_FIELDS
 } from '@/constants/paymentTicket';
 import { AttachFileIcon, CheckIcon, PublicIcon } from '@/components/icons';
-import DataTable from '@/components/common/DataTable';
+import FieldGrid from '@/components/common/FieldGrid';
 import LinkButton from '@/components/common/LinkButton';
 import Modal from '@/components/common/Modal';
+import Typography from '@/components/common/Typography';
 import RequestDetails from './RequestDetails';
 
 const emptyCountryPage = { rows: [], totalItems: 0, totalPages: 0 };
@@ -47,7 +48,7 @@ const PaymentTicketRequestDetails = () => {
   const [limit, setLimit] = useState(10);
   const [isLoadingCountries, setIsLoadingCountries] = useState(true);
   const [isPendingPaymentOpen, setIsPendingPaymentOpen] = useState(false);
-  const [pendingPayments, setPendingPayments] = useState([]);
+  const [pendingPayment, setPendingPayment] = useState(null);
   const [isLoadingPendingPayment, setIsLoadingPendingPayment] = useState(false);
 
   // Reload country details whenever the ticket, page or page size change
@@ -59,7 +60,7 @@ const PaymentTicketRequestDetails = () => {
         const {
           data: { countryDetails, pagination }
         } = await getPaymentTicketCountryDetails({
-          ticketId: "DEMOPTK00000000001",
+          ticketId,
           page,
           pageSize: limit
         });
@@ -82,14 +83,14 @@ const PaymentTicketRequestDetails = () => {
     };
   }, [ticketId, page, limit, t]);
 
-  // A line that no longer exists gets a 404, shown as an empty table
+  // A line that no longer exists gets a 404, shown as "no data found"
   const openPendingPayment = async pendingPaymentId => {
     setIsPendingPaymentOpen(true);
     setIsLoadingPendingPayment(true);
-    setPendingPayments([]);
+    setPendingPayment(null);
     try {
       const { data } = await getPendingPaymentDetails({ pendingPaymentId });
-      setPendingPayments([data]);
+      setPendingPayment(data);
     } catch (error) {
       if (error.response?.status !== 404) toast.error(t('somethingWentWrong'));
     } finally {
@@ -122,13 +123,28 @@ const PaymentTicketRequestDetails = () => {
     render: row => renderCountryCell(row, column)
   }));
 
-  const pendingPaymentColumns = PENDING_PAYMENT_COLUMNS.map(
-    ({ labelKey, apiKey }) => ({
-      key: apiKey,
-      header: t(labelKey),
-      sortable: false
-    })
-  );
+  const toPendingPaymentFields = fieldList =>
+    fieldList.map(({ labelKey, number, apiKey }) => ({
+      label: t(labelKey, { number }),
+      value: formatFieldValue(pendingPayment[apiKey])
+    }));
+
+  const renderPendingPayment = () => {
+    if (isLoadingPendingPayment || !pendingPayment) {
+      return (
+        <Typography variant="bodySmall" className="py-2 text-center text-muted-foreground">
+          {isLoadingPendingPayment ? t('loading') : t('noDataFound')}
+        </Typography>
+      );
+    }
+    // Two grids so the bank account rows start on a new line, as in the design
+    return (
+      <div className="flex flex-col gap-5">
+        <FieldGrid fields={toPendingPaymentFields(PENDING_PAYMENT_FIELDS)} className="grid-cols-1 gap-5 sm:grid-cols-3" />
+        <FieldGrid fields={toPendingPaymentFields(PENDING_PAYMENT_BANK_FIELDS)} className="grid-cols-1 gap-5 sm:grid-cols-3" />
+      </div>
+    );
+  };
 
   const mapPaymentTicket = ({ details, attachments, history }) => ({
     status: formatFieldValue(details[PAYMENT_TICKET_DETAILS_KEYS.status]),
@@ -189,15 +205,10 @@ const PaymentTicketRequestDetails = () => {
       <Modal
         open={isPendingPaymentOpen}
         onOpenChange={setIsPendingPaymentOpen}
-        title={t('pagePendingPayment')}
-        size="lg"
+        title={t('pendingPaymentTitle', { ticketId })}
+        size="xl"
         hasCloseFooter>
-        <DataTable
-          columns={pendingPaymentColumns}
-          rows={pendingPayments}
-          rowKey={PENDING_PAYMENT_KEYS.id}
-          loading={isLoadingPendingPayment}
-        />
+        {renderPendingPayment()}
       </Modal>
     </>
   );

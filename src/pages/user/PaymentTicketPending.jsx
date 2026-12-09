@@ -151,7 +151,7 @@ const PaymentTicketPending = () => {
       key: 'ticketNumber',
       header: t('ticketNumber'),
       render: (ticket) => (
-        <Link to={`request-details/${ticket.ticketNumber}`} className="text-link hover:underline">
+        <Link to={`request-details/${ticket.id}`} className="text-link hover:underline">
           {ticket.ticketNumber}
         </Link>
       ),

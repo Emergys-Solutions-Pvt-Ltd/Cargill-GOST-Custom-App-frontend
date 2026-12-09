@@ -230,6 +230,7 @@
   "datDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "ptpDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "billDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "lsgDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "inDevelopment": "En desarrollo",
   "inDevelopmentMessage": "Esta página está en desarrollo. Vuelve a consultarla pronto.",
   "copyrightNotice": "© {year} Cargill, Incorporated. Todos los derechos reservados.",
@@ -295,5 +296,9 @@
   "paymentPriority": "Prioridad de Pago",
   "approvalType": "Tipo de Aprobación",
   "remedyforceTicketNumber": "Número de Ticket Remedyforce",
-  "requestedBuUser": "Usuario BU Solicitante"
+  "requestedBuUser": "Usuario BU Solicitante",
+  "pendingPaymentTitle": "Pago Pendiente - {ticketId}",
+  "bankAccountNumbered": "Cuenta Bancaria {number}",
+  "amountNumbered": "Importe {number}",
+  "paymentDetailNumbered": "Detalle de Pago {number}"
 }

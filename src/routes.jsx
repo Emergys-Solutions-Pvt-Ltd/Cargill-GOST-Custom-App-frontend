@@ -12,6 +12,9 @@ import DailyActionEntries from "./pages/user/DailyActionEntries";
 import PaymentTicketPending from "./pages/user/PaymentTicketPending";
 import PaymentTicketRequestDetails from "./pages/user/PaymentTicketRequestDetails";
 import Billing from "./pages/user/Billing";
+import BillingRequestDetails from "./pages/user/BillingRequestDetails";
+import Lsg from "./pages/user/Lsg";
+import LsgRequestDetails from "./pages/user/LsgRequestDetails";
 import InDevelopment from "./pages/InDevelopment";
 import { BILLING_DETAILS_SEGMENT } from "./constants/navigation";
 
@@ -57,12 +60,18 @@ export const routes = createBrowserRouter([
         path: 'billing',
         children: [
           { index: true, element: <Billing /> },
-          { path: 'request-details/:ticketId', element: <RequestDetails hasBillingHistory /> },
+          { path: 'request-details/:ticketId', element: <BillingRequestDetails /> },
           // Billing Details sub-tab shows the same billing ticket details
-          { path: `request-details/:ticketId/${BILLING_DETAILS_SEGMENT}`, element: <RequestDetails hasBillingHistory /> },
+          { path: `request-details/:ticketId/${BILLING_DETAILS_SEGMENT}`, element: <BillingRequestDetails /> },
         ],
       },
-      { path: 'lsg', element: <InDevelopment /> },
+      {
+        path: 'lsg',
+        children: [
+          { index: true, element: <Lsg /> },
+          { path: 'request-details/:ticketId', element: <LsgRequestDetails /> },
+        ],
+      },
       { path: 'adjustments', element: <InDevelopment /> },
       { path: 'af-payment', element: <InDevelopment /> },
       { path: 'rt', element: <InDevelopment /> },

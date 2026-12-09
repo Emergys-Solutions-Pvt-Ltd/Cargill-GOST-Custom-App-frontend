@@ -11,12 +11,12 @@ export const ApiConfig = {
   GET_LSG_HISTORY: 'api/lsg/get-lsg-history',
   GET_LSG_STOCKPILLING: 'api/lsg/get-lsg-stockpilling',
   GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts',
-  GET_PAYMENT_TICKET_DETAILS: 'api/payment-tickets/get-details',
-  GET_PAYMENT_TICKET_COUNTRY_DETAILS: 'api/payment-tickets/get-country-details',
-  GET_PENDING_PAYMENT_DETAILS: 'api/payment-tickets/get-pending-payment-details',
-  GET_PAYMENT_TICKET_HISTORY: 'api/payment-tickets/get-history-details',
-  GET_PAYMENT_TICKETS: "/payment-ticket/get-data",
-  GET_PAYMENT_TICKET_FILTER_OPTIONS: "/payment-ticket/get-filter-options",
+  GET_PAYMENT_TICKET_DETAILS: 'api/payment-ticket/get-details',
+  GET_PAYMENT_TICKET_COUNTRY_DETAILS: 'api/payment-ticket/get-country-details',
+  GET_PENDING_PAYMENT_DETAILS: 'api/payment-ticket/get-pending-payment-details',
+  GET_PAYMENT_TICKET_HISTORY: 'api/payment-ticket/get-history-details',
+  GET_PAYMENT_TICKETS: "api/payment-ticket/get-data",
+  GET_PAYMENT_TICKET_FILTER_OPTIONS: "api/payment-ticket/get-filter-options",
 };
 
 export default ApiConfig;

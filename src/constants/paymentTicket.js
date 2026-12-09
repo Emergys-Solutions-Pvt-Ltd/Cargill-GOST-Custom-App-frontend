@@ -57,9 +57,8 @@ export const COUNTRY_DETAILS_KEYS = {
   daysDelay: 'Days Delay',
 };
 
-// Fields returned by POST /payment-tickets/get-pending-payment-details (the backend returns slot 1 only for now)
+// Fields returned by POST /payment-ticket/get-pending-payment-details; bank slots are numbered 1-15
 export const PENDING_PAYMENT_KEYS = {
-  id: 'id',
   daysDelay: 'Days Delay',
   harvest: 'Harvest',
   transmitter: 'Transmitter',
@@ -68,9 +67,9 @@ export const PENDING_PAYMENT_KEYS = {
   createdDate: 'Created Date',
   aging: 'Aging',
   aging2: 'Aging 2',
-  bankAccount: 'Bank Account 1',
-  quantity: 'Quantity 1',
-  paymentDetail: 'Payment Detail 1',
+  bankAccount: number => `Bank Account ${number}`,
+  quantity: number => `Quantity ${number}`,
+  paymentDetail: number => `Payment Detail ${number}`,
 };
 
 // Ticket Details fields in display order: locale key of the label → ticketDetails field
@@ -101,8 +100,8 @@ export const PAYMENT_TICKET_FIELDS = [
 // Country Details columns in display order: locale key of the header → row field.
 // `type` 'link' opens the Pending Payment pop-up for the row; 'check' shows a tick for true.
 export const COUNTRY_DETAILS_COLUMNS = [
-  { labelKey: 'countryStation', apiKey: COUNTRY_DETAILS_KEYS.countryStation },
-  { labelKey: 'documentNumber', apiKey: COUNTRY_DETAILS_KEYS.documentNumber, type: 'link' },
+  { labelKey: 'countryStation', apiKey: COUNTRY_DETAILS_KEYS.countryStation, type: 'link' },
+  { labelKey: 'documentNumber', apiKey: COUNTRY_DETAILS_KEYS.documentNumber },
   { labelKey: 'client', apiKey: COUNTRY_DETAILS_KEYS.client },
   { labelKey: 'cuit', apiKey: COUNTRY_DETAILS_KEYS.cuit },
   { labelKey: 'documentType', apiKey: COUNTRY_DETAILS_KEYS.documentType },
@@ -118,8 +117,8 @@ export const COUNTRY_DETAILS_COLUMNS = [
   { labelKey: 'daysDelay', apiKey: COUNTRY_DETAILS_KEYS.daysDelay },
 ];
 
-// Pending Payment pop-up columns: locale key of the header → field
-export const PENDING_PAYMENT_COLUMNS = [
+// Pending Payment pop-up fields in display order: locale key of the label → field
+export const PENDING_PAYMENT_FIELDS = [
   { labelKey: 'daysDelay', apiKey: PENDING_PAYMENT_KEYS.daysDelay },
   { labelKey: 'harvest', apiKey: PENDING_PAYMENT_KEYS.harvest },
   { labelKey: 'transmitter', apiKey: PENDING_PAYMENT_KEYS.transmitter },
@@ -128,7 +127,14 @@ export const PENDING_PAYMENT_COLUMNS = [
   { labelKey: 'createdDate', apiKey: PENDING_PAYMENT_KEYS.createdDate },
   { labelKey: 'aging', apiKey: PENDING_PAYMENT_KEYS.aging },
   { labelKey: 'aging2', apiKey: PENDING_PAYMENT_KEYS.aging2 },
-  { labelKey: 'bankAccountN', apiKey: PENDING_PAYMENT_KEYS.bankAccount },
-  { labelKey: 'quantityN', apiKey: PENDING_PAYMENT_KEYS.quantity },
-  { labelKey: 'paymentDetailN', apiKey: PENDING_PAYMENT_KEYS.paymentDetail },
 ];
+
+// Bank account slots shown in the pop-up (the design shows 3 of the 15 the API returns)
+const PENDING_PAYMENT_BANK_SLOTS = [1, 2, 3];
+
+// One row per slot: bank account, amount and payment detail; `number` fills "{number}" in the label
+export const PENDING_PAYMENT_BANK_FIELDS = PENDING_PAYMENT_BANK_SLOTS.flatMap(number => [
+  { labelKey: 'bankAccountNumbered', number, apiKey: PENDING_PAYMENT_KEYS.bankAccount(number) },
+  { labelKey: 'amountNumbered', number, apiKey: PENDING_PAYMENT_KEYS.quantity(number) },
+  { labelKey: 'paymentDetailNumbered', number, apiKey: PENDING_PAYMENT_KEYS.paymentDetail(number) },
+]);

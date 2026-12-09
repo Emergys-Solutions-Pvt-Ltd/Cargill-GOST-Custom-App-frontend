@@ -229,6 +229,7 @@
   "datDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "ptpDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "billDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+  "lsgDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "inDevelopment": "In Development",
   "inDevelopmentMessage": "This page is under development. Please check back soon.",
   "copyrightNotice": "© {year} Cargill, Incorporated. All Rights Reserved.",
@@ -294,5 +295,9 @@
   "paymentPriority": "Payment Priority",
   "approvalType": "Approval Type",
   "remedyforceTicketNumber": "Remedyforce Ticket Number",
-  "requestedBuUser": "Requested BU User"
+  "requestedBuUser": "Requested BU User",
+  "pendingPaymentTitle": "Pending Payment - {ticketId}",
+  "bankAccountNumbered": "Bank Account {number}",
+  "amountNumbered": "Amount {number}",
+  "paymentDetailNumbered": "Payment Detail {number}"
 }
