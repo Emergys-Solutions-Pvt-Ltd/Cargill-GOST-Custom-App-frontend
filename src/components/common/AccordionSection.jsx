@@ -13,7 +13,7 @@ const COLLAPSED_DOCUMENT_COUNT = 3;
 
 /**
  * Accordion with one kind of content, picked by `type`:
- * grid (label/value `fields`; a field with `onClick` renders its value as a link button), table (`columns`, `rows`, `pagination`) or documents (`documents` for DocumentList).
+ * grid (label/value `fields`; a field with `onClick` renders its value as a link button), table (`columns`, `rows`, `rowKey`, `loading`, `pagination`) or documents (`documents` for DocumentList).
  */
 const AccordionSection = ({
   title,
@@ -22,6 +22,8 @@ const AccordionSection = ({
   fields,
   columns,
   rows,
+  rowKey,
+  loading,
   pagination,
   documents = [],
   gridClassName = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
@@ -110,6 +112,8 @@ const AccordionSection = ({
         <DataTable
           columns={columns}
           rows={rows}
+          rowKey={rowKey}
+          loading={loading}
           pagination={pagination}
         />
       )}

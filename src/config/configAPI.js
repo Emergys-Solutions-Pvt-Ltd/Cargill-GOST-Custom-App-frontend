@@ -6,7 +6,11 @@ export const ApiConfig = {
   EDIT_USER: '/rbac/edit-user',
   DELETE_USERS: '/rbac/delete-users',
   GET_BILLING_DETAILS: 'api/billing/get-billing-details',
-  GET_BILLING_HISTORY: 'api/billing/get-billing-history'
+  GET_BILLING_HISTORY: 'api/billing/get-billing-history',
+  GET_LSG_DETAILS: 'api/lsg/get-lsg-details',
+  GET_LSG_HISTORY: 'api/lsg/get-lsg-history',
+  GET_LSG_STOCKPILLING: 'api/lsg/get-lsg-stockpilling',
+  GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts'
 };
 
 export default ApiConfig;

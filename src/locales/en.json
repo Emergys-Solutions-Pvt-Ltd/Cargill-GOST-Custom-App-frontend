@@ -234,6 +234,7 @@
   "datDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "ptpDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "billDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+  "lsgDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
   "inDevelopment": "In Development",
   "inDevelopmentMessage": "This page is under development. Please check back soon.",
   "copyrightNotice": "© {year} Cargill, Incorporated. All Rights Reserved.",
@@ -272,5 +273,18 @@
   "creationDate": "Creation Date",
   "billingAction": "Billing Action",
   "collection": "Collection",
-  "serviceContract": "Service Contract"
+  "serviceContract": "Service Contract",
+  "assignedEquipment": "Assigned Equipment",
+  "abNumber": "AB Number",
+  "brokerName": "Broker Name",
+  "countryStation": "Country Station",
+  "customerBankAccounts": "Customer Bank Accounts",
+  "settlementControlObservation": "Settlement Control Observation",
+  "stockpilingDetails": "Stockpiling Details",
+  "stockpiling": "Stockpiling",
+  "consignee": "Consignee",
+  "documentNumberLOrH7": "Document Number (L# or H7)",
+  "loadType": "Load Type",
+  "paymentSettlementAction": "Payment/Settlement Action",
+  "yes": "Yes"
 }

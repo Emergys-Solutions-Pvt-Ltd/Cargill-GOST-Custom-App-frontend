@@ -78,3 +78,29 @@ export const getBillingHistory = async body => {
     throw error;
   }
 };
+
+// LSG ticket page. Each returns the backend's { success, message, data } reply.
+
+/** body: { ticketId } → data: [{ lsgDetails, attachments: [{ s3RelativePath }] }] */
+export const getLsgDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_DETAILS, body);
+  return response.data;
+};
+
+/** body: { lsgId } → data: [{ historyId, action, createdByName, createdDate }], newest first */
+export const getLsgHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_HISTORY, body);
+  return response.data;
+};
+
+/** body: { lsgId, page, pageSize } → data: { stockpilling: [...], pagination } */
+export const getLsgStockpilling = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_STOCKPILLING, body);
+  return response.data;
+};
+
+/** body: { FarmerId } → data: { "Bank Account 1", "Quantity 1", "Payment Detail 1" }; 404 when the farmer has no LSG */
+export const getLsgFarmerBankAccounts = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_FARMER_BANK_ACCOUNTS, body);
+  return response.data;
+};

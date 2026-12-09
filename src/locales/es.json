@@ -232,6 +232,7 @@
   "datDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "ptpDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "billDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
+  "lsgDescription": "Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto.",
   "inDevelopment": "En desarrollo",
   "inDevelopmentMessage": "Esta página está en desarrollo. Vuelve a consultarla pronto.",
   "copyrightNotice": "© {year} Cargill, Incorporated. Todos los derechos reservados.",
@@ -270,5 +271,18 @@
   "creationDate": "Fecha de Creación",
   "billingAction": "Acción de Facturación",
   "collection": "Acopio",
-  "serviceContract": "Contrato de Servicio"
+  "serviceContract": "Contrato de Servicio",
+  "assignedEquipment": "Equipo Asignado",
+  "abNumber": "Número AB",
+  "brokerName": "Nombre del Corredor",
+  "countryStation": "Estación de Campo",
+  "customerBankAccounts": "Cuentas Bancarias del Cliente",
+  "settlementControlObservation": "Observación de Control de Liquidación",
+  "stockpilingDetails": "Detalles de Acopio",
+  "stockpiling": "Acopio",
+  "consignee": "Consignatario",
+  "documentNumberLOrH7": "Número de Documento (L# o H7)",
+  "loadType": "Tipo de Carga",
+  "paymentSettlementAction": "Acción de Pago/Liquidación",
+  "yes": "Sí"
 }
