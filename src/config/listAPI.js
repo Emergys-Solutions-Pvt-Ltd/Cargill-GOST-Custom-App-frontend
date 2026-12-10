@@ -1,5 +1,5 @@
 import { apiClient } from '../services/network.service.js';
-import {ApiConfig} from './configAPI.js';
+import { ApiConfig } from './configAPI.js';
 
 export const login = async () => {
   try {
@@ -10,9 +10,9 @@ export const login = async () => {
   }
 };
 
-export const getFRList = async (body) => {
+export const getFRList = async body => {
   try {
-    const response = await apiClient.post(ApiConfig.GET_FR,body);
+    const response = await apiClient.post(ApiConfig.GET_FR, body);
     return response.data;
   } catch (error) {
     throw error;
@@ -22,7 +22,7 @@ export const getFRList = async (body) => {
 // Admin > Access Control users. Each returns the backend's { success, message, data } reply.
 
 /** body: { search, page, pageSize, sortBy, sortOrder } → data: { users: [{ userGuid, roleCode, userName, email, phoneNo }], pagination } */
-export const getUsers = async (body) => {
+export const getUsers = async body => {
   try {
     const response = await apiClient.post(ApiConfig.GET_USERS, body);
     return response.data;
@@ -32,7 +32,7 @@ export const getUsers = async (body) => {
 };
 
 /** body: { roleCode, userName, email, phoneNo } */
-export const addUser = async (body) => {
+export const addUser = async body => {
   try {
     const response = await apiClient.post(ApiConfig.ADD_USER, body);
     return response.data;
@@ -42,7 +42,7 @@ export const addUser = async (body) => {
 };
 
 /** body: { userGuid, roleCode, userName, email, phoneNo } */
-export const editUser = async (body) => {
+export const editUser = async body => {
   try {
     const response = await apiClient.post(ApiConfig.EDIT_USER, body);
     return response.data;
@@ -52,7 +52,7 @@ export const editUser = async (body) => {
 };
 
 /** body: { userGuids: [...] } */
-export const deleteUsers = async (body) => {
+export const deleteUsers = async body => {
   try {
     const response = await apiClient.post(ApiConfig.DELETE_USERS, body);
     return response.data;
@@ -61,3 +61,20 @@ export const deleteUsers = async (body) => {
   }
 };
 
+export const getBillingDetails = async body => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_BILLING_DETAILS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getBillingHistory = async body => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_BILLING_HISTORY, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
