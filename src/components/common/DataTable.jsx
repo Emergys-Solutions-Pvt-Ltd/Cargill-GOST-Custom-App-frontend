@@ -100,7 +100,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage
               </TableRow>
             )}
             {!loading &&
-              sortedRows.map((row) => (
+              sortedRows?.map((row) => (
                 <TableRow key={row[rowKey]}>
                   {columns.map((column) => (
                     <TableCell key={column.key} className={cn('h-11 px-3', column.className)}>

@@ -250,6 +250,8 @@ const AdminHome = () => {
               onChange={(role) => updateUserFormField('roleCode', role ?? emptyUser.roleCode)}
               isDisabled={isSavingUser}
               className="h-8.5 w-full"
+              hideSearch={true}
+              hideNone={true}
             />
           </FormField>
           <FormField label={t('userName')} isRequired>

@@ -18,7 +18,7 @@ const optionRowClassName =
  * Shows 8 rows at a time and renders more options as the list scrolls.
  * 32px tall; pass e.g. className="h-10" for another height. `isDisabled` greys it out and stops it opening.
  */
-const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = false, isDisabled = false, className }) => {
+const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = false, isDisabled = false, className, hideSearch = false, hideNone = false   }) => {
   const { t } = useContext(LanguageContext);
   const [isOpen, setIsOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -90,15 +90,17 @@ const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = 
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-(--radix-popover-trigger-width) p-0">
-          <div className="border-b border-border p-3">
+         {!hideSearch && <div className="border-b border-border p-3">
             <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} className="w-full" />
-          </div>
+          </div> }
           <div className="max-h-72 overflow-y-auto py-1" onScroll={handleListScroll}>
-            <button type="button" onClick={handleNoneClick} className={optionRowClassName}>
-              <Typography variant="body" as="span" className="truncate">
-                {t('none')}
-              </Typography>
-            </button>
+            {!hideNone && (
+              <button type="button" onClick={handleNoneClick} className={optionRowClassName}>
+                <Typography variant="body" as="span" className="truncate">
+                  {t('none')}
+                </Typography>
+              </button>
+            )}
             {filteredOptions.slice(0, visibleCount).map((option) => (
               <button
                 key={option.value}
