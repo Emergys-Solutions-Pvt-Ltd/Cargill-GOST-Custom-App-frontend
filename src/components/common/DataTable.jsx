@@ -37,7 +37,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage
   const sort = serverSort ?? localSort;
   const sortedRows = serverSort ? rows : sorted;
 
-  const isEmpty = !loading && sortedRows.length === 0;
+  const isEmpty = !loading && sortedRows?.length === 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -100,7 +100,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, emptyMessage
               </TableRow>
             )}
             {!loading &&
-              sortedRows.map((row) => (
+              sortedRows?.map((row) => (
                 <TableRow key={row[rowKey]}>
                   {columns.map((column) => (
                     <TableCell key={column.key} className={cn('h-11 px-3', column.className)}>

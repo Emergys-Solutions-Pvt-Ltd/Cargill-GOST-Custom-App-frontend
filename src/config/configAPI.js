@@ -9,7 +9,7 @@ export const ApiConfig = {
   GET_BILLING_HISTORY: 'api/billing/get-billing-history',
   GET_LSG_DETAILS: 'api/lsg/get-lsg-details',
   GET_LSG_HISTORY: 'api/lsg/get-lsg-history',
-  GET_LSG_STOCKPILLING: 'api/lsg/get-lsg-stockpilling',
+  GET_LSG_STOCKPILLING: 'api/lsg/get-lsg-stockpiling',
   GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts'
 };
 
