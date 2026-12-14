@@ -11,9 +11,12 @@ import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
 import DailyActionEntries from "./pages/user/DailyActionEntries";
 import PaymentTicketPending from "./pages/user/PaymentTicketPending";
 import Billing from "./pages/user/Billing";
-import BillingRequestDetails from "./pages/user/BillingRequestDetails";
-import Lsg from "./pages/user/Lsg";
 import LsgRequestDetails from "./pages/user/LsgRequestDetails";
+import Lsg from "./pages/user/Lsg";
+import Adjustments from "./pages/user/Adjustments";
+import AfPayment from "./pages/user/AfPayment";
+import Rt from "./pages/user/Rt";
+import BillingRequestDetails from "./pages/user/BillingRequestDetails";
 import InDevelopment from "./pages/InDevelopment";
 import { BILLING_DETAILS_SEGMENT } from "./constants/navigation";
 
@@ -71,9 +74,27 @@ export const routes = createBrowserRouter([
           { path: 'request-details/:ticketId', element: <LsgRequestDetails /> },
         ],
       },
-      { path: 'adjustments', element: <InDevelopment /> },
-      { path: 'af-payment', element: <InDevelopment /> },
-      { path: 'rt', element: <InDevelopment /> },
+     {
+        path: 'adjustments',
+        children: [
+          { index: true, element: <Adjustments /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
+        ],
+      },
+      {
+        path: 'af-payment',
+        children: [
+          { index: true, element: <AfPayment /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
+        ],
+      },
+      {
+        path: 'rt',
+        children: [
+          { index: true, element: <Rt /> },
+          { path: 'request-details/:ticketId', element: <RequestDetails /> },
+        ],
+      },
       {
         path: "admin",
         element: <AdminHome />,

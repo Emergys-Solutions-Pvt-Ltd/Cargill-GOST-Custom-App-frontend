@@ -62,9 +62,14 @@ const SecondarySchoolPayment = () => {
   const [limit, setLimit] = useState(10);
 
   useEffect(() => {
-    getSecondarySchoolPaymentTickets()
-      .then(setTickets)
-      .finally(() => setIsLoading(false));
+    const loadTickets = async () => {
+      try {
+        setTickets(await getSecondarySchoolPaymentTickets());
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadTickets();
   }, []);
 
   const normalizedSearch = searchText.trim().toLowerCase();
