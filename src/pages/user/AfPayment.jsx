@@ -4,7 +4,7 @@ import { createSampleTickets } from '@/utils/sampleTicketUtils';
 import TicketListPage from '@/components/common/TicketListPage';
 
 // Sample tickets until the AF Payment list API is available
-const sampleTickets = createSampleTickets('AFP');
+const sampleTickets = createSampleTickets("", "DEMOAFP00000000001");
 
 /** AF Payment ticket list. */
 const AfPayment = () => {

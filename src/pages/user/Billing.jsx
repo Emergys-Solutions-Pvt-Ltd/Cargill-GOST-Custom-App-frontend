@@ -3,7 +3,7 @@ import { LanguageContext } from '@/context/LanguageContext';
 import { createSampleTickets } from '@/utils/sampleTicketUtils';
 import TicketListPage from '@/components/common/TicketListPage';
 
-const sampleTickets = createSampleTickets('FAC');
+const sampleTickets = createSampleTickets("",'DEMOFAC00000000001');
 
 /** Billing ticket list. */
 const Billing = () => {

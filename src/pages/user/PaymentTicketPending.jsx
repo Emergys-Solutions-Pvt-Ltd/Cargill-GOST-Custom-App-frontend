@@ -74,7 +74,7 @@ const matchesFilter = (ticket, { name, value }) => {
   return ticket.date >= fromDate && ticket.date <= toDate;
 };
 
-const sampleTickets = createSampleTickets('PTP');
+const sampleTickets = createSampleTickets("",'DEMOFAC00000000001');
 
 /** Payment Ticket Pending ticket list. */
 const PaymentTicketPending = () => {

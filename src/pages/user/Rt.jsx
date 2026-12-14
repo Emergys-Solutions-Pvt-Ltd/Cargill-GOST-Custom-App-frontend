@@ -4,7 +4,7 @@ import { createSampleTickets } from '@/utils/sampleTicketUtils';
 import TicketListPage from '@/components/common/TicketListPage';
 
 // Sample tickets until the RT list API is available
-const sampleTickets = createSampleTickets('RT');
+const sampleTickets = createSampleTickets("",'DEMOFAC00000000001');
 
 /** RT ticket list. */
 const Rt = () => {

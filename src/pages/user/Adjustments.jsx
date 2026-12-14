@@ -4,7 +4,7 @@ import { createSampleTickets } from '@/utils/sampleTicketUtils';
 import TicketListPage from '@/components/common/TicketListPage';
 
 // Sample tickets until the Adjustments list API is available
-const sampleTickets = createSampleTickets('ADJ');
+const sampleTickets = createSampleTickets("", 'DEMOLSG00000000001');
 
 /** Adjustments ticket list. */
 const Adjustments = () => {

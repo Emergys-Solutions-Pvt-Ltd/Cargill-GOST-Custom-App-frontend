@@ -57,7 +57,7 @@ const matchesFilter = (ticket, { name, value }) => {
   return ticket.date >= fromDate && ticket.date <= toDate;
 };
 
-const sampleTickets = createSampleTickets('DAT');
+const sampleTickets = createSampleTickets("",'DEMOFAC00000000001');
 
 /** Daily Action Entries ticket list. */
 const DailyActionEntries = () => {
