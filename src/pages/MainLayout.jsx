@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "@/components/common/Navbar";
 import NavigationPanel from "@/components/common/NavigationPanel";
@@ -16,7 +16,10 @@ const MainLayout = () => (
       <Navbar />
       <NavigationPanel topBar={<RequestTabsBar />}>
         <div className="flex  flex-col h-full">
-          <Outlet />
+          {/* Pages are lazy-loaded; the navbar and navigation stay visible while a page loads */}
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
           <CopyrightFooter className="mt-auto pt-2" />
         </div>
       </NavigationPanel>

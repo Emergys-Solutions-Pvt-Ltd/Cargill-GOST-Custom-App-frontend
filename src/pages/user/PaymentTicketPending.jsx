@@ -6,19 +6,11 @@ import {
   getPaymentTickets,
 } from "@/config/listAPI";
 import { formatIsoDate } from "@/utils/dateUtils";
+import { getStatusBadgeVariant } from "@/utils/statusUtils";
 
 import Badge from "@/components/common/Badge";
 
 import TicketListPage from "@/components/common/TicketListPage";
-
-// Badge color per status text from the API; unknown statuses use "info"
-const STATUS_BADGE_VARIANTS = {
-  Completed: "success",
-  "In Progress": "info",
-  New: "assigned",
-  "Pending Approval": "pending",
-  Rejected: "error",
-};
 
 /** Payment Ticket Pending list from the API: search on Enter, filter panel, and a server-side paged, sortable table. */
 const PaymentTicketPending = () => {
@@ -44,7 +36,7 @@ const PaymentTicketPending = () => {
       header: t("status"),
       render: (ticket) =>
         ticket.status ? (
-          <Badge variant={STATUS_BADGE_VARIANTS[ticket.status] ?? "info"}>
+          <Badge variant={getStatusBadgeVariant(ticket.status)}>
             {ticket.status}
           </Badge>
         ) : (

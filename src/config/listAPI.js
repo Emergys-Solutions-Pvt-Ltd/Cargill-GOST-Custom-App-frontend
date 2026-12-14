@@ -149,3 +149,23 @@ export const getPaymentTicketFilterOptions = async (body) => {
     throw error;
   }
 };
+
+/** body: { page, pageSize, sort, team, status, client, adjustmentConcept, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getAdjustments = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_ADJUSTMENTS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: the same filters as getAdjustments (no page or sort) → data: { team, status, client, adjustmentConcept } */
+export const getAdjustmentFilterOptions = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_ADJUSTMENT_FILTER_OPTIONS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

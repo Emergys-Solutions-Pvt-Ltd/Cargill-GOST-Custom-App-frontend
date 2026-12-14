@@ -75,6 +75,7 @@ const TicketListPage = ({
   const [limit, setLimit] = useState(15);
   const [ticketPage, setTicketPage] = useState({});
   const hasFilterOptionsRef = useRef(false);
+  const latestOptionsRequestRef = useRef(0);
 
   const activeFilterCount = appliedFilterFields.filter((field) =>
     hasFilterValue(field.value),
@@ -83,12 +84,14 @@ const TicketListPage = ({
   const getFieldValue = (fields, name) =>
     fields?.find((field) => field.name === name)?.value;
 
+  // Select fields come from the filter-options API; they are the ones that narrow each other
+  const getSelectFields = (fields) => fields.filter((field) => field.type === "select");
+
+  // Every select field is sent under its own name (e.g. team, status, client, adjustmentConcept), plus the date range and search
   const buildFilterBody = (fields, globalSearch) => {
     const dateRange = getFieldValue(fields, "date");
     return {
-      team: getFieldValue(fields, "team"),
-      status: getFieldValue(fields, "status"),
-      client: getFieldValue(fields, "client"),
+      ...Object.fromEntries(getSelectFields(fields).map((field) => [field.name, field.value])),
       createdDateFrom: dateRange?.from ? toIsoDate(dateRange.from) : undefined,
       createdDateTo: dateRange?.from
         ? toIsoDate(dateRange.to ?? dateRange.from)
@@ -100,8 +103,23 @@ const TicketListPage = ({
     JSON.stringify(buildFilterBody(filterFields)) !==
     JSON.stringify(buildFilterBody(appliedFilterFields));
 
+  // Re-fetches the dropdown options whenever a dropdown selection changes, so each list only offers values that
+  // match the other selections. Only the latest request updates the options.
+  const changeFilterFields = async (nextFields) => {
+    setFilterFields(nextFields);
+    const getSelectedValues = (fields) => JSON.stringify(getSelectFields(fields).map((field) => field.value));
+    if (getSelectedValues(nextFields) === getSelectedValues(filterFields)) return;
+    const requestId = ++latestOptionsRequestRef.current;
+    try {
+      const { data } = await getFilterOptionsFunc(buildFilterBody(nextFields, submittedSearch));
+      if (requestId === latestOptionsRequestRef.current) setFilterOptions(data);
+    } catch {
+      showToast(t("somethingWentWrong"));
+    }
+  };
+
   const openFilterPanel = () => {
-    setFilterFields(appliedFilterFields);
+    changeFilterFields(appliedFilterFields);
     setIsFilterOpen(true);
   };
 
@@ -295,13 +313,13 @@ const TicketListPage = ({
         activeCount={
           filterFields.filter((field) => hasFilterValue(field.value)).length
         }
-        onReset={() => setFilterFields(initialFilterFields)}
+        onReset={() => changeFilterFields(initialFilterFields)}
         onApply={applyFilters}
         isApplyDisabled={!hasFilterChanges}
       >
         <FilterFields
           fields={filterFieldsWithOptions}
-          onChange={setFilterFields}
+          onChange={changeFilterFields}
         />
       </FilterPanel>
     </main>
