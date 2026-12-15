@@ -169,3 +169,23 @@ export const getAdjustmentFilterOptions = async (body) => {
     throw error;
   }
 };
+
+/** body: { page, pageSize, sort, team, status, beneficiary, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getSecondarySchoolPayments = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_SECONDARY_SCHOOL_PAYMENTS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/** body: the same filters as getSecondarySchoolPayments (no page or sort) → data: { team, status, beneficiary } */
+export const getSecondarySchoolPaymentFilterOptions = async (body) => {
+  try {
+    const response = await apiClient.post(ApiConfig.GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS, body);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};

@@ -19,6 +19,8 @@ export const ApiConfig = {
   GET_PAYMENT_TICKET_FILTER_OPTIONS: "api/payment-ticket/get-filter-options",
   GET_ADJUSTMENTS: 'api/adjustment/get-data',
   GET_ADJUSTMENT_FILTER_OPTIONS: 'api/adjustment/get-filter-options',
+  GET_SECONDARY_SCHOOL_PAYMENTS: 'api/secondary-school-payment/get-data',
+  GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS: 'api/secondary-school-payment/get-filter-options',
   
 };
 

@@ -5,6 +5,10 @@ const STATUS_BADGE_VARIANTS = {
   New: 'assigned',
   'Pending Approval': 'pending',
   Rejected: 'error',
+  Completado: 'success',
+  'En Proceso': 'info',
+  Pendiente: 'pending',
+  Rechazado: 'error',
 };
 
 /** Badge variant for an API status, e.g. "Completed" → "success"; unknown statuses use "info". */
