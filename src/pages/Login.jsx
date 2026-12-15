@@ -14,7 +14,7 @@ const Login = () => {
 
   return (
     <main className="flex min-h-screen flex-col gap-4 bg-background p-4 md:flex-row justify-between">
-      <section className="relative isolate flex basis-3/5 md:basis-210.75 flex-col justify-end gap-2 overflow-hidden rounded-xl p-10 text-primary-foreground">
+      <section className="relative isolate flex basis-3/5 w-full flex-col justify-end gap-2 overflow-hidden rounded-xl p-10 text-primary-foreground">
         <img src={loginBackGroungImagePng} alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover" />
         <Typography variant="loginHeroTitle" className="max-w-md">
           {t('enterpriseServicePortal')}
