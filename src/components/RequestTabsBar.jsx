@@ -21,6 +21,7 @@ const RequestTabsBar = () => {
     listModule,
     changeListModule,
     openTicketIds,
+    apiTicketIds,
     closeTicketTab,
     billingDetailsTicketIds,
     closeBillingDetailsTab,
@@ -52,7 +53,10 @@ const RequestTabsBar = () => {
     { id: BILLING_DETAILS_SEGMENT, label: t('billingDetails'), closable: true },
   ];
 
-  const handleTabChange = (tabId) => navigate(tabId === LIST_TAB_ID ? listModule.path : ticketPath(tabId));
+  const handleTabChange = (tabId) => {
+    if (tabId === LIST_TAB_ID) navigate(listModule.path);
+    else navigate(ticketPath(tabId), { state: { ticketId: apiTicketIds[tabId] } });
+  };
 
   const handleTabClose = (ticketId) => {
     closeTicketTab(ticketId);

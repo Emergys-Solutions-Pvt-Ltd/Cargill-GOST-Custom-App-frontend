@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
@@ -115,14 +115,17 @@ const ticketHistory = [
  */
 const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistory = false }) => {
   const { ticketId = 'DEMOFAC00000000001' } = useParams();
+  const { state } = useLocation();
+  // Modules whose URL shows the ticket number pass the id for the APIs in the router state
+  const apiTicketId = state?.ticketId ?? ticketId;
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
     useContext(RequestTabsContext);
   const navigate = useNavigate();
 
   useEffect(() => {
-    openTicketTab(ticketId);
-  }, [ticketId, openTicketTab]);
+    openTicketTab(ticketId, apiTicketId);
+  }, [ticketId, apiTicketId, openTicketTab]);
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -135,7 +138,7 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     const loadTicket = async () => {
       setIsLoadingTicket(true);
       try {
-        const result = await fetchTicketDetails(ticketId);
+        const result = await fetchTicketDetails(apiTicketId);
         if (!isCancelled) setFetchedTicket(result);
       } catch (error) {
         console.error('Loading ticket details failed', error);
@@ -148,7 +151,7 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     return () => {
       isCancelled = true;
     };
-  }, [ticketId, fetchTicketDetails, t]);
+  }, [apiTicketId, fetchTicketDetails, t]);
 
   const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 

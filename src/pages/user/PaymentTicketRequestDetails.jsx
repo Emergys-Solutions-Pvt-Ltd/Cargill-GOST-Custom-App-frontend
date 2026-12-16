@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import {
@@ -41,7 +41,10 @@ const fetchPaymentTicket = async ticketId => {
 
 /** Payment Ticket Pending page: Request Details with country details (paged by the API), attachments and a pending payment pop-up. */
 const PaymentTicketRequestDetails = () => {
-  const { ticketId } = useParams();
+  // The URL shows the ticket number; the id the APIs need comes in the router state
+  const { ticketId: ticketNumber } = useParams();
+  const { state } = useLocation();
+  const ticketId = state?.ticketId ?? ticketNumber;
   const { t } = useContext(LanguageContext);
   const [countryPage, setCountryPage] = useState(emptyCountryPage);
   const [page, setPage] = useState(1);
@@ -205,7 +208,7 @@ const PaymentTicketRequestDetails = () => {
       <Modal
         open={isPendingPaymentOpen}
         onOpenChange={setIsPendingPaymentOpen}
-        title={t('pendingPaymentTitle', { ticketId })}
+        title={t('pendingPaymentTitle', { ticketId: ticketNumber })}
         size="xl"
         hasCloseFooter>
         {renderPendingPayment()}

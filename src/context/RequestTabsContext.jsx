@@ -14,6 +14,8 @@ const removeId = (idToRemove) => (ids) => ids.filter((id) => id !== idToRemove);
 export const RequestTabsProvider = ({ children }) => {
   const [listModule, setListModule] = useState(NAV_ITEMS[0]);
   const [openTicketIds, setOpenTicketIds] = useState([]);
+  // Id to send to the APIs for each opened ticket, keyed by the ticket id shown in the URL
+  const [apiTicketIds, setApiTicketIds] = useState({});
   const [billingDetailsTicketIds, setBillingDetailsTicketIds] = useState([]);
 
   const changeListModule = useCallback(
@@ -26,7 +28,8 @@ export const RequestTabsProvider = ({ children }) => {
     [listModule.id],
   );
 
-  const openTicketTab = useCallback((ticketId) => {
+  const openTicketTab = useCallback((ticketId, apiTicketId) => {
+    setApiTicketIds((ids) => ({ ...ids, [ticketId]: apiTicketId }));
     setOpenTicketIds((ids) => (ids.includes(ticketId) ? ids : [...ids, ticketId]));
   }, []);
 
@@ -49,6 +52,7 @@ export const RequestTabsProvider = ({ children }) => {
         listModule,
         changeListModule,
         openTicketIds,
+        apiTicketIds,
         openTicketTab,
         closeTicketTab,
         billingDetailsTicketIds,
