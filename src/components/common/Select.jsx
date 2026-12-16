@@ -73,7 +73,7 @@ const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = 
   };
 
   return (
-    <div className={cn('h-8 w-[362px]', className)}>
+    <div className={cn('h-8 w-90.5', className)}>
       <Popover open={isOpen} onOpenChange={handleOpenChange}>
         <PopoverTrigger asChild>
           <button
