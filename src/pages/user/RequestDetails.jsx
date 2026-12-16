@@ -140,7 +140,12 @@ const billingHistoryEntries = [
     time: '6:06 PM'
   }
 ];
-const RequestDetails = () => {
+
+/**
+ * Ticket page shared by all modules. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise)
+ * and `mapTicketDetails(result)` → { status, fields, history, sections }. Without them the page shows sample data.
+ */
+const RequestDetails = ({ fetchTicketDetails, mapTicketDetails }) => {
   const { ticketId = 'DAT-0001798862' } = useParams();
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
@@ -162,7 +167,7 @@ const RequestDetails = () => {
     const loadTicket = async () => {
       setIsLoadingTicket(true);
       try {
-        const result = await fetchTicketDetails("DEMOPSE00000000001");
+        const result = await fetchTicketDetails(ticketId);
         if (!isCancelled) setFetchedTicket(result);
       } catch {
         if (!isCancelled) toast.error(t('somethingWentWrong'));
@@ -295,6 +300,8 @@ const RequestDetails = () => {
 
   // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
   const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
+  const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
+  const historyEntries = fetchTicketDetails ? (apiTicket?.history ?? []) : ticketHistory;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
@@ -302,25 +309,32 @@ const RequestDetails = () => {
         ticketId={ticketId}
         description={t('requestDescription')}
         ticketType={t('service')}
-        status={t('statusCompleted')}
+        status={status}
         statusVariant="success"
       />
 
       <section
         aria-labelledby="request-details-heading"
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
-        {sections.map(section => (
-          <AccordionSection key={section.id} {...section} />
-        ))}
+        {isLoadingTicket ? (
+          <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
+            {t('loading')}
+          </Typography>
+        ) : (
+          sections.map(section => <AccordionSection key={section.id} {...section} />)
+        )}
       </section>
 
-      <BillingHistoryModal
-        open={isHistoryOpen}
-        onOpenChange={setIsHistoryOpen}
-        ticketId={ticketId}
-        entries={billingHistoryEntries}
-        onOpenBillingDetails={openBillingDetails}
-      />
+      {/* Sample billing history, so not shown over the history of an API-fed ticket */}
+      {!fetchTicketDetails && (
+        <BillingHistoryModal
+          open={isHistoryOpen}
+          onOpenChange={setIsHistoryOpen}
+          ticketId={ticketId}
+          entries={billingHistoryEntries}
+          onOpenBillingDetails={openBillingDetails}
+        />
+      )}
 
       <Modal
         open={isHistoryOpen}
@@ -347,7 +361,7 @@ const RequestDetails = () => {
             onClick={() => setIsHistoryOpen(false)}
           />
         }>
-        <HistoryTimeline entries={ticketHistory} />
+        <HistoryTimeline entries={historyEntries} />
       </Modal>
     </main>
   );

@@ -43,7 +43,7 @@ const SecondarySchoolRequestDetails = () => {
     const loadElevatorDetails = async () => {
       setIsLoadingElevators(true);
       try {
-        const { data: { rows, pagination } } = await getSsptElevatorDetails({ spptTicketId: "DEMOPSE00000000001", page, pageSize: limit });
+        const { data: { rows, pagination } } = await getSsptElevatorDetails({ spptTicketId: ticketId, page, pageSize: limit });
         if (!isCancelled) {
           setElevatorPage({ rows, totalItems: pagination.total, totalPages: pagination.totalPages });
         }
