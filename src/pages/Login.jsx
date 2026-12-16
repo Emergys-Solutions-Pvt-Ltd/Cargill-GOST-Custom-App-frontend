@@ -29,7 +29,7 @@ const Login = () => {
           <img src={cargillLogo} alt={t('cargillLogo')} className="w-24 mb-8" />
           <Typography variant="loginTitle">{t('gostToolName')}</Typography>
           <Typography variant="loginMessage" className="text-login-message">{t('loginAdMessage')}</Typography>
-          <Button text={t('login')} className="w-full" onClick={() => navigate('/badges')} />
+          <Button text={t('login')} className="w-full" onClick={() => navigate('/daily-action-entries')} />
         </div>
         <CopyrightFooter className="justify-between border-t border-border pt-4" />
       </section>
