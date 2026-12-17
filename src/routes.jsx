@@ -2,6 +2,18 @@ import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import MainLayout from "./pages/MainLayout";
+import Login from "./pages/Login";
+import UnAuthorized from "./pages/UnAuthorized";
+import AdminHome from "./pages/admin/AdminHome";
+import UserHome from "./pages/user/UserHome";
+import StatusBadges from "./pages/user/StatusBadges";
+import RequestDetails from "./pages/user/RequestDetails";
+import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
+import SecondarySchoolRequestDetails from "./pages/user/SecondarySchoolRequestDetails";
+import DailyActionEntries from "./pages/user/DailyActionEntries";
+import PaymentTicketPending from "./pages/user/PaymentTicketPending";
+import Billing from "./pages/user/Billing";
+import InDevelopment from "./pages/InDevelopment";
 import { BILLING_DETAILS_SEGMENT } from "./constants/navigation";
 
 // Each page is its own chunk, downloaded the first time its route is opened
@@ -50,7 +62,7 @@ export const routes = createBrowserRouter([
         path: "secondary-school-payment-ticket",
         children: [
           { index: true, element: <SecondarySchoolPayment /> },
-          { path: "request-details/:ticketId", element: <RequestDetails /> },
+          { path: "request-details/:ticketId", element: <SecondarySchoolRequestDetails /> },
         ],
       },
       {

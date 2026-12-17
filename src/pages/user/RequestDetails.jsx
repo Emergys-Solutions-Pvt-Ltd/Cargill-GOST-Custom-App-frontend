@@ -263,6 +263,19 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
       documents: attachments
     }
   ];
+
+  // Ticket Details from the wrapper's mapped API fields, followed by the View History link
+  const ticketDetailsSection = {
+    id: 'ticket-details',
+    type: 'grid',
+    title: t('ticketDetails'),
+    icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
+    fields: [
+      ...(apiTicket?.fields ?? []),
+      { label: t('showHistory'), value: t('viewHistory'), onClick: () => setIsHistoryOpen(true) }
+    ]
+  };
+
   // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
   const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
   const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
@@ -283,31 +296,51 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
         {isLoadingTicket ? (
           <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
-            {t('loadingTicket')}
+            {t('loading')}
           </Typography>
         ) : (
           sections.map(section => <AccordionSection key={section.id} {...section} />)
         )}
       </section>
 
-      {hasBillingHistory ? (
+      {/* Sample billing history, so not shown over the history of an API-fed ticket */}
+      {!fetchTicketDetails && (
         <BillingHistoryModal
           open={isHistoryOpen}
           onOpenChange={setIsHistoryOpen}
           ticketId={ticketId}
-          entries={historyEntries}
+          entries={billingHistoryEntries}
           onOpenBillingDetails={openBillingDetails}
         />
-      ) : (
-        <Modal
-          open={isHistoryOpen}
-          onOpenChange={setIsHistoryOpen}
-          title={t('historyTitle', { ticketId })}
-          size="xl"
-          hasCloseFooter>
-          <HistoryTimeline entries={historyEntries} />
-        </Modal>
       )}
+
+      <Modal
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+        title={t('historyTitle', { ticketId })}
+        size="xl"
+        subtitle={
+          <>
+            <Typography variant="bodySmall" className="text-muted-foreground">
+              {t('stlTicketHistory')}
+            </Typography>
+            <Typography
+              variant="bodyCompact"
+              className="text-link"
+              onClick={openBillingDetails}>
+              {t('stlTicketReference', { ticketId })}
+            </Typography>
+          </>
+        }
+        footer={
+          <Button
+            text={t('close')}
+            className="min-w-24"
+            onClick={() => setIsHistoryOpen(false)}
+          />
+        }>
+        <HistoryTimeline entries={historyEntries} />
+      </Modal>
     </main>
   );
 };

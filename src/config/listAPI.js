@@ -101,7 +101,10 @@ export const getLsgStockpilling = async body => {
 
 /** body: { FarmerId } → data: { "Bank Account 1", "Quantity 1", "Payment Detail 1" }; 404 when the farmer has no LSG */
 export const getLsgFarmerBankAccounts = async body => {
-  const response = await apiClient.post(ApiConfig.GET_LSG_FARMER_BANK_ACCOUNTS, body);
+  const response = await apiClient.post(
+    ApiConfig.GET_LSG_FARMER_BANK_ACCOUNTS,
+    body
+  );
   return response.data;
 };
 
@@ -109,29 +112,41 @@ export const getLsgFarmerBankAccounts = async body => {
 
 /** body: { ticketId } → data: { ticketDetails, attachments: [{ attachmentId, relativePath, ... }] }; 404 when not found */
 export const getPaymentTicketDetails = async body => {
-  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_DETAILS, body);
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_DETAILS,
+    body
+  );
   return response.data;
 };
 
 /** body: { ticketId, page, pageSize } → data: { countryDetails: [{ id, ... }], pagination } */
 export const getPaymentTicketCountryDetails = async body => {
-  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_COUNTRY_DETAILS, body);
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_COUNTRY_DETAILS,
+    body
+  );
   return response.data;
 };
 
 /** body: { pendingPaymentId } (a country details row id) → data: { id, "Days Delay", ... }; 404 when not found */
 export const getPendingPaymentDetails = async body => {
-  const response = await apiClient.post(ApiConfig.GET_PENDING_PAYMENT_DETAILS, body);
+  const response = await apiClient.post(
+    ApiConfig.GET_PENDING_PAYMENT_DETAILS,
+    body
+  );
   return response.data;
 };
 
 /** body: { ticketId } → data: [{ "Created Date", "Created By", "Action" }], newest first */
 export const getPaymentTicketHistory = async body => {
-  const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_HISTORY, body);
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_HISTORY,
+    body
+  );
   return response.data;
 };
 
-export const getPaymentTickets = async (body) => {
+export const getPaymentTickets = async body => {
   try {
     const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKETS, body);
     return response.data;
@@ -141,9 +156,12 @@ export const getPaymentTickets = async (body) => {
 };
 
 /** body: the same filters as getPaymentTickets (no page or sort) → data: { team: [...], status: [...], client: [...] } */
-export const getPaymentTicketFilterOptions = async (body) => {
+export const getPaymentTicketFilterOptions = async body => {
   try {
-    const response = await apiClient.post(ApiConfig.GET_PAYMENT_TICKET_FILTER_OPTIONS, body);
+    const response = await apiClient.post(
+      ApiConfig.GET_PAYMENT_TICKET_FILTER_OPTIONS,
+      body
+    );
     return response.data;
   } catch (error) {
     throw error;
@@ -151,7 +169,7 @@ export const getPaymentTicketFilterOptions = async (body) => {
 };
 
 /** body: { page, pageSize, sort, team, status, client, adjustmentConcept, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
-export const getAdjustments = async (body) => {
+export const getAdjustments = async body => {
   try {
     const response = await apiClient.post(ApiConfig.GET_ADJUSTMENTS, body);
     return response.data;
@@ -161,9 +179,12 @@ export const getAdjustments = async (body) => {
 };
 
 /** body: the same filters as getAdjustments (no page or sort) → data: { team, status, client, adjustmentConcept } */
-export const getAdjustmentFilterOptions = async (body) => {
+export const getAdjustmentFilterOptions = async body => {
   try {
-    const response = await apiClient.post(ApiConfig.GET_ADJUSTMENT_FILTER_OPTIONS, body);
+    const response = await apiClient.post(
+      ApiConfig.GET_ADJUSTMENT_FILTER_OPTIONS,
+      body
+    );
     return response.data;
   } catch (error) {
     throw error;
@@ -171,9 +192,12 @@ export const getAdjustmentFilterOptions = async (body) => {
 };
 
 /** body: { page, pageSize, sort, team, status, beneficiary, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
-export const getSecondarySchoolPayments = async (body) => {
+export const getSecondarySchoolPayments = async body => {
   try {
-    const response = await apiClient.post(ApiConfig.GET_SECONDARY_SCHOOL_PAYMENTS, body);
+    const response = await apiClient.post(
+      ApiConfig.GET_SECONDARY_SCHOOL_PAYMENTS,
+      body
+    );
     return response.data;
   } catch (error) {
     throw error;
@@ -181,11 +205,34 @@ export const getSecondarySchoolPayments = async (body) => {
 };
 
 /** body: the same filters as getSecondarySchoolPayments (no page or sort) → data: { team, status, beneficiary } */
-export const getSecondarySchoolPaymentFilterOptions = async (body) => {
+export const getSecondarySchoolPaymentFilterOptions = async body => {
   try {
-    const response = await apiClient.post(ApiConfig.GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS, body);
+    const response = await apiClient.post(
+      ApiConfig.GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS,
+      body
+    );
     return response.data;
   } catch (error) {
     throw error;
   }
+};
+
+export const getSsptDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_SSPT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { spptTicketId, page, pageSize } → data: { rows: [...], pagination: { total, totalPages, ... } } */
+export const getSsptElevatorDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_SSPT_ELEVATOR_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { spptTicketId } → data: [{ historyId, Date, User, Field, Action }], oldest first */
+export const getSsptHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_SSPT_HISTORY, body);
+  return response.data;
 };
