@@ -15,7 +15,7 @@ const BillingHistoryModal = ({ open, onOpenChange, ticketId, entries, onOpenBill
       onOpenChange={onOpenChange}
       size="xl"
       title={t('historyTitle', { ticketId })}
-      description={
+      subtitle={
         <>
           <Typography variant="captionRelaxed" className="-mt-2 text-ticket-description">
             {t('stlBillingHistory')}

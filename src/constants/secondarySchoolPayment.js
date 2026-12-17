@@ -42,7 +42,7 @@ export const SSPT_ELEVATOR_KEYS = {
   elevator: 'Elevator',
   documentNumber: 'NRO Doc',
   client: 'Client',
-  cuit: 'Cooked', // the backend's label for the CUIT column
+  cuit: 'CUIT',
   documentType: 'Document Type',
   detail: 'Detail',
   balanceDoc: 'Balance Doc',

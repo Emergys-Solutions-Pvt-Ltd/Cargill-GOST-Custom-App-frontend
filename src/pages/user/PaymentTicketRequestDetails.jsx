@@ -92,7 +92,7 @@ const PaymentTicketRequestDetails = () => {
     setIsLoadingPendingPayment(true);
     setPendingPayment(null);
     try {
-      const { data } = await getPendingPaymentDetails({ pendingPaymentId });
+      const { data } = await getPendingPaymentDetails({ ticketId: pendingPaymentId });
       setPendingPayment(data);
     } catch (error) {
       if (error.response?.status !== 404) toast.error(t('somethingWentWrong'));

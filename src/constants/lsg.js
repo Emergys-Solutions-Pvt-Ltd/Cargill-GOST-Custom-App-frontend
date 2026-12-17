@@ -27,7 +27,7 @@ export const LSG_HISTORY_KEYS = {
   createdDate: 'createdDate',
 };
 
-// Rows of `stockpilling` returned by POST /lsg/get-lsg-stockpilling
+// Rows of `stockpiling` returned by POST /lsg/get-lsg-stockpiling
 export const LSG_STOCKPILING_KEYS = {
   lineId: 'lineId',
   stockpiling: 'Stockpiling',

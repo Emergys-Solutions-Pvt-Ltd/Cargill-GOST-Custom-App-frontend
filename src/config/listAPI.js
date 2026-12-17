@@ -87,13 +87,13 @@ export const getLsgDetails = async body => {
   return response.data;
 };
 
-/** body: { lsgId } → data: [{ historyId, action, createdByName, createdDate }], newest first */
+/** body: { ticketId } → data: [{ historyId, action, createdByName, createdDate }], newest first */
 export const getLsgHistory = async body => {
   const response = await apiClient.post(ApiConfig.GET_LSG_HISTORY, body);
   return response.data;
 };
 
-/** body: { lsgId, page, pageSize } → data: { stockpilling: [...], pagination } */
+/** body: { ticketId, page, pageSize } → data: { stockpiling: [...], pagination } */
 export const getLsgStockpilling = async body => {
   const response = await apiClient.post(ApiConfig.GET_LSG_STOCKPILLING, body);
   return response.data;
@@ -128,7 +128,7 @@ export const getPaymentTicketCountryDetails = async body => {
   return response.data;
 };
 
-/** body: { pendingPaymentId } (a country details row id) → data: { id, "Days Delay", ... }; 404 when not found */
+/** body: { ticketId } (the country details row id, not the payment ticket id) → data: { id, "Days Delay", ... }; 404 when not found */
 export const getPendingPaymentDetails = async body => {
   const response = await apiClient.post(
     ApiConfig.GET_PENDING_PAYMENT_DETAILS,
@@ -222,7 +222,7 @@ export const getSsptDetails = async body => {
   return response.data;
 };
 
-/** body: { spptTicketId, page, pageSize } → data: { rows: [...], pagination: { total, totalPages, ... } } */
+/** body: { ticketId, page, pageSize } → data: { rows: [...], pagination: { total, totalPages, ... } } */
 export const getSsptElevatorDetails = async body => {
   const response = await apiClient.post(
     ApiConfig.GET_SSPT_ELEVATOR_DETAILS,
@@ -231,7 +231,7 @@ export const getSsptElevatorDetails = async body => {
   return response.data;
 };
 
-/** body: { spptTicketId } → data: [{ historyId, Date, User, Field, Action }], oldest first */
+/** body: { ticketId } → data: [{ historyId, Date, User, Field, Action }], newest first */
 export const getSsptHistory = async body => {
   const response = await apiClient.post(ApiConfig.GET_SSPT_HISTORY, body);
   return response.data;

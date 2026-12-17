@@ -23,7 +23,7 @@ const emptyStockpilingPage = { rows: [], totalItems: 0, totalPages: 0 };
 const fetchLsgTicket = async (ticketId) => {
   const [detailsResponse, historyResponse] = await Promise.all([
     getLsgDetails({ ticketId }),
-    getLsgHistory({ lsgId: ticketId }),
+    getLsgHistory({ ticketId }),
   ]);
   const [lsg] = detailsResponse.data;
   return { details: lsg?.lsgDetails ?? {}, attachments: lsg?.attachments ?? [], history: historyResponse.data };
@@ -47,9 +47,9 @@ const LsgRequestDetails = () => {
     const loadStockpiling = async () => {
       setIsLoadingStockpiling(true);
       try {
-        const { data: { stockpilling, pagination } } = await getLsgStockpilling({ lsgId: ticketId, page, pageSize: limit });
+        const { data: { stockpiling, pagination } } = await getLsgStockpilling({ ticketId, page, pageSize: limit });
         if (!isCancelled) {
-          setStockpilingPage({ rows: stockpilling, totalItems: pagination.total, totalPages: pagination.totalPages });
+          setStockpilingPage({ rows: stockpiling, totalItems: pagination.total, totalPages: pagination.totalPages });
         }
       } catch {
         if (!isCancelled) toast.error(t('somethingWentWrong'));

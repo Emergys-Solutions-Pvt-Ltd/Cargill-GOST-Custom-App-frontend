@@ -309,5 +309,18 @@
   "comboBox": "Combo Box",
   "remarks": "Remarks",
   "abSeller": "AB Seller",
-  "seller": "Seller"
+  "seller": "Seller",
+  "countryDetails": "Country Details",
+  "state": "State",
+  "excuseInterest": "Excuse Interest",
+  "readjustment": "Readjustment",
+  "documentDate": "Document Date",
+  "maturityDoc": "Maturity Doc",
+  "approvalType": "Approval Type",
+  "remedyforceTicketNumber": "Remedyforce Ticket Number",
+  "requestedBuUser": "Requested BU User",
+  "pendingPaymentTitle": "Pending Payment - {ticketId}",
+  "bankAccountNumbered": "Bank Account {number}",
+  "amountNumbered": "Amount {number}",
+  "paymentDetailNumbered": "Payment Detail {number}"
 }

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import { getSsptDetails, getSsptElevatorDetails, getSsptHistory } from '@/config/listAPI';
@@ -21,8 +21,8 @@ const emptyElevatorPage = { rows: [], totalItems: 0, totalPages: 0 };
 /** Loads the ticket details and history together. */
 const fetchSsptTicket = async (ticketId) => {
   const [detailsResponse, historyResponse] = await Promise.all([
-    getSsptDetails({ spptTicketId: ticketId }),
-    getSsptHistory({ spptTicketId: ticketId }),
+    getSsptDetails({ ticketId }),
+    getSsptHistory({ ticketId }),
   ]);
   const { ticket, attachments } = detailsResponse.data;
   return { details: ticket, attachments, history: historyResponse.data };
@@ -30,7 +30,10 @@ const fetchSsptTicket = async (ticketId) => {
 
 /** Secondary School Payment ticket page: Request Details with elevator details (paged by the API) and attachments. */
 const SecondarySchoolRequestDetails = () => {
-  const { ticketId } = useParams();
+  // The URL shows the ticket number; the id the APIs need comes in the router state
+  const { ticketId: ticketNumber } = useParams();
+  const { state } = useLocation();
+  const ticketId = state?.ticketId ?? ticketNumber;
   const { t, language } = useContext(LanguageContext);
   const [elevatorPage, setElevatorPage] = useState(emptyElevatorPage);
   const [page, setPage] = useState(1);
@@ -43,7 +46,7 @@ const SecondarySchoolRequestDetails = () => {
     const loadElevatorDetails = async () => {
       setIsLoadingElevators(true);
       try {
-        const { data: { rows, pagination } } = await getSsptElevatorDetails({ spptTicketId: ticketId, page, pageSize: limit });
+        const { data: { rows, pagination } } = await getSsptElevatorDetails({ ticketId, page, pageSize: limit });
         if (!isCancelled) {
           setElevatorPage({ rows, totalItems: pagination.total, totalPages: pagination.totalPages });
         }
@@ -72,18 +75,15 @@ const SecondarySchoolRequestDetails = () => {
       label: t(labelKey),
       value: formatFieldValue(details[apiKey], format, language),
     })),
-    // The API returns history oldest first; the timeline shows newest first
-    history: history
-      .map((entry) => ({
-        id: entry[SSPT_HISTORY_KEYS.historyId],
-        description: t('historyFieldChange', {
-          field: entry[SSPT_HISTORY_KEYS.field],
-          action: entry[SSPT_HISTORY_KEYS.action],
-        }),
-        user: entry[SSPT_HISTORY_KEYS.user],
-        changedAt: entry[SSPT_HISTORY_KEYS.date],
-      }))
-      .reverse(),
+    history: history.map((entry) => ({
+      id: entry[SSPT_HISTORY_KEYS.historyId],
+      description: t('historyFieldChange', {
+        field: entry[SSPT_HISTORY_KEYS.field],
+        action: entry[SSPT_HISTORY_KEYS.action],
+      }),
+      user: entry[SSPT_HISTORY_KEYS.user],
+      changedAt: entry[SSPT_HISTORY_KEYS.date],
+    })),
     sections: [
       {
         id: 'elevator-details',

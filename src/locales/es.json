@@ -310,5 +310,18 @@
   "comboBox": "Combo Box",
   "remarks": "Observaciones",
   "abSeller": "AB Vendedor",
-  "seller": "Vendedor"
+  "seller": "Vendedor",
+  "countryDetails": "Detalles por Plaza",
+  "state": "Estado",
+  "excuseInterest": "Condonar Interés",
+  "readjustment": "Reajuste",
+  "documentDate": "Fecha del Documento",
+  "maturityDoc": "Vencimiento Doc.",
+  "approvalType": "Tipo de Aprobación",
+  "remedyforceTicketNumber": "Número de Ticket Remedyforce",
+  "requestedBuUser": "Usuario BU Solicitante",
+  "pendingPaymentTitle": "Pago Pendiente - {ticketId}",
+  "bankAccountNumbered": "Cuenta Bancaria {number}",
+  "amountNumbered": "Importe {number}",
+  "paymentDetailNumbered": "Detalle de Pago {number}"
 }

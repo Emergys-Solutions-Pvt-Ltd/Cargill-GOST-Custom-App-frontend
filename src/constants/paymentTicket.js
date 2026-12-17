@@ -39,7 +39,7 @@ export const PAYMENT_TICKET_HISTORY_KEYS = {
 
 // Rows of `countryDetails` returned by POST /payment-tickets/get-country-details
 export const COUNTRY_DETAILS_KEYS = {
-  id: 'id', // also the pendingPaymentId for the pending payment details API
+  id: 'id', // also sent as ticketId to the pending payment details API
   countryStation: 'Country Station',
   documentNumber: 'Nro Doc',
   client: 'Client',
