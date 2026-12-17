@@ -74,7 +74,8 @@ const PaymentTicketRequestDetails = () => {
             totalPages: pagination.totalPages
           });
         }
-      } catch {
+      } catch (error) {
+        console.error('Loading country details failed', error);
         if (!isCancelled) toast.error(t('somethingWentWrong'));
       } finally {
         if (!isCancelled) setIsLoadingCountries(false);
@@ -95,6 +96,7 @@ const PaymentTicketRequestDetails = () => {
       const { data } = await getPendingPaymentDetails({ ticketId: pendingPaymentId });
       setPendingPayment(data);
     } catch (error) {
+      console.error('Loading pending payment details failed', error);
       if (error.response?.status !== 404) toast.error(t('somethingWentWrong'));
     } finally {
       setIsLoadingPendingPayment(false);

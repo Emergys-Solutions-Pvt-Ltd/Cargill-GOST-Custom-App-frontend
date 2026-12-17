@@ -51,7 +51,8 @@ const LsgRequestDetails = () => {
         if (!isCancelled) {
           setStockpilingPage({ rows: stockpiling, totalItems: pagination.total, totalPages: pagination.totalPages });
         }
-      } catch {
+      } catch (error) {
+        console.error('Loading stockpiling failed', error);
         if (!isCancelled) toast.error(t('somethingWentWrong'));
       } finally {
         if (!isCancelled) setIsLoadingStockpiling(false);
@@ -72,6 +73,7 @@ const LsgRequestDetails = () => {
       const { data } = await getLsgFarmerBankAccounts({ FarmerId: farmerId });
       setBankAccounts([{ id: 1, ...data }]);
     } catch (error) {
+      console.error('Loading farmer bank accounts failed', error);
       if (error.response?.status !== 404) toast.error(t('somethingWentWrong'));
     } finally {
       setIsLoadingBankAccounts(false);

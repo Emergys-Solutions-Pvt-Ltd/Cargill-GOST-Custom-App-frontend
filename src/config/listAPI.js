@@ -61,6 +61,21 @@ export const deleteUsers = async body => {
   }
 };
 
+/** body: { page, pageSize, sort, team, status, client, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getBillingTickets = async body => {
+  const response = await apiClient.post(ApiConfig.GET_BILLING_TICKETS, body);
+  return response.data;
+};
+
+/** body: the same filters as getBillingTickets (no page or sort) → data: { team, status, client } */
+export const getBillingFilterOptions = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_BILLING_FILTER_OPTIONS,
+    body
+  );
+  return response.data;
+};
+
 export const getBillingDetails = async body => {
   try {
     const response = await apiClient.post(ApiConfig.GET_BILLING_DETAILS, body);
@@ -77,6 +92,21 @@ export const getBillingHistory = async body => {
   } catch (error) {
     throw error;
   }
+};
+
+/** body: { page, pageSize, sort, team, status, client, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getLsgTickets = async body => {
+  const response = await apiClient.post(ApiConfig.GET_LSG_TICKETS, body);
+  return response.data;
+};
+
+/** body: the same filters as getLsgTickets (no page or sort) → data: { team, status, client } */
+export const getLsgFilterOptions = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_LSG_FILTER_OPTIONS,
+    body
+  );
+  return response.data;
 };
 
 // LSG ticket page. Each returns the backend's { success, message, data } reply.

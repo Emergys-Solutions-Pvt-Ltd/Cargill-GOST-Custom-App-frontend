@@ -50,7 +50,8 @@ const SecondarySchoolRequestDetails = () => {
         if (!isCancelled) {
           setElevatorPage({ rows, totalItems: pagination.total, totalPages: pagination.totalPages });
         }
-      } catch {
+      } catch (error) {
+        console.error('Loading elevator details failed', error);
         if (!isCancelled) toast.error(t('somethingWentWrong'));
       } finally {
         if (!isCancelled) setIsLoadingElevators(false);

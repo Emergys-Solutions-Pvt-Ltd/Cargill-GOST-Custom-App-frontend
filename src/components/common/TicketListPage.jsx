@@ -113,7 +113,8 @@ const TicketListPage = ({
     try {
       const { data } = await getFilterOptionsFunc(buildFilterBody(nextFields, submittedSearch));
       if (requestId === latestOptionsRequestRef.current) setFilterOptions(data);
-    } catch {
+    } catch (error) {
+      console.error("Loading filter options failed", error);
       showToast(t("somethingWentWrong"));
     }
   };
@@ -213,7 +214,8 @@ const TicketListPage = ({
           setInitialFilterFields(FilterOptions);
           hasFilterOptionsRef.current = true;
         }
-      } catch {
+      } catch (error) {
+        console.error("Loading ticket list failed", error);
         if (!isCancelled) showToast(t("somethingWentWrong"));
       } finally {
         if (!isCancelled) setIsLoadingTickets(false);

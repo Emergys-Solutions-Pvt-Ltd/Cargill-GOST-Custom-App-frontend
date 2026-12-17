@@ -14,10 +14,17 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-// Expired or invalid token: sign out and go to the login page
+// Logs every failed call; an expired or invalid token also signs out and goes to the login page
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    // The request body is left out because it can hold personal data
+    console.error('API call failed', {
+      url: error.config?.url,
+      status: error.response?.status,
+      message: error.response?.data?.message ?? error.message,
+      errors: error.response?.data?.errors,
+    });
     if (error.response?.status === 401) {
       storageService.remove('token');
       storageService.remove('user');
