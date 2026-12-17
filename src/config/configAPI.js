@@ -10,7 +10,9 @@ export const ApiConfig = {
   GET_LSG_DETAILS: 'api/lsg/get-lsg-details',
   GET_LSG_HISTORY: 'api/lsg/get-lsg-history',
   GET_LSG_STOCKPILLING: 'api/lsg/get-lsg-stockpiling',
-  GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts'
+  GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts',
+  GET_SECONDARY_SCHOOL_PAYMENTS: 'api/secondary-school-payment/get-data',
+  GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS: 'api/secondary-school-payment/get-filter-options'
 };
 
 export default ApiConfig;

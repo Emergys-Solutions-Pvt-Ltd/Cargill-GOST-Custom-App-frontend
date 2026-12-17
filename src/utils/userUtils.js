@@ -9,9 +9,9 @@ export const getInitials = (name = '') => {
 
 // The backend sends only English text for user API errors, so map its known messages to locale keys
 const USER_ERROR_MESSAGE_KEYS = {
-  'user already exists.': 'emailAlreadyExists',
+  'A user with this email already exists.': 'emailAlreadyExists',
   'User name already exists.': 'userNameAlreadyExists',
-  'User not found or inactive.': 'userNotFound',
+  'User not found.': 'userNotFound',
   'None of the selected users exist.': 'userNotFound',
   'You cannot delete your own account.': 'cannotDeleteOwnAccount',
   'At least one sysadmin must remain. Nothing was deleted.': 'lastAdminMustRemain',

@@ -141,7 +141,7 @@ const DailyActionEntries = () => {
   ];
 
   return (
-    <main className="flex flex-col gap-7.5 ">
+    <main className="flex flex-col gap-7.5  h-[calc(100%-50px)] ">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
           <Typography variant="pageHeading">

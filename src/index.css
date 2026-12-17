@@ -87,7 +87,8 @@ body {
   line-height: 1.5;
   background-color: var(--bg-color);
   color: var(--text-primary);
-  min-height: 100vh;
+  height: 100%;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -451,11 +452,19 @@ select.input-field option {
 }
 
 .main-content {
-  flex: 1;
+  /* flex: 1; */
   min-width: 0;
   padding:  1.875rem;
-  padding-bottom:10px;
-  overflow-y: auto;
+  padding-bottom:4px;
+  /* overflow-y: auto; */
+  height: calc(100% - 34px)  !important;
+}
+.main-content-admin{
+   min-width: 0;
+  padding:  1.875rem;
+  padding-bottom:4px;
+  /* overflow-y: auto; */
+  height: 100%   !important;
 }
 
 /* Sidebar */
@@ -912,6 +921,8 @@ th.sortable-header:hover {
   --gost-row-yellow: #fff59a;
   --gost-row-green: #dcf3d6;
   --gost-row-cream: #fbfbea;
+   height: 100%;
+    width: 100%;
 }
 
 .tab-count {
@@ -1178,6 +1189,7 @@ table.gost-history-table tr.grouped td { border-top: none; }
 
 @theme inline {
   --color-*: initial;
+  --animate-shimmer: shimmer 1.5s linear infinite; /* table skeleton, see bg-shimmer */
   --font-heading: var(--font-sans);
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --grid-template-rows-collapsed: 0fr; /* grid-rows-collapsed / grid-rows-expanded: animated show / hide */
@@ -1324,4 +1336,26 @@ table.gost-history-table tr.grouped td { border-top: none; }
 /* Toasts sit 22px below the header; react-toastify reads this variable for the container position */
 .Toastify__toast-container {
   --toastify-toast-top: calc(var(--header-height) + 1.375rem);
+}
+.custom-height {
+  height: calc(100% - 60px) !important;
+}
+.custom-height-main
+{
+  height: calc(100% - 30px) !important;
+}
+/* Table skeleton shimmer: bg-shimmer paints the bar (border) with a lighter band (muted); animate-shimmer (in @theme) sweeps it left to right */
+@utility bg-shimmer {
+  /* 300% wide with the band in the middle third, so it starts and ends fully off the bar and the loop restart is invisible */
+  background-image: linear-gradient(90deg, var(--border) 35%, var(--muted) 50%, var(--border) 65%);
+  background-size: 300% 100%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }

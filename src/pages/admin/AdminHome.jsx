@@ -66,6 +66,7 @@ const AdminHome = () => {
         });
         if (!isCancelled) setUserPage({ users, totalItems: pagination.totalItems, totalPages: pagination.totalPages });
       } catch (error) {
+        console.error('Loading users failed', error);
         if (!isCancelled) showToast(t(getUserErrorKey(error)));
       } finally {
         if (!isCancelled) setIsLoadingUsers(false);
@@ -146,6 +147,7 @@ const AdminHome = () => {
       handleUserModalOpenChange(false);
       reloadUsers();
     } catch (error) {
+      console.error('Saving user failed', error);
       showToast(t(getUserErrorKey(error)));
     } finally {
       setIsSavingUser(false);
@@ -161,6 +163,7 @@ const AdminHome = () => {
       if (userPage.users.length === 1 && page > 1) setPage(page - 1);
       else reloadUsers();
     } catch (error) {
+      console.error('Deleting user failed', error);
       showToast(t(getUserErrorKey(error)));
     }
   };
@@ -188,13 +191,13 @@ const AdminHome = () => {
   ];
 
   return (
-    <main className="flex flex-col gap-5">
+    <main className="flex flex-col gap-5 h-[calc(100%-30px)]">
       <header className="flex flex-col gap-2">
         <Typography variant="pageHeading">{t('admin')}</Typography>
         <Typography variant="ticketDescription">{t('userManagementControl')}</Typography>
       </header>
 
-      <Card>
+      <Card className="h-[calc(100%-68px)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex size-7.5 shrink-0 items-center justify-center rounded-sm border border-border bg-icon-surface text-brand-dark [&>svg]:size-4.5">
@@ -250,6 +253,8 @@ const AdminHome = () => {
               onChange={(role) => updateUserFormField('roleCode', role ?? emptyUser.roleCode)}
               isDisabled={isSavingUser}
               className="h-8.5 w-full"
+              hideSearch={true}
+              hideNone={true}
             />
           </FormField>
           <FormField label={t('userName')} isRequired>
