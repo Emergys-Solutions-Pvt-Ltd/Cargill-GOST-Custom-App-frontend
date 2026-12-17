@@ -30,7 +30,34 @@ export const ApiConfig = {
     'api/secondary-school-payment/get-secondaryschoolticket-details',
   GET_SSPT_ELEVATOR_DETAILS:
     'api/secondary-school-payment/get-secondaryticket-elevator-details',
-  GET_SSPT_HISTORY: 'api/secondary-school-payment/get-secondaryticket-history'
+  GET_SSPT_HISTORY: 'api/secondary-school-payment/get-secondaryticket-history',
+  GET_ADJUSTMENT_DETAILS: 'api/adjustment/get-ticket-details',
+  GET_ADJUSTMENT_COUNTRY_DETAILS: 'api/adjustment/get-country-details',
+  GET_ADJUSTMENT_BANK_ACCOUNT: 'api/adjustment/get-bank-account-details',
+  GET_ADJUSTMENT_HISTORY: 'api/adjustment/get-history',
+  GET_DAILY_ACTION_TICKETS: 'api/daily-action-entries/get-data',
+  GET_DAILY_ACTION_FILTER_OPTIONS:
+    'api/daily-action-entries/get-filter-options',
+  GET_DAILY_ACTION_DETAILS: 'api/daily-action-entries/get-ticket-details',
+  GET_AUTHORIZATION_SALES_OUTSTANDING:
+    'api/daily-action-entries/get-authorization-sales-outstanding',
+  GET_BALANCE_PRODUCER: 'api/daily-action-entries/get-balance-producer',
+  GET_SERVICES_PENDING_BILLS:
+    'api/daily-action-entries/get-services-pending-bills',
+  GET_BILL_PENDING_FREIGHTS:
+    'api/daily-action-entries/get-bill-pending-freights',
+  GET_UNSOLD_STOCKS: 'api/daily-action-entries/get-unsold-stocks',
+  GET_DAILY_ACTION_HISTORY: 'api/daily-action-entries/get-history',
+  GET_AF_PAYMENTS: 'api/af-payment/get-data',
+  GET_AF_PAYMENT_FILTER_OPTIONS: 'api/af-payment/get-filter-options',
+  GET_AF_PAYMENT_DETAILS: 'api/af-payment/get-ticket-details',
+  GET_AF_PAYMENT_STOCKPILING: 'api/af-payment/get-stockpiling-details',
+  GET_AF_PAYMENT_BANK_ACCOUNT: 'api/af-payment/get-bank-account-details',
+  GET_AF_PAYMENT_HISTORY: 'api/af-payment/get-history',
+  GET_RT_TICKETS: 'api/rt/get-data',
+  GET_RT_FILTER_OPTIONS: 'api/rt/get-filter-options',
+  GET_RT_DETAILS: 'api/rt/get-ticket-details',
+  GET_RT_HISTORY: 'api/rt/get-history'
 };
 
 export default ApiConfig;

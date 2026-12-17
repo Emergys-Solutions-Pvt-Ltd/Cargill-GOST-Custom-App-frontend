@@ -8,113 +8,18 @@ import BillingHistoryModal from '@/components/BillingHistoryModal';
 import { LanguageContext } from '@/context/LanguageContext';
 import { BILLING_DETAILS_SEGMENT } from '@/constants/navigation';
 import ticketDetailsIcon from '@/assets/icons/ticket-details.svg';
-import authorizationsIcon from '@/assets/icons/authorizations-sales-outstanding.svg';
-import sampleInvoiceImage from '@/assets/sample-invoice.png';
-import { AttachFileIcon } from '@/components/icons';
 import Typography from '@/components/common/Typography';
 import Modal from '@/components/common/Modal';
 import HistoryTimeline from '@/components/common/HistoryTimeline';
 
-const salesRows = [
-  {
-    id: '901428833A',
-    salesNumber: '901428833A',
-    salesType: 'GRAL VILLEGAS - PRODUCTOR - ARS',
-    slipNumber: '6545424',
-    product: 'MAIZ DURO',
-    peakYear: '2024/2025',
-    salesPrice: '219,251',
-    tonsPendingToSettle: '90,000',
-    availableTons: '21,725,259',
-    tonsToBeSettled: '-',
-    settlementAction: 'PERMUTAR Y LIQUIDAR',
-    paymentAction: 'PAGAR',
-    priorityPayment: 'ADELANTO DE PAGO'
-  },
-  {
-    id: '901429959A',
-    salesNumber: '901429959A',
-    salesType: 'GRAL VILLEGAS - PRODUCTOR - ARS',
-    slipNumber: '6545426',
-    product: 'MAIZ DURO',
-    peakYear: '2024/2025',
-    salesPrice: '225,398',
-    tonsPendingToSettle: '5,091',
-    availableTons: '1,267,670',
-    tonsToBeSettled: '-',
-    settlementAction: 'PERMUTAR Y LIQUIDAR',
-    paymentAction: 'PAGAR',
-    priorityPayment: 'ADELANTO DE PAGO'
-  }
-];
-
-// Sample attachments until the API provides them (only the PNG has a file, so only it shows a preview)
-const attachments = [
-  { id: 1, name: 'GP Tool Invoice.pdf', size: '312 KB', date: '2026-07-08' },
-  {
-    id: 2,
-    name: 'Comprobanate_transfer.png',
-    size: '312 KB',
-    date: '2026-07-08',
-    url: sampleInvoiceImage
-  },
-  { id: 3, name: 'Detaille_saldo.xlsx', size: '312 KB', date: '2026-07-08' },
-  { id: 4, name: 'Factura_A-003-9937.pdf', size: '312 KB', date: '2026-07-08' },
-  { id: 5, name: 'Factura_A-003-9938.pdf', size: '312 KB', date: '2026-07-08' },
-  { id: 6, name: 'Factura_A-003-9939.pdf', size: '312 KB', date: '2026-07-08' },
-  { id: 7, name: 'Detaille_saldo_2.xlsx', size: '312 KB', date: '2026-07-08' }
-];
-
-// Sample ticket history until the API provides it (newest first; descriptions come from the backend as-is)
-const ticketHistory = [
-  {
-    id: 1,
-    description: 'Changed Status from Assigned to Payment to Cancelled.',
-    user: 'Minakshi Talkokul',
-    changedAt: '2025-11-05T12:24:00'
-  },
-  {
-    id: 2,
-    description: 'Changed Parent Status from All Status to Payment Status.',
-    user: 'Minakshi Talkokul',
-    changedAt: '2025-11-05T12:24:00'
-  },
-  {
-    id: 3,
-    description:
-      'Changed Approval Type from Admin CS Supervisor Approval to Admin Regional Approval.',
-    user: 'Nikita Soni',
-    changedAt: '2025-10-05T16:04:00'
-  },
-  {
-    id: 4,
-    description: 'Changed Parent Status from Payment Status to All Status.',
-    user: 'Nikita Soni',
-    changedAt: '2025-10-03T18:06:00'
-  },
-  {
-    id: 5,
-    description: 'Changed Parent Status from All Status to Payment Status.',
-    user: 'Minakshi Talkokul',
-    changedAt: '2025-11-05T12:24:00'
-  },
-  {
-    id: 6,
-    description:
-      'Changed Approval Type from Admin CS Supervisor Approval to Admin Regional Approval.',
-    user: 'Nikita Soni',
-    changedAt: '2025-10-05T16:04:00'
-  }
-];
-
 /**
- * Ticket page shared by all modules. A module wrapper can pass `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
- * and `mapTicketDetails(result)` → { status, fields, history, sections? }; it then shows the Ticket Details from that API
- * followed by any extra AccordionSection configs in `sections`. Without them the page shows sample data.
+ * Ticket page shared by all modules. Each module's wrapper passes `fetchTicketDetails(ticketId)` (returns a promise, may call several APIs)
+ * and `mapTicketDetails(result)` → { status, fields, history, sections? }; the page shows the Ticket Details from that API
+ * followed by any extra AccordionSection configs in `sections`.
  * "View History" opens the STL billing history pop-up when `hasBillingHistory` is set, otherwise the plain history pop-up.
  */
 const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistory = false }) => {
-  const { ticketId = 'DEMOFAC00000000001' } = useParams();
+  const { ticketId } = useParams();
   const { state } = useLocation();
   // Modules whose URL shows the ticket number pass the id for the APIs in the router state
   const apiTicketId = state?.ticketId ?? ticketId;
@@ -126,17 +31,15 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
   useEffect(() => {
     openTicketTab(ticketId, apiTicketId);
   }, [ticketId, apiTicketId, openTicketTab]);
-  const [tablePage, setTablePage] = useState(1);
-  const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [fetchedTicket, setFetchedTicket] = useState(null);
-  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+  const [isLoadingTicket, setIsLoadingTicket] = useState(true);
 
   useEffect(() => {
-    if (!fetchTicketDetails) return;
     let isCancelled = false;
     const loadTicket = async () => {
       setIsLoadingTicket(true);
+      setFetchedTicket(null);
       try {
         const result = await fetchTicketDetails(apiTicketId);
         if (!isCancelled) setFetchedTicket(result);
@@ -162,35 +65,6 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     navigate(`../request-details/${ticketId}/${BILLING_DETAILS_SEGMENT}`);
   };
 
-  const salesColumns = [
-    {
-      key: 'salesNumber',
-      header: t('salesNumber'),
-      sortable: false,
-      render: row => <span className="text-link">{row.salesNumber}</span>
-    },
-    { key: 'salesType', header: t('salesType'), sortable: false },
-    { key: 'slipNumber', header: t('slipNumber'), sortable: false },
-    { key: 'product', header: t('product'), sortable: false },
-    { key: 'peakYear', header: t('peakYear'), sortable: false },
-    { key: 'salesPrice', header: t('salesPrice'), sortable: false },
-    {
-      key: 'tonsPendingToSettle',
-      header: t('tonsPendingToSettle'),
-      sortable: false
-    },
-    { key: 'availableTons', header: t('availableTons'), sortable: false },
-    { key: 'tonsToBeSettled', header: t('tonsToBeSettled'), sortable: false },
-    { key: 'settlementAction', header: t('settlementAction'), sortable: false },
-    { key: 'paymentAction', header: t('paymentAction'), sortable: false },
-    { key: 'priorityPayment', header: t('priorityPayment'), sortable: false }
-  ];
-
-  const visibleSalesRows = salesRows.slice(
-    (tablePage - 1) * tableLimit,
-    tablePage * tableLimit
-  );
-
   const historyField = {
     label: t('showHistory'),
     value: t('viewHistory'),
@@ -198,75 +72,17 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     onClick: () => setIsHistoryOpen(true)
   };
 
-  const sampleTicketFields = [
-    { label: t('ticketNumber'), value: ticketId },
-    { label: t('subsidiary'), value: 'CARGILL SACI (GRAL. VILLEGAS)' },
-    { label: t('farmerName'), value: 'PASTUCHO' },
-    { label: t('status'), value: t('statusCompleted') },
-    { label: t('abClient'), value: '42145042' },
-    { label: t('date'), value: '01/08/2025' },
-    { label: t('team'), value: t('teamPaymentControl') },
-    { label: t('assignedUser'), value: '-' },
-    { label: t('existingTicket'), value: '-' },
-    { label: t('certificationObservations'), value: '-' },
-    { label: t('settlementObservations'), value: '-' },
-    { label: t('controlObservations'), value: '-' },
-    { label: t('paymentObservations'), value: '1669228' },
-    { label: t('buObservations'), value: '-' },
-    { label: t('paymentControlObservation'), value: '-' },
-    { label: t('lastAssignedUser'), value: '-' },
-    { label: t('lastBuUser'), value: 'Karen Perez' },
-    { label: t('lastCertificationUser'), value: '-' },
-    { label: t('lastSettlementUser'), value: 'Pedro Ivan Morenza' },
-    { label: t('lastControlUser'), value: '-' },
-    { label: t('lastPaymentUser'), value: 'Yamila Alarcon' },
-    { label: t('lastPaymentControlUser'), value: '-' },
-    { label: t('approvalSubmittedOn'), value: '-' },
-    { label: t('approverComments'), value: '-' }
-  ];
-
   const ticketDetailsSection = {
     id: 'ticket-details',
     type: 'grid',
     title: t('ticketDetails'),
     icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
-    // An API-fed page never falls back to sample values, even when the API fails
-    fields: [...(fetchTicketDetails ? (apiTicket?.fields ?? []) : sampleTicketFields), historyField]
+    fields: [...(apiTicket?.fields ?? []), historyField]
   };
 
-  const sampleSections = [
-    ticketDetailsSection,
-    {
-      id: 'authorizations-sales-outstanding',
-      type: 'table',
-      title: t('pageAuthorizationsSalesOutstanding'),
-      icon: <img src={authorizationsIcon} alt="" aria-hidden="true" />,
-      columns: salesColumns,
-      rows: visibleSalesRows,
-      pagination: {
-        page: tablePage,
-        limit: tableLimit,
-        totalItems: salesRows.length,
-        totalPages: Math.ceil(salesRows.length / tableLimit),
-        onPageChange: setTablePage,
-        onLimitChange: limit => {
-          setTableLimit(limit);
-          setTablePage(1);
-        }
-      }
-    },
-    {
-      id: 'attachments',
-      type: 'documents',
-      title: t('attachment'),
-      icon: <AttachFileIcon />,
-      documents: attachments
-    }
-  ];
-  // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
-  const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
-  const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
-  const historyEntries = fetchTicketDetails ? (apiTicket?.history ?? []) : ticketHistory;
+  const sections = [ticketDetailsSection, ...(apiTicket?.sections ?? [])];
+  const status = apiTicket?.status ?? '-';
+  const historyEntries = apiTicket?.history ?? [];
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">

@@ -9,10 +9,10 @@ const Login = lazy(() => import("./pages/Login"));
 const AdminHome = lazy(() => import("./pages/admin/AdminHome"));
 const UserHome = lazy(() => import("./pages/user/UserHome"));
 const StatusBadges = lazy(() => import("./pages/user/StatusBadges"));
-const RequestDetails = lazy(() => import("./pages/user/RequestDetails"));
 const SecondarySchoolPayment = lazy(() => import("./pages/user/SecondarySchoolPayment"));
 const SecondarySchoolRequestDetails = lazy(() => import("./pages/user/SecondarySchoolRequestDetails"));
 const DailyActionEntries = lazy(() => import("./pages/user/DailyActionEntries"));
+const DailyActionRequestDetails = lazy(() => import("./pages/user/DailyActionRequestDetails"));
 const PaymentTicketPending = lazy(() => import("./pages/user/PaymentTicketPending"));
 const PaymentTicketRequestDetails = lazy(() => import("./pages/user/PaymentTicketRequestDetails"));
 const Billing = lazy(() => import("./pages/user/Billing"));
@@ -20,7 +20,11 @@ const BillingRequestDetails = lazy(() => import("./pages/user/BillingRequestDeta
 const Lsg = lazy(() => import("./pages/user/Lsg"));
 const LsgRequestDetails = lazy(() => import("./pages/user/LsgRequestDetails"));
 const Adjustment = lazy(() => import("./pages/user/Adjustment"));
-const InDevelopment = lazy(() => import("./pages/InDevelopment"));
+const AdjustmentRequestDetails = lazy(() => import("./pages/user/AdjustmentRequestDetails"));
+const AfPayment = lazy(() => import("./pages/user/AfPayment"));
+const AfPaymentRequestDetails = lazy(() => import("./pages/user/AfPaymentRequestDetails"));
+const Rt = lazy(() => import("./pages/user/Rt"));
+const RtRequestDetails = lazy(() => import("./pages/user/RtRequestDetails"));
 
 export const routes = createBrowserRouter([
   // Login sits outside MainLayout, so it has its own Suspense
@@ -58,7 +62,7 @@ export const routes = createBrowserRouter([
         path: "daily-action-entries",
         children: [
           { index: true, element: <DailyActionEntries /> },
-          { path: "request-details/:ticketId", element: <RequestDetails /> },
+          { path: "request-details/:ticketId", element: <DailyActionRequestDetails /> },
         ],
       },
       {
@@ -88,11 +92,23 @@ export const routes = createBrowserRouter([
         path: 'adjustments',
         children: [
           { index: true, element: <Adjustment /> },
-          { path: 'request-details/:ticketId', element: <RequestDetails /> },
+          { path: 'request-details/:ticketId', element: <AdjustmentRequestDetails /> },
         ],
       },
-      { path: 'af-payment', element: <InDevelopment /> },
-      { path: 'rt', element: <InDevelopment /> },
+      {
+        path: 'af-payment',
+        children: [
+          { index: true, element: <AfPayment /> },
+          { path: 'request-details/:ticketId', element: <AfPaymentRequestDetails /> },
+        ],
+      },
+      {
+        path: 'rt',
+        children: [
+          { index: true, element: <Rt /> },
+          { path: 'request-details/:ticketId', element: <RtRequestDetails /> },
+        ],
+      },
       {
         path: "admin",
         element: <AdminHome />,

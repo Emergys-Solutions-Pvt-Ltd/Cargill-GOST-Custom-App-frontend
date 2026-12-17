@@ -266,3 +266,185 @@ export const getSsptHistory = async body => {
   const response = await apiClient.post(ApiConfig.GET_SSPT_HISTORY, body);
   return response.data;
 };
+
+// Adjustment ticket page. Each returns the backend's { success, message, data } reply.
+
+/** body: { ticketId } → data: { ticketDetails, attachmentDetails }; 404 when not found */
+export const getAdjustmentDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_ADJUSTMENT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { countryDetails, pagination } (rows have no id) */
+export const getAdjustmentCountryDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_ADJUSTMENT_COUNTRY_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { bankAccountDetails: { bankAccount, amount, paymentDetail } } */
+export const getAdjustmentBankAccount = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_ADJUSTMENT_BANK_ACCOUNT,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { history: [{ createdDate, createdByName, action }] }, newest first */
+export const getAdjustmentHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_ADJUSTMENT_HISTORY, body);
+  return response.data;
+};
+
+// Daily Action Entries. Each returns the backend's { success, message, data } reply.
+
+/** body: { page, pageSize, sort, team, status, subsidiary, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getDailyActionTickets = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_DAILY_ACTION_TICKETS,
+    body
+  );
+  return response.data;
+};
+
+/** body: the same filters as getDailyActionTickets (no page or sort) → data: { team, status, subsidiary } */
+export const getDailyActionFilterOptions = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_DAILY_ACTION_FILTER_OPTIONS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { ticket, attachments }; 404 when not found */
+export const getDailyActionDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_DAILY_ACTION_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { authorizationSalesOutstanding, pagination } */
+export const getAuthorizationSalesOutstanding = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_AUTHORIZATION_SALES_OUTSTANDING,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { balanceProducer, pagination } */
+export const getBalanceProducer = async body => {
+  const response = await apiClient.post(ApiConfig.GET_BALANCE_PRODUCER, body);
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { servicesPendingBills, pagination } */
+export const getServicesPendingBills = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_SERVICES_PENDING_BILLS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { billPendingFreights, pagination } */
+export const getBillPendingFreights = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_BILL_PENDING_FREIGHTS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { unsoldStocks, pagination } */
+export const getUnsoldStocks = async body => {
+  const response = await apiClient.post(ApiConfig.GET_UNSOLD_STOCKS, body);
+  return response.data;
+};
+
+/** body: { ticketId } → data: { history: [{ createdDate, createdByName, action }] }, newest first */
+export const getDailyActionHistory = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_DAILY_ACTION_HISTORY,
+    body
+  );
+  return response.data;
+};
+
+// AF Payment. Each returns the backend's { success, message, data } reply.
+
+/** body: { page, pageSize, sort, team, status, client, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getAfPayments = async body => {
+  const response = await apiClient.post(ApiConfig.GET_AF_PAYMENTS, body);
+  return response.data;
+};
+
+/** body: the same filters as getAfPayments (no page or sort) → data: { team, status, client } */
+export const getAfPaymentFilterOptions = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_AF_PAYMENT_FILTER_OPTIONS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { ticketDetails, attachmentDetails }; 404 when not found */
+export const getAfPaymentDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_AF_PAYMENT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { stockpilingDetails, pagination } */
+export const getAfPaymentStockpiling = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_AF_PAYMENT_STOCKPILING,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { bankAccountDetails: { bankAccount, quantity, paymentDetail } } */
+export const getAfPaymentBankAccount = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_AF_PAYMENT_BANK_ACCOUNT,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: { history: [{ createdDate, createdByName, action }] }, newest first */
+export const getAfPaymentHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_AF_PAYMENT_HISTORY, body);
+  return response.data;
+};
+
+// RT. Each returns the backend's { success, message, data } reply.
+
+/** body: { page, pageSize, sort, team, status, client, createdDateFrom, createdDateTo, globalSearch } → data: { tickets, pagination } */
+export const getRtTickets = async body => {
+  const response = await apiClient.post(ApiConfig.GET_RT_TICKETS, body);
+  return response.data;
+};
+
+/** body: the same filters as getRtTickets (no page or sort) → data: { team, status, client } */
+export const getRtFilterOptions = async body => {
+  const response = await apiClient.post(ApiConfig.GET_RT_FILTER_OPTIONS, body);
+  return response.data;
+};
+
+/** body: { ticketId } → data: { ticketDetails, attachmentDetails }; 404 when not found */
+export const getRtDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_RT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId } → data: { history: [{ createdDate, createdByName, action }] }, newest first */
+export const getRtHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_RT_HISTORY, body);
+  return response.data;
+};
