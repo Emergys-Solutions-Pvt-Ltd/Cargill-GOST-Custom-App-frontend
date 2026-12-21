@@ -290,5 +290,8 @@
   "documentNumberLOrH7": "Document Number (L# or H7)",
   "loadType": "Load Type",
   "paymentSettlementAction": "Payment/Settlement Action",
-  "yes": "Yes"
+  "yes": "Yes",
+  "loginFailed": "Login failed. Please try again.",
+  "sessionExpiredInactivity": "Your session has expired due to inactivity.",
+  "sessionNoLongerValid": "Your session is no longer valid. Please sign in again."
 }

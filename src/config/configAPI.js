@@ -1,5 +1,6 @@
 export const ApiConfig = {
   LOGIN: 'api/login',
+  VERIFY_ACCESS: 'api/auth/verify-access',
   GET_FR: 'api/frp',
   GET_USERS: 'api/rbac/get-users',
   ADD_USER: 'api/rbac/add-user',
