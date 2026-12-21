@@ -2,7 +2,6 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import MainLayout from "./pages/MainLayout";
 import Login from "./pages/Login";
-import UnAuthorized from "./pages/UnAuthorized";
 import AdminHome from "./pages/admin/AdminHome";
 import UserHome from "./pages/user/UserHome";
 import StatusBadges from "./pages/user/StatusBadges";
