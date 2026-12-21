@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
 import AccordionSection from '@/components/common/AccordionSection';
