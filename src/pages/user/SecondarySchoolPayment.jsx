@@ -51,7 +51,7 @@ const SecondarySchoolPayment = () => {
       description={t('ssptDescription')}
       customColumns={columns}
       getListFunc={getSecondarySchoolPayments}
-      getFilterOptionsFunc={()=>{}}
+      getFilterOptionsFunc={getSecondarySchoolPaymentFilterOptions}
       filterAdditionalFields={filterAdditionalFields}
     />
   );

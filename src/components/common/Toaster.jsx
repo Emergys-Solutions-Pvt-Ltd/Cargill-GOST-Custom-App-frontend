@@ -1,4 +1,5 @@
-import { Slide, ToastContainer } from 'react-toastify';
+import { Slide, ToastContainer } from 'react-toastify/unstyled';
+import 'react-toastify/ReactToastify.css';
 
 // Passed as a function so it replaces react-toastify's default toast classes (a plain string would keep them)
 const getToastClassName = () =>
