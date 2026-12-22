@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import { LanguageContext } from '@/context/LanguageContext';
 import { useTicketMappers } from '@/hooks/useTicketMappers';
 import DataTable from '@/components/common/DataTable';
