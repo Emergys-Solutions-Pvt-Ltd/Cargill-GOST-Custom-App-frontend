@@ -124,3 +124,23 @@ export const getSecondarySchoolPaymentFilterOptions = async body => {
     throw error;
   }
 };
+
+export const getSsptDetails = async body => {
+  const response = await apiClient.post(ApiConfig.GET_SSPT_DETAILS, body);
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { rows: [...], pagination: { total, totalPages, ... } } */
+export const getSsptElevatorDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_SSPT_ELEVATOR_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: [{ historyId, Date, User, Field, Action }], newest first */
+export const getSsptHistory = async body => {
+  const response = await apiClient.post(ApiConfig.GET_SSPT_HISTORY, body);
+  return response.data;
+};

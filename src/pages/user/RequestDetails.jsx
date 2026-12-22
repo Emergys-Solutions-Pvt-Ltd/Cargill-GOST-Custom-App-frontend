@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify/unstyled';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import { RequestTabsContext } from '@/context/RequestTabsContext';
@@ -113,21 +113,30 @@ const ticketHistory = [
  * followed by any extra AccordionSection configs in `sections`. Without them the page shows sample data.
  * "View History" opens the STL billing history pop-up when `hasBillingHistory` is set, otherwise the plain history pop-up.
  */
-const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistory = false }) => {
+const RequestDetails = ({
+  fetchTicketDetails,
+  mapTicketDetails,
+  hasBillingHistory = false
+}) => {
   const { ticketId = 'DEMOFAC00000000001' } = useParams();
+  const { state } = useLocation();
+  // Modules whose URL shows the ticket number pass the id for the APIs in the router state
+  const apiTicketId = state?.ticketId ?? ticketId;
   const { t } = useContext(LanguageContext);
   const { openTicketTab, openBillingDetailsTab } =
     useContext(RequestTabsContext);
   const navigate = useNavigate();
 
   useEffect(() => {
-    openTicketTab(ticketId);
-  }, [ticketId, openTicketTab]);
+    openTicketTab(ticketId, apiTicketId);
+  }, [ticketId, apiTicketId, openTicketTab]);
   const [tablePage, setTablePage] = useState(1);
   const [tableLimit, setTableLimit] = useState(10);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [fetchedTicket, setFetchedTicket] = useState(null);
-  const [isLoadingTicket, setIsLoadingTicket] = useState(Boolean(fetchTicketDetails));
+  const [isLoadingTicket, setIsLoadingTicket] = useState(
+    Boolean(fetchTicketDetails)
+  );
 
   useEffect(() => {
     if (!fetchTicketDetails) return;
@@ -135,7 +144,7 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     const loadTicket = async () => {
       setIsLoadingTicket(true);
       try {
-        const result = await fetchTicketDetails(ticketId);
+        const result = await fetchTicketDetails(apiTicketId);
         if (!isCancelled) setFetchedTicket(result);
       } catch (error) {
         console.error('Loading ticket details failed', error);
@@ -148,7 +157,7 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     return () => {
       isCancelled = true;
     };
-  }, [ticketId, fetchTicketDetails, t]);
+  }, [apiTicketId, fetchTicketDetails, t]);
 
   const apiTicket = fetchedTicket && mapTicketDetails(fetchedTicket);
 
@@ -228,7 +237,10 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     title: t('ticketDetails'),
     icon: <img src={ticketDetailsIcon} alt="" aria-hidden="true" />,
     // An API-fed page never falls back to sample values, even when the API fails
-    fields: [...(fetchTicketDetails ? (apiTicket?.fields ?? []) : sampleTicketFields), historyField]
+    fields: [
+      ...(fetchTicketDetails ? (apiTicket?.fields ?? []) : sampleTicketFields),
+      historyField
+    ]
   };
 
   const sampleSections = [
@@ -261,9 +273,15 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
     }
   ];
   // A page fed by an API shows its Ticket Details plus the sections its wrapper adds
-  const sections = fetchTicketDetails ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])] : sampleSections;
-  const status = fetchTicketDetails ? (apiTicket?.status ?? '-') : t('statusCompleted');
-  const historyEntries = fetchTicketDetails ? (apiTicket?.history ?? []) : ticketHistory;
+  const sections = fetchTicketDetails
+    ? [ticketDetailsSection, ...(apiTicket?.sections ?? [])]
+    : sampleSections;
+  const status = fetchTicketDetails
+    ? (apiTicket?.status ?? '-')
+    : t('statusCompleted');
+  const historyEntries = fetchTicketDetails
+    ? (apiTicket?.history ?? [])
+    : ticketHistory;
 
   return (
     <main className="flex  h-full flex-1 flex-col gap-5 overflow-y-auto bg-background ">
@@ -279,11 +297,15 @@ const RequestDetails = ({ fetchTicketDetails, mapTicketDetails, hasBillingHistor
         aria-labelledby="request-details-heading"
         className="min-h-0 flex flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 gap-3">
         {isLoadingTicket ? (
-          <Typography variant="bodySmall" className="py-6 text-center text-muted-foreground">
+          <Typography
+            variant="bodySmall"
+            className="py-6 text-center text-muted-foreground">
             {t('loadingTicket')}
           </Typography>
         ) : (
-          sections.map(section => <AccordionSection key={section.id} {...section} />)
+          sections.map(section => (
+            <AccordionSection key={section.id} {...section} />
+          ))
         )}
       </section>
 
