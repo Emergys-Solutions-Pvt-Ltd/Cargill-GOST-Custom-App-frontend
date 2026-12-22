@@ -5,7 +5,7 @@ import { isMsalConfigured } from './msalConfig';
 import { getAccessToken, clearSsoSession } from './sso.service';
 
 export const apiClient = axios.create({
-  baseURL: getEnvVar('VITE_API_PROXY_TARGET'),
+  baseURL: getEnvVar('VITE_API_BASE_URL_DEV'),
   timeout: 5000,
 });
 

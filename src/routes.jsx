@@ -17,7 +17,6 @@ import Adjustments from "./pages/user/Adjustments";
 import AfPayment from "./pages/user/AfPayment";
 import Rt from "./pages/user/Rt";
 import BillingRequestDetails from "./pages/user/BillingRequestDetails";
-import InDevelopment from "./pages/InDevelopment";
 import { BILLING_DETAILS_SEGMENT } from "./constants/navigation";
 
 export const routes = createBrowserRouter([
