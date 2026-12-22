@@ -1,11 +1,11 @@
 import { useContext, useState } from 'react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Pagination as PaginationNav, PaginationContent, PaginationItem } from '@/components/ui/pagination';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 // TODO: swap for the shared Button component once it is available
 import { Button } from '@/components/ui/button';
 import Typography from './Typography';
+import Select from './Select';
 
 /** Editable current-page box: type a page number, then Enter or click away to go there. */
 const PageInput = ({ page, lastPage, disabled, onPageChange, label }) => {
@@ -60,18 +60,16 @@ const Pagination = ({
         <Typography as="span" variant="body">
           {firstItem} - {lastItem} {t('ofItems', { total: totalItems })}
         </Typography>
-        <Select value={String(limit)} onValueChange={(size) => onLimitChange(Number(size))} disabled={loading}>
-          <SelectTrigger className="h-9 bg-card" aria-label={t('rowsPerPage')}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent position="popper" className="p-1">
-            {sizes.map((size) => (
-              <SelectItem key={size} value={String(size)}>
-                {t('perPage', { size })}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Select
+          variant="compact"
+          value={limit}
+          options={sizes.map((size) => ({ label: t('perPage', { size }), value: size }))}
+          onChange={onLimitChange}
+          isDisabled={loading}
+          ariaLabel={t('rowsPerPage')}
+          hideSearch
+          hideNone
+        />
       </div>
 
       <PaginationNav aria-label={t('pagination')} className="mx-0 w-auto">
