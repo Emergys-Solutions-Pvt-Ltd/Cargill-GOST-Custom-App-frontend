@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { toast } from 'react-toastify/unstyled';
 import { LanguageContext } from '@/context/LanguageContext';
 import { getLsgDetails, getLsgFarmerBankAccounts, getLsgHistory, getLsgStockpilling } from '@/config/listAPI';
 import { formatFieldValue } from '@/utils/ticketDetailsUtils';
