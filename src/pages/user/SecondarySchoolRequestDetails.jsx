@@ -11,7 +11,6 @@ import {
   SSPT_ELEVATOR_COLUMNS,
   SSPT_ELEVATOR_KEYS,
   SSPT_HISTORY_KEYS,
-  SSPT_TICKET_FIELDS,
 } from '@/constants/secondarySchoolPayment';
 import { AttachFileIcon, StockpilingIcon } from '@/components/icons';
 import RequestDetails from './RequestDetails';
@@ -72,9 +71,12 @@ const SecondarySchoolRequestDetails = () => {
 
   const mapSsptTicket = ({ details, attachments, history }) => ({
     status: formatFieldValue(details[SSPT_DETAILS_KEYS.status]),
-    fields: SSPT_TICKET_FIELDS.map(({ labelKey, apiKey, format }) => ({
-      label: t(labelKey),
-      value: formatFieldValue(details[apiKey], format, language),
+    // Every field the API sends except the internal ticket id, labelled with its API name
+    fields: Object.entries(details)
+      .filter(([apiKey]) => apiKey !== SSPT_DETAILS_KEYS.ticketId)
+      .map(([apiKey, value]) => ({
+      label: apiKey,
+      value: formatFieldValue(value, apiKey === SSPT_DETAILS_KEYS.creationDate ? 'dateTime' : undefined, language),
     })),
     history: history.map((entry) => ({
       id: entry[SSPT_HISTORY_KEYS.historyId],

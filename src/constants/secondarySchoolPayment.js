@@ -56,27 +56,6 @@ export const SSPT_ELEVATOR_KEYS = {
   seller: 'Seller',
 };
 
-// Ticket Details fields in display order: locale key of the label → ticket field
-export const SSPT_TICKET_FIELDS = [
-  { labelKey: 'ticketNumber', apiKey: SSPT_DETAILS_KEYS.ticketNumber },
-  { labelKey: 'abBeneficiary', apiKey: SSPT_DETAILS_KEYS.abBeneficiary },
-  { labelKey: 'beneficiary', apiKey: SSPT_DETAILS_KEYS.beneficiary },
-  { labelKey: 'creationDate', apiKey: SSPT_DETAILS_KEYS.creationDate, format: 'dateTime' },
-  { labelKey: 'assignedUser', apiKey: SSPT_DETAILS_KEYS.assignedUser },
-  { labelKey: 'team', apiKey: SSPT_DETAILS_KEYS.team },
-  { labelKey: 'status', apiKey: SSPT_DETAILS_KEYS.status },
-  { labelKey: 'paymentPriority', apiKey: SSPT_DETAILS_KEYS.paymentPriority },
-  { labelKey: 'totalDebits', apiKey: SSPT_DETAILS_KEYS.totalDebits },
-  { labelKey: 'paymentObservations', apiKey: SSPT_DETAILS_KEYS.paymentObservations },
-  { labelKey: 'settlementObservations', apiKey: SSPT_DETAILS_KEYS.liquidationObservations },
-  { labelKey: 'paidIds', apiKey: SSPT_DETAILS_KEYS.paidIds },
-  { labelKey: 'settlementId', apiKey: SSPT_DETAILS_KEYS.settlementId },
-  { labelKey: 'cdpObservation', apiKey: SSPT_DETAILS_KEYS.cdpObservation },
-  { labelKey: 'controlObservations', apiKey: SSPT_DETAILS_KEYS.controlObservations },
-  { labelKey: 'lastControlUser', apiKey: SSPT_DETAILS_KEYS.lastControlUser },
-  { labelKey: 'lastPaymentUser', apiKey: SSPT_DETAILS_KEYS.lastPaidUser },
-];
-
 // Elevator Details table columns in display order: locale key of the header → row field
 export const SSPT_ELEVATOR_COLUMNS = [
   { labelKey: 'name', apiKey: SSPT_ELEVATOR_KEYS.name },
