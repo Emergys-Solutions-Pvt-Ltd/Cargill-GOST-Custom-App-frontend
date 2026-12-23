@@ -11,8 +11,8 @@ import Typography from './Typography';
 import Divider from './Divider';
 import LanguageSwitch from './LanguageSwitch';
 
-// TODO: hard-coded for now; replace with the signed-in user from AuthContext
-const PLACEHOLDER_USER = { name: 'Julio Rossie', role: 'User' };
+// roleName from verify-access is the role code: 'sysadmin' or 'user'
+const ADMIN_ROLE = 'sysadmin';
 
 /**
  * Top bar: Cargill logo on the left; on the right the EN / ES language switch and
@@ -20,10 +20,11 @@ const PLACEHOLDER_USER = { name: 'Julio Rossie', role: 'User' };
  */
 const Navbar = () => {
   const { t } = useContext(LanguageContext);
-  const { logout } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
-  const { name, role } = PLACEHOLDER_USER;
-  const isAdminUser = role.toLowerCase() === 'admin';
+  // The signed-in user saved in localStorage ('user') at login
+  const { userName: name = '', roleName: role = '' } = user ?? {};
+  const isAdminUser = role.toLowerCase() === ADMIN_ROLE;
 
   const handleLogout = () => {
     logout();
