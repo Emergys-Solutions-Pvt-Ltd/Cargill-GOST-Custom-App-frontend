@@ -14,6 +14,8 @@ export const ApiConfig = {
   GET_LSG_FARMER_BANK_ACCOUNTS: 'api/lsg/get-lsg-farmer-bank-accounts',
   GET_SECONDARY_SCHOOL_PAYMENTS: 'api/secondary-school-payment/get-data',
   GET_SECONDARY_SCHOOL_PAYMENT_FILTER_OPTIONS: 'api/secondary-school-payment/get-filter-options',
+  GET_PAYMENT_TICKETS: 'api/payment-ticket/get-data',
+  GET_PAYMENT_TICKET_FILTER_OPTIONS: 'api/payment-ticket/get-filter-options',
   GET_SSPT_DETAILS: 'api/secondary-school-payment/get-secondaryschoolticket-details',
   GET_SSPT_ELEVATOR_DETAILS: 'api/secondary-school-payment/get-secondaryticket-elevator-details',
   GET_SSPT_HISTORY: 'api/secondary-school-payment/get-secondaryticket-history'
