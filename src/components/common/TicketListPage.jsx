@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { LanguageContext } from "@/context/LanguageContext";
 import { formatIsoDate, toIsoDate } from "@/utils/dateUtils";
+import { getStatusEnglishLabel } from "@/utils/statusUtils";
 import { FilterAltIcon } from "@/components/icons";
 import Typography from "./Typography";
 import SearchInput from "./SearchInput";
@@ -161,8 +162,9 @@ const TicketListPage = ({
     field?.type === "select"
       ? {
           ...field,
+          // Status shows English text in every language but still sends the backend's original value
           options: filterOptions[field?.name]?.map((option) => ({
-            label: option,
+            label: field.name === "status" ? getStatusEnglishLabel(option) : option,
             value: option,
           })),
         }
