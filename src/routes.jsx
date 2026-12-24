@@ -10,6 +10,7 @@ import SecondarySchoolPayment from "./pages/user/SecondarySchoolPayment";
 import SecondarySchoolRequestDetails from "./pages/user/SecondarySchoolRequestDetails";
 import DailyActionEntries from "./pages/user/DailyActionEntries";
 import PaymentTicketPending from "./pages/user/PaymentTicketPending";
+import PaymentTicketRequestDetails from "./pages/user/PaymentTicketRequestDetails";
 import Billing from "./pages/user/Billing";
 import LsgRequestDetails from "./pages/user/LsgRequestDetails";
 import Lsg from "./pages/user/Lsg";
@@ -54,7 +55,7 @@ export const routes = createBrowserRouter([
         path: "payment-ticket-pending",
         children: [
           { index: true, element: <PaymentTicketPending /> },
-          { path: "request-details/:ticketId", element: <RequestDetails /> },
+          { path: "request-details/:ticketId", element: <PaymentTicketRequestDetails /> },
         ],
       },
       {

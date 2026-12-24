@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { storageService } from './storage.service';
 import {getEnvVar} from "@/utils/checkEnv.utils"
-import { isMsalConfigured } from './msalConfig';
+import { isSsoEnabled } from './msalConfig';
 import { getAccessToken, clearSsoSession } from './sso.service';
 
 export const apiClient = axios.create({
@@ -11,7 +11,7 @@ export const apiClient = axios.create({
 
 // Send the signed-in user's token with every call (with SSO, the Microsoft access token)
 apiClient.interceptors.request.use(async (config) => {
-  if (isMsalConfigured) {
+  if (isSsoEnabled) {
     const accessToken = await getAccessToken();
     if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
     return config;

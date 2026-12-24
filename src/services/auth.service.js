@@ -1,16 +1,21 @@
-// import { apiClient } from './network.service';
+import { apiClient } from './network.service';
 import { storageService } from './storage.service';
-// import { ApiConfig } from '../config/configAPI';
+import { ApiConfig } from '../config/configAPI';
+import { isSsoEnabled } from './msalConfig';
 
-// TODO: temporary until verify-access is enabled; every login is this user
-
+// Signed-in user for local runs without SSO (same shape as the verify-access profile)
+const LOCAL_USER = { userName: 'Local User', roleName: 'user' };
 
 export const authService = {
   /**
-   * Loads the signed-in user's profile (the user in the Microsoft access token) and keeps it;
-   * throws the API's message (or the error itself when there is none) on failure.
+   * Loads the signed-in user's profile and keeps it: with SSO, the user in the Microsoft access token
+   * (verify-access); locally, LOCAL_USER. Throws the API's message (or the error itself when there is none) on failure.
    */
   async login() {
+    if (!isSsoEnabled) {
+      storageService.set('user', LOCAL_USER);
+      return LOCAL_USER;
+    }
     try {
       // A 401 here is a denied login shown on the Login page, not an expired session
       const response = await apiClient.post(ApiConfig.VERIFY_ACCESS, null, { skipUnauthorizedRedirect: true });

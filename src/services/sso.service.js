@@ -1,7 +1,7 @@
 import { PublicClientApplication, InteractionRequiredAuthError } from '@azure/msal-browser';
-import { msalConfig, loginRequest, tokenRequest, isMsalConfigured } from './msalConfig';
+import { msalConfig, loginRequest, tokenRequest, isSsoEnabled } from './msalConfig';
 
-// Created by initializeSso; stays null while SSO isn't configured
+// Created by initializeSso; stays null while SSO is off
 let msalInstance = null;
 // True for one Login page visit after the browser comes back from the Microsoft sign-in page
 let hasReturnedFromSignIn = false;
@@ -15,7 +15,7 @@ const getAccount = () => msalInstance.getActiveAccount() || msalInstance.getAllA
  * when the browser comes back from the Microsoft sign-in page.
  */
 export const initializeSso = async () => {
-  if (!isMsalConfigured) return;
+  if (!isSsoEnabled) return;
 
   msalInstance = new PublicClientApplication(msalConfig);
   await msalInstance.initialize();

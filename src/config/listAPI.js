@@ -164,3 +164,41 @@ export const getSsptHistory = async body => {
   const response = await apiClient.post(ApiConfig.GET_SSPT_HISTORY, body);
   return response.data;
 };
+
+// Payment Ticket Pending page. Each returns the backend's { success, message, data } reply.
+
+/** body: { ticketId } → data: { ticketDetails, attachments: [{ attachmentId, relativePath, ... }] }; 404 when not found */
+export const getPaymentTicketDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId, page, pageSize } → data: { countryDetails: [{ id, ... }], pagination } */
+export const getPaymentTicketCountryDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_COUNTRY_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } (the country details row id, not the payment ticket id) → data: { id, "Days Delay", ... }; 404 when not found */
+export const getPendingPaymentDetails = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_PENDING_PAYMENT_DETAILS,
+    body
+  );
+  return response.data;
+};
+
+/** body: { ticketId } → data: [{ "Created Date", "Created By", "Action" }], newest first */
+export const getPaymentTicketHistory = async body => {
+  const response = await apiClient.post(
+    ApiConfig.GET_PAYMENT_TICKET_HISTORY,
+    body
+  );
+  return response.data;
+};

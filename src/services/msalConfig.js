@@ -26,5 +26,5 @@ export const tokenRequest = {
   scopes: apiScope ? [apiScope] : ['User.Read'],
 };
 
-// SSO runs only once the client and tenant IDs are set
-export const isMsalConfigured = Boolean(clientId && tenantId);
+// SSO runs in the built (deployed) app once the client and tenant IDs are set; local `npm run dev` signs in without it
+export const isSsoEnabled = !import.meta.env.DEV && Boolean(clientId && tenantId);
