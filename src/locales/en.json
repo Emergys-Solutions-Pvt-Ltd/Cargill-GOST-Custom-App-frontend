@@ -319,5 +319,7 @@
   "remarks": "Remarks",
   "seller": "Seller",
   "settlementId": "Settlement ID",
-  "totalDebits": "Total Debits"
+  "totalDebits": "Total Debits",
+  "countryStation": "Country Station",
+  "paymentPriority": "Payment Priority"
 }

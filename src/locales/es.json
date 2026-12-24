@@ -317,5 +317,7 @@
   "remarks": "Observaciones",
   "seller": "Vendedor",
   "settlementId": "ID de Liquidación",
-  "totalDebits": "Total de Débitos"
+  "totalDebits": "Total de Débitos",
+  "countryStation": "Estación del país",
+  "paymentPriority": "Prioridad de pago"
 }
